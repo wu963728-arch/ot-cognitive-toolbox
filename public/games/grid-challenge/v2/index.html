@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f3ea" />
+  <meta name="description" content="免登入、無廣告、可離線使用的職能治療視知覺格子遊戲，支援 2×2 至 9×9、照圖排列、記憶挑戰、圖片拼圖與 2×2～9×9 數獨。" />
+  <title>格子大挑戰｜視知覺遊戲與數獨</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="sudoku.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><strong>格子大挑戰</strong><small>VISUAL GRID STUDIO</small></div></div>
+      <div class="topbar-right"><span class="status-dot"></span><span>無需登入・資料只留在此裝置</span><button id="fullscreenBtn" type="button" class="icon-btn" title="切換全螢幕" aria-label="全螢幕">⛶</button></div>
+    </header>
+
+    <section class="intro"><div><div class="eyebrow">OCCUPATIONAL THERAPY · COGNITIVE PLAY</div><h1>看一看，<em>動手排排看。</em></h1><p>四種認知遊戲，包括 2×2 到 9×9 數獨。自由調整題目尺寸與線索數量，沒有倒數壓力，逐步完成挑戰。</p></div><div class="intro-deco" aria-hidden="true"><span>◼</span><span>●</span><span>◆</span><span>✦</span></div></section>
+
+    <main class="main-layout">
+      <aside class="settings panel" aria-label="遊戲設定">
+        <div class="section-head"><div><span class="section-index">01 / 設定</span><h2>選擇玩法</h2></div></div>
+        <div class="mode-switch" role="group" aria-label="玩法">
+          <button id="modeCopy" class="mode active" type="button" aria-pressed="true"><span class="mode-icon">▦</span><strong>照圖排列</strong><small>看圖並重現顏色</small></button>
+          <button id="modeMemory" class="mode" type="button" aria-pressed="false"><span class="mode-icon">◷</span><strong>記憶挑戰</strong><small>記住後再作答</small></button>
+          <button id="modePuzzle" class="mode" type="button" aria-pressed="false"><span class="mode-icon">▧</span><strong>圖片拼圖</strong><small>交換方塊還原圖片</small></button>
+          <button id="modeSudoku" class="mode" type="button" aria-pressed="false"><span class="mode-icon">➒</span><strong>數獨挑戰</strong><small>填數字，練邏輯</small></button>
+        </div>
+        <div class="field-head"><label for="levelSelect">活動分級</label><span id="levelCaption" class="field-caption">基礎 · 4 格</span></div>
+        <div class="level-grid" id="levelGrid" role="group" aria-label="格子難度">
+          <button type="button" data-size="2">2×2</button><button type="button" data-size="3">3×3</button><button type="button" data-size="4">4×4</button><button type="button" data-size="5">5×5</button><button type="button" data-size="6">6×6</button><button type="button" data-size="7">7×7</button><button type="button" data-size="8">8×8</button><button type="button" data-size="9">9×9</button>
+        </div>
+        <select id="levelSelect" aria-label="選擇格子難度" class="sr-only"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option><option value="5">5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option></select>
+
+        <div id="copySettings">
+          <div class="field-head"><label for="patternSelect">範例圖案</label></div>
+          <select id="patternSelect" class="field-select"><option value="heart">愛心</option><option value="flower">花朵</option><option value="butterfly">蝴蝶</option><option value="house">小房子</option><option value="rocket">火箭</option><option value="apple">蘋果</option></select>
+          <div id="memoryTimeWrap" class="memory-time hidden"><label for="memorySeconds">觀察時間</label><select class="field-select" id="memorySeconds"><option value="8">8 秒</option><option value="15" selected>15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></div>
+          <div class="field-head"><label>協助設定</label></div>
+          <label class="switch-line"><input id="symbolToggle" type="checkbox" /> <span>顯示顏色符號（不靠顏色辨識）</span></label>
+          <label class="switch-line"><input id="soundToggle" type="checkbox" /> <span>操作回饋音效</span></label>
+        </div>
+        <div id="puzzleSettings" class="hidden">
+          <div class="field-head"><label for="imageFile">使用自己的圖片</label></div>
+          <label class="upload-btn" for="imageFile"><span aria-hidden="true">＋</span> 上傳照片製作拼圖</label>
+          <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+          <p class="subnote">支援 JPG、PNG、WebP、GIF（靜態畫面）。照片只會在此瀏覽器開啟，不會上傳到伺服器。</p>
+          <button id="defaultArtBtn" class="text-btn" type="button">改回示範圖片</button>
+        </div>
+        <div id="sudokuSettings" class="hidden">
+          <div class="field-head"><label for="sudokuDifficulty">題目難度（線索多寡）</label></div>
+          <select id="sudokuDifficulty" class="field-select">
+            <option value="easy" selected>入門 · 線索較多</option>
+            <option value="medium">一般 · 線索適中</option>
+            <option value="hard">挑戰 · 線索較少</option>
+          </select>
+          <p class="subnote">4×4、6×6、8×8、9×9 使用傳統宮格規則；2×2、3×3、5×5、7×7 為行列數獨，只要求每列、每欄不重複。</p>
+        </div>
+        <div class="divider"></div>
+        <button id="newGameBtn" class="primary-btn" type="button"><span aria-hidden="true">↻</span> 開始新的一題</button>
+        <button id="resetBtn" class="secondary-btn" type="button">清空目前作答</button>
+        <div class="ot-note"><strong>☼ 團體帶領建議</strong><p id="otAdvice">2×2 適合練習簡單配對、視覺注意與操作理解；可先示範一格。</p></div>
+      </aside>
+
+      <section class="play-area panel" aria-label="遊戲區">
+        <div class="play-heading"><div><span class="section-index">02 / 挑戰</span><h2 id="playHeading">照圖排列</h2><p id="playDesc" class="subheading">先點下方顏色，再點右邊格子完成圖案。</p></div><div id="sizeTag" class="size-tag">2 × 2</div></div>
+        <div class="stats-row"><div class="stat"><span>完成進度</span><strong id="progressText" aria-live="polite">0 / 4</strong></div><div class="stat"><span>作答時間</span><strong id="timerText">00:00</strong></div><div class="stat"><span>提示次數</span><strong id="hintsText">0</strong></div><div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="完成進度"><i id="progressFill"></i></div></div>
+        <div id="memoryBanner" class="memory-banner hidden" aria-live="polite"><span id="memoryMessage">先觀察左側圖案，倒數後會隱藏。</span><strong id="memoryCountdown">15</strong></div>
+        <div class="boards" id="boards">
+          <div class="board-block"><div class="board-title"><div><b class="dot-reference"></b><strong id="referenceTitle">目標圖案</strong></div><small id="referenceSubtitle">觀察位置與顏色</small></div><div id="referenceBoard" class="board reference-board" aria-label="目標圖案"></div></div>
+          <div class="board-divider" aria-hidden="true"><span>→</span></div>
+          <div class="board-block"><div class="board-title"><div><b class="dot-play"></b><strong id="workingTitle">你的作答</strong></div><small id="workingSubtitle">點選格子填色</small></div><div id="workingBoard" class="board working-board" role="group" aria-label="你的作答格子"></div></div>
+        </div>
+        <div id="sudokuPanel" class="sudoku-panel hidden" aria-label="數獨作答區">
+          <div class="sudoku-banner"><div><strong>Sudoku 數獨</strong><span id="sudokuRuleBadge">宮格數獨</span></div><span id="sudokuClues">提示數字</span></div>
+          <div id="sudokuBoard" class="sudoku-board" role="group" aria-label="數獨棋盤"></div>
+          <p id="sudokuRules" class="sudoku-rules"></p>
+          <div class="sudoku-input-title"><strong>選擇數字</strong><small>先點空格，再選數字；電腦可使用鍵盤方向鍵與數字鍵</small></div>
+          <div id="sudokuPad" class="sudoku-pad" role="group" aria-label="輸入數字"></div>
+          <div id="sudokuMessage" class="sudoku-message" aria-live="polite"></div>
+        </div>
+        <div id="visualTools" class="tool-area"><div class="tool-head"><strong id="toolTitle">選擇顏色</strong><small id="toolSubtitle">點選一個顏色後，可連續填入多個格子</small></div><div id="palette" class="palette" role="group" aria-label="顏色工具"></div></div>
+        <div class="actions"><button id="hintBtn" type="button" class="action-btn">✧ 顯示提示</button><button id="checkBtn" type="button" class="action-btn">✓ 檢查作答</button><button id="nextBtn" type="button" class="action-btn">下一題 →</button></div>
+        <div id="feedback" class="feedback" aria-live="polite">準備好了！選擇顏色就可以開始。</div>
+      </section>
+
+      <aside class="info-area panel" aria-label="活動說明與紀錄"><div class="section-head"><div><span class="section-index">03 / 說明</span><h2>怎麼玩？</h2></div></div>
+        <div class="guide-steps" id="guideSteps"><div><span>1</span><p>觀察左側的參考圖案。</p></div><div><span>2</span><p>點選畫面下方的顏色。</p></div><div><span>3</span><p>在右側填入相同位置的顏色；全部正確即可過關。</p></div></div>
+        <div class="divider"></div><h3>練習重點</h3><div class="skill-pills"><span>視覺掃描</span><span>空間定位</span><span>持續注意力</span><span>工作記憶</span><span>問題解決</span></div>
+        <div class="divider"></div><div class="record-head"><h3>本機活動紀錄</h3><span id="sessionCount">0 筆</span></div><p class="subnote">僅保留在這台裝置的瀏覽器；可下載 CSV 做非診斷性活動紀錄。</p><button id="exportBtn" type="button" class="secondary-btn small">↓ 匯出 CSV</button><button id="clearHistoryBtn" type="button" class="text-btn">清除本機紀錄</button><div id="lastRecord" class="last-record">尚無完成紀錄。</div>
+        <p class="disclaimer">此工具用於活動練習，不等同標準化職能治療評估，也不直接推論認知功能診斷。</p>
+      </aside>
+    </main>
+    <footer>VISUAL GRID STUDIO <span>·</span> 繁體中文 <span>·</span> 單機版・免安裝・免雲端連線</footer>
+  </div>
+
+  <div id="completeOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="completeTitle"><div class="complete-card"><div class="confetti" aria-hidden="true">✦ ◼ ✦</div><div class="success-icon">✓</div><h2 id="completeTitle">完成挑戰！</h2><p id="completeDescription">每一格都找到正確位置了。</p><div class="result-chips"><span id="resultSize">4×4</span><span id="resultTime">00:00</span><span id="resultHint">0 次提示</span></div><button id="modalNextBtn" type="button" class="primary-btn">挑戰下一題 →</button><button id="modalCloseBtn" type="button" class="secondary-btn">留在這一題</button></div></div>
+</body>
+</html>

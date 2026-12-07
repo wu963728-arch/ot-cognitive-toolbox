@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta name="description" content="適合精神科認知團體使用的雙隊嗒寶式找相同圖案遊戲。純靜態網站，可直接部署到 Netlify。">
+  <title>尋寶特攻隊｜找出一樣的圖案</title>
+  <style>
+    :root { --navy:#19384a; --muted:#5f7380; --line:#dce6e8; --teal:#1d887e; --teal-bg:#eaf7f3; --orange:#ce7c40; --orange-bg:#fff3e8; --paper:#ffffff; --bg:#f6f8fa; --shadow:0 12px 42px rgba(19,56,72,.08); --radius:24px; }
+    * {box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--navy);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}
+    button,select{font:inherit} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.43} button:focus-visible,select:focus-visible{outline:4px solid #3b9dd8;outline-offset:3px}
+    [hidden]{display:none!important} .container{width:min(1220px,calc(100% - 38px));margin:0 auto}
+    .topbar{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)} .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.logo{height:44px;width:44px;border-radius:15px;display:grid;place-items:center;background:#def3ec;font-size:23px}.brand-title{font-size:19px;line-height:1.2;font-weight:850;letter-spacing:.03em}.brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .top-actions{display:flex;gap:8px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #cbd9de;border-radius:13px;padding:11px 16px;color:var(--navy);font-weight:700;min-height:44px;transition:background .12s ease,transform .12s ease}.btn:hover:not(:disabled){background:#f0f6f7}.btn:active:not(:disabled){transform:scale(.99)}
+    .btn-primary{color:#fff;background:#18796f;border-color:#18796f}.btn-primary:hover:not(:disabled){background:#12675f}.btn-orange{color:#8f4c20;background:#fff4e8;border-color:#eed1b7}.btn-soft{background:#edf7f4;border-color:#c8e5db;color:#176d64}.btn-large{padding:14px 24px;min-height:52px;font-size:17px}.btn-mini{padding:9px 11px;font-size:13px;min-height:38px}.btn-reset{color:#647480}
+    main{padding:27px 0 45px}.card{background:var(--paper);border:1px solid #e1e8eb;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero{padding:43px 50px;display:grid;grid-template-columns:1.28fr .72fr;gap:35px;align-items:center;min-height:375px;overflow:hidden}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;color:#197d71;font-size:13px;letter-spacing:.07em;font-weight:850;background:#e8f5f0;padding:7px 12px;border-radius:100px}
+    h1{font-size:clamp(34px,4vw,53px);margin:17px 0 14px;line-height:1.2;letter-spacing:-.025em} h2{line-height:1.25} .hero p{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 25px}
+    .hero-art{width:min(320px,100%);height:292px;margin:auto;position:relative}.art-disc{position:absolute;border-radius:26px;background:white;border:2px solid #d8e8e7;box-shadow:0 15px 27px rgba(41,86,87,.11);width:190px;height:220px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:16px;transform:rotate(-10deg);top:8px;left:8px}.art-disc.b{transform:rotate(11deg);top:57px;left:112px;border-color:#f2dac4}.art-disc span{font-size:43px;display:grid;place-items:center;background:#f7fafb;border-radius:16px}.hero-note{font-size:13px;color:#647d82;margin-top:13px}
+    .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.setup-card{padding:23px 27px}.section-title{font-size:20px;font-weight:850;margin:0 0 12px}.help{color:var(--muted);font-size:14px;margin:0 0 15px}.pill-group{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid #d6e2e4;background:#fff;padding:11px 16px;border-radius:13px;font-size:15px;font-weight:750;color:var(--navy);min-height:45px}.pill[aria-pressed="true"]{background:#e7f5f0;border-color:#168779;color:#116e65;box-shadow:inset 0 0 0 1px #168779}.note-strip{display:flex;align-items:center;gap:10px;padding:15px 19px;margin-top:18px;background:#edf5f4;border:1px solid #d9e8e5;border-radius:16px;color:#3b6870;font-size:14px}
+    .gamehead{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-bottom:14px;flex-wrap:wrap}.progress-label{font-weight:850;font-size:16px}.progress-tag{background:#e7f2f0;color:#206e66;padding:7px 11px;border-radius:10px;font-size:13px;font-weight:800}.track{width:100%;height:9px;background:#e1e9eb;border-radius:99px;overflow:hidden;margin-top:8px}.track>span{display:block;height:100%;width:0;background:#3b9b8b;transition:width .25s}
+    .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.team{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 19px;border:1px solid #cde5e0;border-radius:17px;background:var(--teal-bg)}.team.orange{background:var(--orange-bg);border-color:#f1dfce}.teamname{font-weight:900;font-size:21px}.team .turn{color:var(--muted);font-size:13px;margin-top:3px}.score{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.score-label{font-size:12px;color:var(--muted);text-align:right}
+    .game-panel{padding:20px 25px 22px}.prompt{text-align:center;margin:0 0 16px}.prompt h1{font-size:clamp(23px,3vw,33px);margin:2px 0 4px}.prompt p{font-size:15px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin:0 auto;max-width:920px}.picture-card{padding:15px 22px 22px;border:2px solid #c8e4df;border-radius:24px;background:#f9fefd;min-width:0}.picture-card.right{background:#fffcf8;border-color:#f1decf}.picture-title{text-align:center;font-weight:850;color:#44736c;margin:0 0 10px;font-size:15px}.picture-card.right .picture-title{color:#ab784f}.symbol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:340px;margin:auto}.symbol-grid.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:240px}.symbol{height:94px;display:grid;place-items:center;border:2px solid #e4ebee;border-radius:18px;background:#fff;position:relative;overflow:hidden;padding:4px;font-size:clamp(39px,4.7vw,61px);transition:background .12s, border-color .12s}.symbol:hover:not(:disabled){border-color:#85b9ab;background:#f0faf5}.symbol.is-answer{background:#e2f7ed;border-color:#238a6f;box-shadow:inset 0 0 0 2px #238a6f}.symbol.is-answer::after{content:'✓';position:absolute;top:4px;right:7px;font-size:17px;font-weight:900;color:#16785e}.symbol.is-wrong{border-color:#e2ad78;background:#fff7ea}
+    .feedback{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 14px;font-weight:750;font-size:16px;color:#51707b}.feedback.good{color:#146e5e}.feedback.hint{color:#906332}.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:2px}.controls .btn{min-width:120px}
+    .scoring{margin:15px 0 0;padding:15px 19px;background:#f7f9fa;border:1px dashed #cbd9dd;border-radius:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.scoring-copy{font-size:14px;color:#55707c}.scoring-copy strong{color:var(--navy)}.score-buttons{display:flex;gap:9px;flex-wrap:wrap}
+    .reflection{margin-top:15px;padding:18px 22px}.reflection summary{font-weight:850;cursor:pointer}.reflection ul{margin:12px 0 0;padding-left:24px;color:#5d737f;font-size:14px}.reflection li{margin:5px 0}
+    .results{text-align:center;padding:45px 36px}.results-art{font-size:68px}.results h1{margin:15px 0 5px}.results .subtitle{color:var(--muted);font-size:17px}.final-scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:25px auto}.final-score{border-radius:17px;padding:18px;background:var(--teal-bg)}.final-score.orange{background:var(--orange-bg)}.final-score b{display:block;font-size:45px}.results .review{text-align:left;max-width:565px;margin:24px auto;background:#f4f8f8;border-radius:17px;padding:18px 23px}.results .review h2{font-size:17px;margin:0 0 8px}.results .review p{margin:7px 0;color:#536e7c}
+    footer{text-align:center;color:#778b94;font-size:13px;padding:0 0 30px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:28px;gap:12px}.hero-art{display:none}.setup-grid{grid-template-columns:1fr}.container{width:min(100% - 24px,1220px)}.game-panel{padding:16px}.cards{gap:10px}.picture-card{padding:10px 8px 13px}.symbol-grid{gap:6px}.symbol{height:clamp(58px,9vw,85px);font-size:clamp(34px,6vw,52px);border-radius:12px}.team{padding:11px 12px}.teamname{font-size:17px}.score{font-size:32px}}
+    @media(max-width:520px){.topbar-inner{min-height:67px}.brand-title{font-size:16px}.brand-sub{font-size:10px}.logo{height:38px;width:38px;font-size:21px}.top-actions .btn{font-size:12px;padding:8px 10px;min-height:38px}.hero p{font-size:16px}.hero{min-height:0}.setup-card{padding:19px}.picture-title{font-size:13px}.cards{gap:8px}.symbol{height:clamp(53px,16vw,74px);font-size:clamp(31px,9vw,45px)}.symbol-grid.four{max-width:170px}.picture-card{border-radius:16px}.scoreboard{gap:7px}.team{padding:10px;gap:4px}.teamname{font-size:16px}.team .turn{font-size:11px}.score{font-size:30px}.scoring{padding:13px;justify-content:center;text-align:center}.score-buttons{justify-content:center}.controls .btn{min-width:0;flex:1}.controls{width:100%}.btn-large{font-size:15px}.game-panel{padding:12px}.prompt h1{font-size:22px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container topbar-inner">
+  <a class="brand" href="#" id="homeLink" aria-label="尋寶特攻隊首頁"><span class="logo" aria-hidden="true">🔎</span><span><span class="brand-title" style="display:block">尋寶特攻隊</span><span class="brand-sub" style="display:block">一起觀察 · 一起發現</span></span></a>
+  <div class="top-actions"><button type="button" class="btn btn-mini" id="fullBtn">⛶ 全螢幕</button><button type="button" class="btn btn-mini btn-reset" id="resetBtn" hidden>重新開始</button></div>
+</div></header>
+<main class="container">
+  <section id="setupView">
+    <div class="card hero"><div><span class="eyebrow">✦ 認知團體互動遊戲</span><h1>仔細看，<br>找到一樣的圖案！</h1><p>每次出現兩張圖卡，其中只有<strong>一種相同的圖案</strong>。和隊友一起觀察，慢慢找、不用搶快。</p><button class="btn btn-primary btn-large" id="startBtn">開始團體遊戲　→</button><div class="hero-note">適合投影、電腦與平板 · 不需要註冊 · 無廣告與倒數音效</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-disc"><span>🍎</span><span>🐟</span><span>🚲</span><span>🌻</span></div><div class="art-disc b"><span>🎁</span><span>🌙</span><span>🐟</span><span>🎈</span></div></div>
+    </div>
+    <div class="setup-grid">
+      <div class="card setup-card"><h2 class="section-title">① 今天要玩幾題？</h2><p class="help">20 位成員分兩隊時，建議 10 題，兩隊每題各 1 位代表，人人有一次回答機會。</p><div class="pill-group" role="group" aria-label="題目數量"><button class="pill rounds-choice" data-rounds="10" aria-pressed="true">10 題（推薦）</button><button class="pill rounds-choice" data-rounds="15" aria-pressed="false">15 題</button><button class="pill rounds-choice" data-rounds="20" aria-pressed="false">20 題</button></div></div>
+      <div class="card setup-card"><h2 class="section-title">② 選擇圖卡難度</h2><p class="help">建議使用漸進模式，從每張 4 個圖案開始，再逐步增加到 6 個。</p><div class="pill-group" role="group" aria-label="難度"><button class="pill level-choice" data-level="progressive" aria-pressed="true">漸進（推薦）</button><button class="pill level-choice" data-level="easy" aria-pressed="false">簡單</button><button class="pill level-choice" data-level="medium" aria-pressed="false">中等</button><button class="pill level-choice" data-level="hard" aria-pressed="false">進階</button></div></div>
+    </div>
+    <div class="note-strip"><span style="font-size:21px" aria-hidden="true">💡</span><span>帶領小提醒：由治療師操作畫面，藍隊與橘隊輪流討論；找到答案後再手動加分。可以隨時休息，沒有時間限制。</span></div>
+  </section>
+
+  <section id="gameView" hidden>
+    <div class="gamehead"><div><div style="display:flex;align-items:center;gap:10px"><span class="progress-label" id="progressText">第 1 / 10 題</span><span class="progress-tag" id="difficultyText">暖身難度</span></div><div class="track" role="progressbar" aria-label="團體遊戲進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div></div><div style="color:#657d87;font-size:14px;font-weight:650">🌿 仔細觀察，不用搶快</div></div>
+    <div class="scoreboard" aria-label="隊伍積分">
+      <div class="team"><div><div class="teamname">🔵 藍隊</div><div class="turn" id="blueTurn">第 1 位代表</div></div><div><div class="score" id="blueScore">0</div><div class="score-label">分</div></div></div>
+      <div class="team orange"><div><div class="teamname">🟠 橘隊</div><div class="turn" id="orangeTurn">第 1 位代表</div></div><div><div class="score" id="orangeScore">0</div><div class="score-label">分</div></div></div>
+    </div>
+    <div class="card game-panel"><div class="prompt"><h1>兩張卡片有哪個相同的圖案？</h1><p>可以和隊友討論，再指出答案或請帶領者點選。</p></div>
+      <div class="cards" id="cardArea" aria-label="找共同圖案的兩張圖卡"><div class="picture-card"><div class="picture-title">圖卡 A</div><div class="symbol-grid" id="cardA"></div></div><div class="picture-card right"><div class="picture-title">圖卡 B</div><div class="symbol-grid" id="cardB"></div></div></div>
+      <div class="feedback" role="status" aria-live="polite" id="feedback">從第一個圖案開始，一個一個比較看看。</div>
+      <div class="controls"><button class="btn" id="hintBtn">💡 給一點提示</button><button class="btn btn-soft" id="revealBtn">👀 公布答案</button><button class="btn btn-primary" id="nextBtn" disabled>下一題 →</button></div>
+      <div class="scoring"><div class="scoring-copy"><strong>帶領者計分區</strong><br>確認答案後，點選答對的隊伍；兩隊都答對就都加分。</div><div class="score-buttons"><button class="btn btn-soft" id="blueAward" disabled>＋1 藍隊</button><button class="btn btn-orange" id="orangeAward" disabled>＋1 橘隊</button></div></div>
+    </div>
+    <details class="card reflection"><summary>帶領者備忘：認知策略與團體回饋</summary><ul><li>提示：先看形狀，再看顏色；可由左至右逐一比對。</li><li>個別差異：允許口頭提示、同儕協助及觀察式參與。</li><li>臨床觀察：注意維持、視覺辨認、提示量、輪流等待及情緒反應。</li><li>生活連結：找物品、辨認日用品、確認購物清單。</li></ul></details>
+  </section>
+
+  <section id="resultView" hidden><div class="card results"><div class="results-art" aria-hidden="true">🌟</div><h1>今天的尋寶任務完成！</h1><p class="subtitle" id="resultSubtitle">大家一起完成了 10 題觀察挑戰！</p><div class="final-scores"><div class="final-score"><div class="teamname">🔵 藍隊</div><b id="finalBlue">0</b><div>分</div></div><div class="final-score orange"><div class="teamname">🟠 橘隊</div><b id="finalOrange">0</b><div>分</div></div></div><p style="font-size:17px;font-weight:750;color:#1e7468">每個人的觀察與合作，都值得肯定！</p><div class="review"><h2>帶領者可以問大家：</h2><p>① 你是怎麼找到相同圖案的？</p><p>② 如果找不到，你會怎麼做？</p><p>③ 生活中什麼時候也需要仔細觀察？</p></div><button class="btn btn-primary btn-large" id="againBtn">再玩一場　↻</button></div></section>
+</main>
+<footer class="container">尋寶特攻隊 · 適合團體活動的輔助工具 · 不蒐集個案資料 · 可離線開啟</footer>
+<script>
+(function(){
+  'use strict';
+  const symbols = [
+    ['apple','🍎','蘋果'],['banana','🍌','香蕉'],['grape','🍇','葡萄'],['watermelon','🍉','西瓜'],['strawberry','🍓','草莓'],['carrot','🥕','胡蘿蔔'],['bread','🍞','麵包'],['cake','🎂','蛋糕'],['coffee','☕','咖啡'],['fish','🐟','魚'],['cat','🐱','貓'],['dog','🐶','狗'],['turtle','🐢','烏龜'],['butterfly','🦋','蝴蝶'],['ladybug','🐞','瓢蟲'],['flower','🌻','向日葵'],['tree','🌳','樹'],['mushroom','🍄','香菇'],['sun','☀️','太陽'],['moon','🌙','月亮'],['star','⭐','星星'],['rainbow','🌈','彩虹'],['cloud','☁️','雲'],['umbrella','☂️','雨傘'],['car','🚗','汽車'],['bus','🚌','公車'],['bicycle','🚲','腳踏車'],['plane','✈️','飛機'],['train','🚆','火車'],['ball','⚽','足球'],['basketball','🏀','籃球'],['gift','🎁','禮物'],['balloon','🎈','氣球'],['music','🎵','音符'],['book','📚','書本'],['pencil','✏️','鉛筆'],['key','🔑','鑰匙'],['clock','⏰','鬧鐘'],['hat','🧢','帽子'],['shoes','👟','鞋子'],['sock','🧦','襪子'],['glasses','👓','眼鏡'],['teeth','🪥','牙刷'],['teddy','🧸','玩偶'],['bell','🔔','鈴鐺'],['dice','🎲','骰子'],['puzzle','🧩','拼圖'],['home','🏠','房子'],['camera','📷','相機'],['light','💡','燈泡'],['telephone','☎️','電話'],['mail','✉️','信封'],['cherry','🍒','櫻桃'],['lemon','🍋','檸檬'],['ice','🍦','冰淇淋'],['boat','⛵','帆船'],['rocket','🚀','火箭'],['chick','🐤','小雞'],['frog','🐸','青蛙'],['duck','🦆','鴨子']
+  ].map(([id,emoji,label])=>({id,emoji,label}));
+  const byId=Object.fromEntries(symbols.map(s=>[s.id,s]));
+  const storageKey='cognitive-match-v1';
+  let state={rounds:10,level:'progressive',started:false,complete:false,round:0,scores:[0,0],credited:[false,false],revealed:false,hint:false,wrong:null,pair:null,answersUsed:[]};
+  const $=id=>document.getElementById(id);
+  function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}}
+  function restore(){try{const raw=sessionStorage.getItem(storageKey);if(!raw)return;const x=JSON.parse(raw);if(!x || ![10,15,20].includes(x.rounds) || !['progressive','easy','medium','hard'].includes(x.level))return;if(!Number.isInteger(x.round)||x.round<0||x.round>=x.rounds)return;if(!Array.isArray(x.scores)||x.scores.length!==2||x.scores.some(v=>!Number.isInteger(v)||v<0||v>x.rounds))return;if(x.started&&!x.complete&&(!x.pair||!Array.isArray(x.pair.a)||!Array.isArray(x.pair.b)||!byId[x.pair.answer]))return;state={...state,...x};}catch(e){}}
+  function shuffle(src){const a=[...src];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function count(){if(state.level==='easy')return 4;if(state.level==='medium')return 5;if(state.level==='hard')return 6;const p=(state.round+1)/state.rounds;return p<=.3?4:p<=.7?5:6}
+  function makePair(){const n=count(),choices=symbols.filter(s=>!state.answersUsed.includes(s.id));const ans=shuffle(choices.length?choices:symbols)[0];state.answersUsed.push(ans.id);const other=shuffle(symbols.filter(s=>s.id!==ans.id)).slice(0,(n-1)*2);return {answer:ans.id,a:shuffle([ans.id,...other.slice(0,n-1).map(s=>s.id)]),b:shuffle([ans.id,...other.slice(n-1).map(s=>s.id)])}}
+  function newRound(){state.credited=[false,false];state.revealed=false;state.hint=false;state.wrong=null;state.pair=makePair();save();render()}
+  function start(){state.started=true;state.complete=false;state.round=0;state.scores=[0,0];state.answersUsed=[];newRound()}
+  function reset(){if(state.started&&!window.confirm('要重新開始嗎？目前的題目與分數會清除。'))return;state={rounds:state.rounds,level:state.level,started:false,complete:false,round:0,scores:[0,0],credited:[false,false],revealed:false,hint:false,wrong:null,pair:null,answersUsed:[]};save();render()}
+  function reveal(){if(state.revealed)return;state.revealed=true;state.wrong=null;save();render()}
+  function choose(id){if(state.revealed)return;if(id===state.pair.answer){reveal()}else{state.wrong=id;save();render()}}
+  function award(index){if(!state.revealed)return;state.credited[index]=!state.credited[index];state.scores[index]+=state.credited[index]?1:-1;save();render()}
+  function next(){if(!state.revealed)return;if(state.round+1>=state.rounds){state.complete=true;save();render();window.scrollTo(0,0)}else{state.round++;newRound()}}
+  function renderCard(target,ids){const el=$(target);el.innerHTML='';el.classList.toggle('four',ids.length===4);ids.forEach(id=>{const s=byId[id],b=document.createElement('button');b.type='button';b.className='symbol';if(state.revealed&&id===state.pair.answer)b.classList.add('is-answer');if(!state.revealed&&state.wrong===id)b.classList.add('is-wrong');b.textContent=s.emoji;b.setAttribute('aria-label',s.label);b.title=s.label;b.disabled=state.revealed;b.addEventListener('click',()=>choose(id));el.appendChild(b)})}
+  function selected(){document.querySelectorAll('.rounds-choice').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rounds===state.rounds)));document.querySelectorAll('.level-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===state.level)))}
+  function render(){const inGame=state.started&&!state.complete; $('setupView').hidden=state.started;$('gameView').hidden=!inGame;$('resultView').hidden=!state.complete;$('resetBtn').hidden=!state.started;selected();
+    if(state.complete){$('resultSubtitle').textContent=`大家一起完成了 ${state.rounds} 題觀察挑戰！`;$('finalBlue').textContent=state.scores[0];$('finalOrange').textContent=state.scores[1];return}
+    if(!inGame)return;
+    const n=count();$('progressText').textContent=`第 ${state.round+1} / ${state.rounds} 題`;$('difficultyText').textContent=n===4?'暖身難度 · 4 個圖案':n===5?'標準難度 · 5 個圖案':'挑戰難度 · 6 個圖案';const progress=(state.round+1)/state.rounds*100;$('progressFill').style.width=progress+'%';$('progressBar').setAttribute('aria-valuenow',String(Math.round(progress)));
+    $('blueTurn').textContent=`第 ${(state.round%10)+1} 位代表`;$('orangeTurn').textContent=`第 ${(state.round%10)+1} 位代表`;$('blueScore').textContent=state.scores[0];$('orangeScore').textContent=state.scores[1];
+    renderCard('cardA',state.pair.a);renderCard('cardB',state.pair.b);
+    const fb=$('feedback');fb.className='feedback';if(state.revealed){fb.textContent=`找到了！兩張卡都有「${byId[state.pair.answer].label}」 ${byId[state.pair.answer].emoji}`;fb.classList.add('good')}
+    else if(state.wrong){fb.textContent='這個圖案沒有同時出現在兩張卡上，再慢慢比較看看。'}
+    else if(state.hint){fb.textContent='小提示：先觀察左邊，再到右邊逐一比對形狀和顏色。';fb.classList.add('hint')}
+    else fb.textContent='從第一個圖案開始，一個一個比較看看。';
+    $('hintBtn').disabled=state.revealed;$('hintBtn').textContent=state.hint?'💡 已提供提示':'💡 給一點提示';$('revealBtn').disabled=state.revealed;$('revealBtn').textContent=state.revealed?'✓ 答案已公布':'👀 公布答案';$('nextBtn').disabled=!state.revealed;$('nextBtn').textContent=state.round+1===state.rounds?'完成活動 →':'下一題 →';
+    $('blueAward').disabled=!state.revealed;$('orangeAward').disabled=!state.revealed;$('blueAward').textContent=state.credited[0]?'✓ 藍隊已加分（點擊取消）':'＋1 藍隊';$('orangeAward').textContent=state.credited[1]?'✓ 橘隊已加分（點擊取消）':'＋1 橘隊';
+  }
+  document.querySelectorAll('.rounds-choice').forEach(b=>b.addEventListener('click',()=>{state.rounds=+b.dataset.rounds;save();selected()}));
+  document.querySelectorAll('.level-choice').forEach(b=>b.addEventListener('click',()=>{state.level=b.dataset.level;save();selected()}));
+  $('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',()=>{state.started=false;state.complete=false;save();render();window.scrollTo(0,0)});
+  $('hintBtn').addEventListener('click',()=>{if(!state.revealed){state.hint=true;state.wrong=null;save();render()}});
+  $('revealBtn').addEventListener('click',reveal);$('nextBtn').addEventListener('click',next);$('blueAward').addEventListener('click',()=>award(0));$('orangeAward').addEventListener('click',()=>award(1));$('resetBtn').addEventListener('click',reset);
+  $('homeLink').addEventListener('click',e=>{e.preventDefault();if(!state.started){window.scrollTo(0,0)}else reset()});
+  $('fullBtn').addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){alert('這個瀏覽器無法切換全螢幕；可以使用鍵盤 F11。')}});
+  document.addEventListener('fullscreenchange',()=>{$('fullBtn').textContent=document.fullscreenElement?'↙ 離開全螢幕':'⛶ 全螢幕'});
+  restore();render();
+})();
+</script>
+</body>
+</html>

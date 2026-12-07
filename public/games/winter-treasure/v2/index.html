@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eff7fb">
+  <meta name="description" content="冬季視知覺找物品遊戲：數量分級、種類分級、背景豐富度可調整，可隨時切換彩色、黑白灰階與高對比黑白，適合團體投影操作。">
+  <title>冬季尋寶隊｜視知覺認知團體</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">❄</div>
+        <div><div class="brand-kicker">WINTER SEARCH CLUB</div><h1>冬季尋寶隊 <span>找一找！</span></h1></div>
+      </div>
+      <div class="header-right">
+        <span class="offline-pill"><span class="status-dot"></span> 離線可玩・免登入</span>
+        <button class="header-fullscreen" id="fullscreenTop" type="button" aria-label="切換全螢幕">⛶ <span>全螢幕</span></button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <aside class="settings-panel" aria-label="遊戲設定">
+        <div class="panel-heading"><div><div class="eyebrow">FACILITATOR TOOLS</div><h2>活動設定</h2></div><span class="tiny-symbol" aria-hidden="true">⚙</span></div>
+        <p class="panel-description">依個案能力調整挑戰。每回合只需「看圖、找圖、點一下」。</p>
+
+        <section class="setting-section" aria-labelledby="modeTitle">
+          <div class="section-head"><h3 id="modeTitle">① 挑戰方式</h3><span>二選一</span></div>
+          <div class="mode-switch" role="group" aria-label="挑戰方式">
+            <button class="mode-btn selected" data-mode="quantity" type="button"><span class="mode-emoji">🔢</span><strong>數量分級</strong><small>練習持續搜尋</small></button>
+            <button class="mode-btn" data-mode="types" type="button"><span class="mode-emoji">🧩</span><strong>種類分級</strong><small>練習辨認多類</small></button>
+          </div>
+        </section>
+
+        <section class="setting-section" aria-labelledby="levelTitle">
+          <div class="section-head"><h3 id="levelTitle">② 難度等級</h3><span id="levelConstraint">1–2 種／6–8 個</span></div>
+          <div class="level-row" role="group" aria-label="難度等級">
+            <button type="button" data-level="1" class="level-btn active"><span>1</span><strong>入門</strong></button>
+            <button type="button" data-level="2" class="level-btn"><span>2</span><strong>基礎</strong></button>
+            <button type="button" data-level="3" class="level-btn"><span>3</span><strong>挑戰</strong></button>
+          </div>
+          <p class="hint-copy" id="levelDescription">先辨認少數種類，建立成功經驗。</p>
+        </section>
+
+        <section class="setting-section" aria-labelledby="catalogTitle">
+          <div class="section-head"><h3 id="catalogTitle">③ 選擇要找的物品</h3><button id="quickChoose" class="text-button" type="button">換一組</button></div>
+          <div id="catalog" class="catalog" role="group" aria-label="可選的冬季物品"></div>
+          <p id="selectionNote" class="selection-note" aria-live="polite"></p>
+        </section>
+
+        <section class="setting-section" aria-labelledby="countTitle">
+          <div class="section-head"><h3 id="countTitle">④ 總共要找幾個？</h3><strong class="count-emphasis" id="countValue">6 個</strong></div>
+          <div class="count-choices" id="countChoices" role="group" aria-label="目標數量"></div>
+        </section>
+
+        <section class="setting-section" aria-labelledby="displayTitle">
+          <div class="section-head"><h3 id="displayTitle">⑤ 畫面豐富度</h3><span>可獨立調整</span></div>
+          <div class="density-row" role="group" aria-label="背景干擾程度">
+            <button type="button" data-density="light" class="density-btn active"><span>🌤</span><strong>清爽</strong></button>
+            <button type="button" data-density="medium" class="density-btn"><span>❄</span><strong>一般</strong></button>
+            <button type="button" data-density="busy" class="density-btn"><span>🎊</span><strong>熱鬧</strong></button>
+          </div>
+          <label for="sceneSelect" class="form-label">冬季場景</label>
+          <select id="sceneSelect" class="scene-select">
+            <option value="village">雪地小鎮</option>
+            <option value="sweater">繽紛冬季圖案</option>
+            <option value="market">冬季禮物市集</option>
+          </select>
+          <div class="options-line"><label><input id="soundToggle" type="checkbox"><span>音效提示</span></label><label><input id="timerToggle" type="checkbox"><span>顯示計時</span></label></div>
+        </section>
+
+        <section class="setting-section visual-settings" aria-labelledby="visualTitle">
+          <div class="section-head"><h3 id="visualTitle">⑥ 畫面色彩</h3><span>遊戲中立即切換</span></div>
+          <div class="visual-row" role="group" aria-label="畫面色彩模式">
+            <button type="button" class="visual-btn active" data-visual="color" aria-pressed="true"><span class="visual-icon" aria-hidden="true">🎨</span><strong>彩色</strong></button>
+            <button type="button" class="visual-btn" data-visual="gray" aria-pressed="false"><span class="visual-icon monochrome-icon" aria-hidden="true">◐</span><strong>黑白灰階</strong></button>
+            <button type="button" class="visual-btn" data-visual="high" aria-pressed="false"><span class="visual-icon contrast-icon" aria-hidden="true">◑</span><strong>高對比黑白</strong></button>
+          </div>
+          <p class="visual-help" id="visualHelp" aria-live="polite">目前為彩色畫面。可在進行中切換，不重置題目或計分。</p>
+        </section>
+
+        <button type="button" class="start-button" id="startBtn"><span>▶</span> 開始新回合 <span class="button-arrow">→</span></button>
+        <div class="settings-bottom">物品、分級與背景在新回合套用；畫面色彩可隨時切換。</div>
+      </aside>
+
+      <main class="play-area">
+        <section class="session-card" aria-label="遊戲進度">
+          <div class="session-upper">
+            <div><div class="eyebrow" id="roundTag">READY TO PLAY</div><h2 id="sessionTitle">準備好找冬季物品了嗎？</h2><p id="sessionSubtitle">請選擇左側設定，再按「開始新回合」。</p></div>
+            <div class="big-progress"><div class="progress-numbers"><strong id="foundCount">0</strong><span>/ <span id="goalCount">6</span></span></div><small>已找到</small></div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="尋寶進度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="targets-heading"><strong>🔎 這回合找這些：</strong><div id="timerReadout" class="timer-readout" hidden>⏱ <span id="timerValue">00:00</span></div></div>
+          <div class="target-strip" id="targetStrip"></div>
+        </section>
+
+        <section class="game-panel" aria-label="冬季物品搜尋遊戲">
+          <div class="game-toolbar"><div class="game-status"><span class="game-dot"></span><span id="gameStatus">等待開始</span></div>
+            <div class="toolbar-actions">
+              <button type="button" class="tool-button visual-quick" id="visualQuickBtn" aria-label="立即切換彩色與黑白畫面" aria-pressed="false">◐ 黑白畫面</button>
+              <button type="button" class="tool-button" id="hintBtn" disabled title="標示一個尚未找到的物品">💡 提示</button>
+              <button type="button" class="tool-button" id="pauseBtn" disabled>⏸ 暫停</button>
+              <button type="button" class="tool-button" id="reshuffleBtn" disabled title="不清除已找到的進度，重排未找到物品">⤨ 重排</button>
+              <button type="button" class="tool-button icon-only" id="fullscreenBtn" title="切換全螢幕" aria-label="切換全螢幕">⛶</button>
+            </div>
+          </div>
+          <div class="board-scroll">
+            <div class="game-board scene-village" id="gameBoard" aria-label="點選要找的冬季物品">
+              <svg class="scene-svg" id="sceneSvg" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="board-objects" id="boardObjects"></div>
+              <div class="board-overlay" id="introOverlay">
+                <div class="intro-card"><div class="intro-icons" aria-hidden="true">❄️ 🌲 🧣</div><div class="intro-sup">WINTER VISUAL SEARCH</div><h3>一起找找看！</h3><p>看看上面的任務圖示，<br>從冬季圖案中找出一樣的物品。</p><button class="overlay-button" type="button" id="introStartBtn">開始尋寶 →</button></div>
+              </div>
+              <div class="board-overlay hidden" id="pauseOverlay"><div class="overlay-dialog"><div class="overlay-graphic">⏸</div><h3>休息一下</h3><p>休息好後再繼續，不會失去進度。</p><button type="button" id="resumeBtn" class="overlay-button">繼續遊戲 →</button></div></div>
+              <div class="board-overlay hidden" id="finishOverlay"><div class="overlay-dialog finish-dialog"><div class="overlay-graphic">🏆</div><div class="intro-sup">MISSION COMPLETE!</div><h3>太棒了，全部找到！</h3><p id="finishCopy">一起完成了冬季尋寶任務。</p><button type="button" id="playAgainBtn" class="overlay-button">再玩一回合 →</button></div></div>
+            </div>
+          </div>
+          <div class="game-footer"><div class="feedback-message" id="feedbackMessage" role="status" aria-live="polite">點擊目標圖案，答對就會留下完成記號。</div><div class="footer-note">✔ 沒有扣分　✔ 可隨時提示　✔ 適合輪流上前操作</div></div>
+        </section>
+        <section class="teacher-note"><div class="teacher-note-icon">✦</div><div><strong>帶領小提醒</strong><p>Allen 3 或需要較多協助的個案，建議「種類分級 1＋清爽背景＋彩色」，先示範「看任務圖 → 找相同圖 → 點一下」。熟悉後可改為黑白灰階；高對比黑白適用於需要較明顯輪廓的練習，但不一定對每位個案較容易。避免一次同時增加目標數、干擾物與色彩難度。</p></div></section>
+      </main>
+    </div>
+    <footer class="site-footer">冬季尋寶隊・認知團體活動輔助工具　｜　所有遊戲運算皆在本機完成，不收集個案資料。</footer>
+  </div>
+</body>
+</html>

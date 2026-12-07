@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b3b">
+<meta name="description" content="急性精神科職能治療認知團體：以全聯DM商品練習生活採購、心算與預算決策。">
+<title>生活決策室｜超市採購任務</title>
+<style>
+:root{--navy:#142839;--navy2:#1c3446;--ink:#203246;--muted:#6d7e8e;--teal:#087d87;--teallight:#def3f0;--warm:#c2a17d;--background:#f2f5f6;--white:#fff;--line:#e4ebed;--blue:#3975c5;--orange:#c98447;--shadow:0 12px 30px rgba(30,50,66,.045)}*{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}body{margin:0;color:var(--ink);background:var(--background)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5ccac9;outline-offset:2px}.app-shell{display:flex;min-height:100vh}.sidebar{width:292px;flex:0 0 292px;background:var(--navy);color:#edf4f5;padding:24px 19px;min-height:100vh;position:sticky;top:0;height:100vh;overflow-y:auto}.brand{display:flex;align-items:center;gap:11px;padding:2px 5px 27px;border-bottom:1px solid #324957}.brand-mark{width:43px;height:43px;border-radius:12px;background:#dfe7df;color:#24494a;display:grid;place-items:center;font-family:Georgia,serif;font-size:25px;font-weight:700}.brand-mark span{font:700 14px system-ui;vertical-align:super;color:#378d83}.brand strong{display:block;font-size:19px;letter-spacing:.08em}.brand small{display:block;font-size:9px;color:#aabfc7;letter-spacing:.19em;margin-top:2px}.side-head{margin:29px 6px 28px}.side-eyebrow,.eyebrow{letter-spacing:.13em;font-weight:700;color:#6a8a98;font-size:10px}.side-head h2{font-size:21px;margin:6px 0}.side-head p{font-size:12px;color:#aec1c7;margin:0}.set-section{margin:24px 2px}.set-label{display:block;color:#dce9eb;font-size:12px;font-weight:700;margin-bottom:10px}.choice-grid{display:grid;gap:7px}.choice-grid.two{grid-template-columns:repeat(2,1fr)}.choice-grid.three{grid-template-columns:repeat(3,1fr)}.choice{background:#203a4b;color:#d9e8e9;border:1px solid #365263;border-radius:9px;min-height:65px;padding:11px 4px}.choice b{display:block;font-size:13px}.choice span{display:block;font-size:10px;color:#aec2c7;margin-top:5px}.choice.active{border-color:#98d8ca;background:#2a5358;box-shadow:inset 0 0 0 1px #98d8ca}.help{font-size:11px;color:#aec1c7;line-height:1.7;margin:9px 2px}select{width:100%;border:1px solid #607481;color:white;border-radius:8px;background:#213d50;padding:10px}select option{color:#1a2d38;background:white}.side-actions{display:grid;gap:7px}.side-tool{width:100%;text-align:left;padding:12px;border:1px solid #345264;background:#1c3546;border-radius:8px;color:#e0eff1;font-size:13px}.side-tool:hover,.side-tool:focus-visible{background:#294b5d}.side-tool span{margin-right:8px;color:#9ac8c8;font-size:17px}.sidebar-note{border:1px solid #375262;background:#213949;border-radius:12px;padding:15px;margin:37px 2px 10px}.sidebar-note strong{color:#ccdfdf;font-size:12px}.sidebar-note p{font-size:11px;line-height:1.75;color:#acc3c7}.main-area{min-width:0;flex:1}.topbar{background:#fff;border-bottom:1px solid var(--line);padding:25px 37px;display:flex;align-items:center;justify-content:space-between;gap:20px}.topbar h1{font-size:25px;margin:7px 0 0;letter-spacing:.018em}.topbar h1 span{font-size:14px;font-weight:500;color:#71818d}.top-actions{display:flex;gap:8px}.btn{border:1px solid transparent;border-radius:9px;padding:11px 15px;font-weight:750;font-size:12px;white-space:nowrap}.btn.primary{color:white;background:#137b82;border-color:#137b82}.btn.primary:hover{background:#096b73}.btn.secondary{color:#36536b;background:white;border-color:#d9e3e8}.btn.secondary:hover,.btn.ghost:hover{background:#eef7f7}.btn.ghost{background:#f2f5f6;color:#456171;border-color:#ecf1f3}.btn.wide{width:100%;font-size:14px;padding:14px}.work-area{max-width:1530px;margin:auto;padding:23px 32px 45px}.summary-row{display:grid;grid-template-columns:.8fr 1fr 1.4fr 1fr;gap:1px;background:#e3e9ec;border:1px solid #e3e9ec;border-radius:12px;overflow:hidden}.summary-cell{background:white;padding:17px 19px}.summary-cell>span{display:block;color:var(--muted);font-size:11px}.summary-cell>strong{display:block;margin-top:6px;font-size:19px;letter-spacing:.01em}.summary-cell strong small{color:#738795;font-size:12px;font-weight:500}.summary-cell.current-turn{background:#eaf3f2}.summary-cell.current-turn strong{color:#08727d}.score-board{display:grid;grid-template-columns:1fr 52px 1fr;align-items:center;gap:10px;margin:16px 0}.score{display:flex;align-items:center;justify-content:space-between;border-radius:12px;padding:12px 17px;border:1px solid #e6eced;background:white;box-shadow:var(--shadow)}.score.side-blue{border-left:5px solid #497fce}.score.side-orange{border-left:5px solid #ce8c52}.score-label{display:block;font-size:11px;color:#70808d;letter-spacing:.06em}.score strong{font-size:28px;line-height:1.25}.score-vs{text-align:center;font-weight:900;color:#9aabb1;font-size:13px}.score-step{display:flex;gap:5px}.score-step button{border:1px solid #d9e5e8;background:#f6f9f9;border-radius:6px;width:30px;height:30px;color:#49707c;font-size:17px}.task-panel{background:var(--white);border:1px solid var(--line);padding:23px 26px 20px;border-radius:13px;box-shadow:var(--shadow);margin-bottom:18px}.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.task-top h2{font-size:24px;margin:7px 0}.reward-chip{font-size:12px;color:#188079;background:#e9f5f2;border-radius:25px;font-weight:750;padding:9px 12px}.task-lead{font-size:14px;color:#546b79;margin:6px 0 19px;line-height:1.8}.task-meta{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e9eef0;border-bottom:1px solid #e9eef0;padding:15px 0;gap:8px}.meta span{display:block;font-size:11px;color:#82909b}.meta strong{display:block;margin-top:4px;font-size:17px}.requirement-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.req{padding:9px 11px;border-radius:7px;background:#f1f5f6;color:#334b59;font-size:12px;font-weight:700}.req::before{content:'✓';display:inline-block;color:var(--teal);margin-right:7px}.event-banner{background:#fff4e3;border-left:4px solid #c78b45;padding:13px 14px;margin-top:13px;font-size:13px;color:#725029;border-radius:4px;line-height:1.65}.content-grid{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(295px,1fr);gap:18px;align-items:start}.catalogue,.basket{background:white;border:1px solid var(--line);border-radius:13px;padding:21px 22px;box-shadow:var(--shadow);min-width:0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:11px}.section-title h2{font-size:18px;margin:5px 0 0}.tiny-tag{font-size:11px;border-radius:8px;padding:7px 9px;color:#5a7480;background:#f1f5f6}.section-hint{color:#7b8a94;margin:10px 0 18px;font-size:11px}.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.product-card{border:1px solid #e1e9eb;border-radius:11px;padding:13px 12px 11px;display:flex;flex-direction:column;gap:8px;min-height:185px;transition:border-color .15s,background .15s}.product-card:hover{border-color:#90c8c5}.product-card.unavailable{opacity:.45}.product-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.product-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:#f0f5f3;font-size:24px}.product-cat{color:#778893;border:1px solid #e2e9eb;padding:4px 6px;border-radius:5px;font-size:9px}.product-name{font-weight:700;font-size:13px;line-height:1.45}.product-spec{font-size:10px;color:#87949d;line-height:1.4}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}.price{font-weight:850;font-size:19px;color:#224154;letter-spacing:-.05em}.price small{font-size:10px;letter-spacing:0}.add-btn{border:1px solid #bedddc;background:#eaf7f4;color:#0a7179;border-radius:7px;padding:8px;font-weight:800;font-size:12px;white-space:nowrap}.add-btn:hover{background:#d5eee9}.source{font-size:9px;color:#8b9da4}.mini-link{border:0;background:transparent;color:#287b86;font-weight:700;font-size:12px}.basket-list{border-top:1px solid #edf1f2;margin-top:16px;min-height:135px;max-height:260px;overflow-y:auto}.empty-cart{color:#a1afb5;text-align:center;padding:33px 10px;font-size:12px}.cart-row{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #edf1f2}.cart-row-name{flex:1;min-width:0}.cart-row-name strong{display:block;font-size:12px}.cart-row-name small{font-size:10px;color:#81949d}.qty{display:flex;align-items:center;gap:6px}.qty button{background:#f4f6f6;border:1px solid #e1e8eb;border-radius:5px;width:25px;height:27px}.qty strong{min-width:16px;text-align:center}.basket-count{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6f858e;margin:15px 0}.basket-count strong{color:#264758}.amount-hidden{background:#edf5f4;padding:12px;border-radius:9px;margin-bottom:18px}.amount-hidden span{display:block;color:#5b7982;font-size:11px}.amount-hidden strong{font-size:12px;display:block;margin:5px 0}.amount-hidden small{font-size:10px;color:#81969c}.calculate{display:grid;gap:8px}.calculate label{font-size:12px;font-weight:700;color:#445e6b}.calculate input{width:100%;border:1px solid #dbe5e9;border-radius:8px;padding:11px 12px;font-size:18px;color:#233f4d;background:#fff}.calculate input+label{margin-top:6px}.calculate .btn{margin-top:8px}.result-box{border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:13px;background:#fef6e9;color:#86562d}.result-box.ok{background:#e6f5f0;color:#176d61}.result-box strong{font-size:14px}.result-box ul{margin:5px 0;padding-left:18px}.control-strip{margin-top:18px;padding:17px 19px;background:#e8eff0;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:15px}.control-intro strong{display:block;font-size:13px}.control-intro span{display:block;font-size:11px;color:#718591;margin-top:4px}.control-buttons{display:flex;flex-wrap:wrap;gap:7px;justify-content:end}.footer-note{margin:22px 1px 0;font-size:10px;color:#80919b;line-height:1.8}.footer-note span{float:right}.mobile-menu{display:none}.overlay{position:fixed;inset:0;background:rgba(15,34,46,.62);z-index:20}.dialog{position:fixed;z-index:25;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:15px;padding:24px;width:min(950px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 35px 90px rgba(10,30,44,.32)}.dialog.slim{width:min(600px,calc(100vw - 24px))}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.dialog-head h2{margin:5px 0;font-size:23px}.icon-button{border:0;background:#f2f5f6;border-radius:9px;width:36px;height:36px}.dialog-desc{font-size:13px;color:#718590;line-height:1.6}.product-edit-tools{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.edit-table-wrap{overflow:auto;max-height:55vh}.edit-table{width:100%;border-collapse:collapse;min-width:740px}.edit-table th{text-align:left;background:#f0f4f5;font-size:11px;color:#526b77;padding:10px 7px;position:sticky;top:0}.edit-table td{border-bottom:1px solid #e7edef;padding:7px 4px}.edit-table td input,.edit-table td select{width:100%;padding:7px;border:1px solid #dae5e8;border-radius:6px;background:white;color:#284454;font-size:12px}.edit-table .del{border:0;background:#fff1ef;color:#b55b52;border-radius:5px;padding:8px}.dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:15px;border-top:1px solid #ecf0f0;margin-top:16px;font-size:11px;color:#84949d}.history-content{max-height:50vh;overflow:auto}.history-row{display:grid;grid-template-columns:70px 1fr 100px;gap:10px;padding:11px 0;border-bottom:1px solid #e9eef0;font-size:12px}.history-row strong{font-size:12px}.history-row span{color:#647b88}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);transition:transform .25s;z-index:60;background:#223f4e;color:#fff;border-radius:9px;box-shadow:0 10px 22px #0002;padding:13px 18px;max-width:85vw;text-align:center;font-size:13px;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0)}.divider-dot{color:#aaa}.mobile-menu{color:#426071}.projector .sidebar{display:none}.projector .work-area{max-width:1780px}.projector .products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.projector .product-card{min-height:205px}.projector .product-name{font-size:16px}.projector .price{font-size:23px}.projector .task-lead,.projector .req{font-size:16px}.projector .topbar h1{font-size:30px}
+@media(max-width:1250px){.sidebar{width:255px;flex-basis:255px}.work-area{padding:20px}.topbar{padding:20px}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projector .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar h1{font-size:22px}}
+@media(max-width:860px){.sidebar{position:fixed;top:0;left:0;z-index:24;transform:translateX(-100%);transition:transform .2s;width:300px;max-width:87vw}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block;border:0;background:#f2f6f6;border-radius:7px;padding:7px;margin-right:7px}.topbar{padding:17px}.topbar h1{font-size:20px}.topbar h1 span{display:none}.top-actions .btn{padding:8px}.work-area{padding:16px}.summary-row{grid-template-columns:1fr 1fr}.summary-cell{padding:12px}.summary-cell>strong{font-size:16px}.content-grid{grid-template-columns:1fr}.products-grid,.projector .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.control-strip{align-items:start;flex-direction:column}.control-buttons{justify-content:start}.footer-note span{float:none;display:block}}
+@media(max-width:600px){.topbar{align-items:start;gap:9px}.topbar h1{font-size:18px}.top-left .eyebrow{font-size:9px}.top-actions{flex-direction:column}.top-actions .btn{font-size:10px;padding:7px}.score-board{grid-template-columns:1fr 25px 1fr;gap:4px}.score{padding:10px 9px}.score strong{font-size:21px}.score-step button{width:25px;height:27px}.score-label{font-size:9px}.score-vs{font-size:11px}.task-panel,.catalogue,.basket{padding:17px 14px}.task-top h2{font-size:21px}.task-meta{grid-template-columns:1fr 1fr}.meta strong{font-size:14px}.products-grid,.projector .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-card{padding:11px 9px;min-height:182px}.product-name{font-size:12px}.product-foot{flex-wrap:wrap}.price{font-size:17px}.add-btn{margin-left:auto}.reward-chip{font-size:10px}.control-buttons .btn{flex:1}.dialog{padding:14px}.product-edit-tools .btn{flex:1}.footer-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important}}
+
+</style>
+
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">D<span>+</span></div><div><strong>生活決策室</strong><small>OT COGNITIVE LAB</small></div></div>
+    <div class="side-head"><span class="side-eyebrow">SESSION SETUP</span><h2>團體設定</h2><p>教師控制台 · 設定後隨時可以換題</p></div>
+    <section class="set-section"><label class="set-label">01　遊戲模式</label>
+      <div class="choice-grid two" id="modeChoices">
+        <button type="button" class="choice active" data-mode="teams"><b>雙隊競賽</b><span>藍隊 vs 橘隊</span></button>
+        <button type="button" class="choice" data-mode="coop"><b>全體合作</b><span>20人 vs 電腦老師</span></button>
+      </div>
+    </section>
+    <section class="set-section"><label class="set-label">02　認知難度</label>
+      <div class="choice-grid three" id="levelChoices">
+        <button type="button" class="choice active" data-level="easy"><b>簡單</b><span>2種</span></button>
+        <button type="button" class="choice" data-level="medium"><b>進階</b><span>3種</span></button>
+        <button type="button" class="choice" data-level="hard"><b>困難</b><span>4類</span></button>
+      </div>
+      <p class="help" id="levelSummary">從6件商品中找出指定2件，練習加總與找零。</p>
+    </section>
+    <section class="set-section"><label class="set-label" for="roundCount">03　題目數量</label><select id="roundCount"><option value="5">5 題｜短時段</option><option value="10" selected>10 題｜建議</option><option value="15">15 題｜延長</option><option value="20">20 題｜完整</option></select></section>
+    <section class="set-section"><label class="set-label">04　教師工具</label><div class="side-actions"><button type="button" class="side-tool" id="editProductsBtn"><span>▤</span> 編輯商品與價格</button><button type="button" class="side-tool" id="historyBtn"><span>▦</span> 查看任務紀錄</button><button type="button" class="side-tool" id="exportBtn"><span>↓</span> 匯出成績 CSV</button></div></section>
+    <div class="sidebar-note"><strong>教學提醒</strong><p>網頁中的商品價格參照上傳的全聯 DM，促銷期間、組合規格請以原刊物為準。突發事件及模擬折價是教學情境，非真實促銷。</p></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar"><div class="top-left"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="開啟設定選單">☰</button><span class="eyebrow">CLINICAL ACTIVITY / 生活認知訓練</span><h1>超市採購挑戰 <span>／ 生活決策室</span></h1></div><div class="top-actions"><button type="button" id="projectorBtn" class="btn ghost">⛶ 投影模式</button><button type="button" id="resetBtn" class="btn ghost">↺ 重設活動</button></div></header>
+    <main class="work-area">
+      <div class="summary-row"><div class="summary-cell"><span>目前關卡</span><strong id="roundIndicator">01 <small>/ 10</small></strong></div><div class="summary-cell"><span>任務難度</span><strong id="levelIndicator">簡單任務</strong></div><div class="summary-cell"><span>題庫來源</span><strong>全聯 DM <small>2026.10–12</small></strong></div><div class="summary-cell current-turn"><span id="turnTitle">本題作答</span><strong id="turnIndicator">藍隊</strong></div></div>
+      <section class="score-board" aria-label="隊伍計分"><div class="score side-blue"><div><span class="score-label" id="leftScoreName">藍隊 BLUE</span><strong id="leftScore">0</strong></div><div class="score-step"><button type="button" data-score="left" data-delta="-5" aria-label="藍隊減5分">−</button><button type="button" data-score="left" data-delta="5" aria-label="藍隊加5分">＋</button></div></div><div class="score-vs" id="scoreVs">VS</div><div class="score side-orange"><div><span class="score-label" id="rightScoreName">橘隊 ORANGE</span><strong id="rightScore">0</strong></div><div class="score-step"><button type="button" data-score="right" data-delta="-5" aria-label="橘隊減5分">−</button><button type="button" data-score="right" data-delta="5" aria-label="橘隊加5分">＋</button></div></div></section>
+      <section class="task-panel" aria-labelledby="taskName"><div class="task-top"><div><span class="eyebrow">TODAY'S CHALLENGE <span class="divider-dot">·</span> 任務卡</span><h2 id="taskName">採購清單核對</h2></div><div class="reward-chip" id="rewardChip">完成 +10 分</div></div><p class="task-lead" id="taskDescription">請按照購物清單挑選商品，完成預算計算。</p><div class="task-meta"><div class="meta"><span>購物預算</span><strong id="budgetText">NT$ 0</strong></div><div class="meta"><span>任務要求</span><strong id="taskKind">指定商品</strong></div><div class="meta"><span>目前情境</span><strong id="eventStatus">正常供貨</strong></div></div><div class="requirement-list" id="requirementList"></div><div id="eventBanner" class="event-banner" hidden></div></section>
+      <div class="content-grid"><section class="catalogue" aria-labelledby="catalogueTitle"><div class="section-title"><div><span class="eyebrow">PRODUCT SHELF</span><h2 id="catalogueTitle">本題商品架</h2></div><div class="tiny-tag" id="productCount">6 件可選</div></div><p class="section-hint">點選「＋ 加入」購物車，標示的價格是每個商品單位售價。</p><div class="products-grid" id="productGrid" aria-live="polite"></div></section>
+        <aside class="basket" aria-label="購物車與計算"><div class="section-title"><div><span class="eyebrow">CHECKOUT DESK</span><h2>購物車與結帳</h2></div><button type="button" class="mini-link" id="clearCartBtn">清空</button></div><div id="basketList" class="basket-list"><p class="empty-cart">購物車尚未加入商品</p></div><div class="basket-count"><span>已選件數</span><strong id="cartCount">0 件</strong></div><div class="amount-hidden" id="hiddenAmount"><span>購物金額</span><strong>請先心算，再填寫答案</strong><small>系統不會提前顯示合計</small></div><div class="calculate"><label for="totalInput">你們算出的總金額（元）</label><input id="totalInput" type="number" min="0" step="0.5" inputmode="decimal" placeholder="例如：185.5"><label for="changeInput">你們算出的找零金額（元）</label><input id="changeInput" type="number" min="0" step="0.5" inputmode="decimal" placeholder="例如：14.5"><button type="button" class="btn primary wide" id="checkBtn">核對採購與計算 →</button></div><div id="resultBox" class="result-box" hidden role="status"></div></aside></div>
+      <section class="control-strip" aria-label="帶領者操作"><div class="control-intro"><strong>教師操作列</strong><span>可自由發題，沒有倒數壓力</span></div><div class="control-buttons"><button type="button" class="btn secondary" id="hintBtn">◎ 提示</button><button type="button" class="btn secondary" id="eventBtn">⚑ 突發事件</button><button type="button" class="btn secondary" id="revealBtn">◉ 公布答案</button><button type="button" class="btn secondary" id="skipBtn">略過此題</button><button type="button" class="btn primary" id="nextBtn">下一題 →</button></div></section>
+      <footer class="footer-note">設計用途：成人精神科認知團體｜促進注意力、工作記憶、基本計算與生活決策。題庫價格僅供活動計算，未連接商店即時售價或庫存。<span>版次 1.0 · 離線可用</span></footer>
+    </main>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="dialog" id="productDialog" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle" hidden><div class="dialog-head"><div><span class="eyebrow">CATALOGUE EDITOR</span><h2 id="productDialogTitle">編輯教學商品題庫</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉">✕</button></div><p class="dialog-desc">修改商品與價格後，新題目才會套用。可自行加入新的 DM 商品；資料只儲存在目前瀏覽器。</p><div class="product-edit-tools"><button class="btn secondary" id="addProductBtn" type="button">＋ 新增商品</button><button class="btn secondary" id="restoreProductsBtn" type="button">還原內建題庫</button><button class="btn secondary" id="downloadProductsBtn" type="button">匯出題庫 JSON</button><button class="btn secondary" id="uploadProductsBtn" type="button">匯入題庫 JSON</button><input id="uploadProductsInput" type="file" accept=".json,application/json" hidden></div><div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>名稱</th><th>類別</th><th>價格</th><th>規格</th><th>來源頁</th><th>移除</th></tr></thead><tbody id="productEditRows"></tbody></table></div><div class="dialog-foot"><span id="editCount"></span><button type="button" id="saveProductsBtn" class="btn primary">儲存題庫變更</button></div></div>
+<div class="dialog slim" id="historyDialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden><div class="dialog-head"><div><span class="eyebrow">ACTIVITY REPORT</span><h2 id="historyTitle">本次團體紀錄</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉">✕</button></div><div id="historyContent" class="history-content"></div><div class="dialog-foot"><span>僅保存任務分數，請勿輸入病人個資。</span><button class="btn primary close-dialog" type="button">完成</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* 生活決策室 v1.0 — offline first, no external dependencies, no patient data. */
+const CATEGORIES=['食品','飲料','乳品','清潔','紙品','日用'];
+const FAMILY={食品:'食品',飲料:'飲料',乳品:'飲料',清潔:'清潔',紙品:'紙品',日用:'清潔'};
+const EMOJI={食品:'🍞',飲料:'🥤',乳品:'🥛',清潔:'🧴',紙品:'🧻',日用:'🛒'};
+const INITIAL_PRODUCTS=[
+ {id:'px001',name:'統一麵（大號）',category:'食品',price:68,unit:'75g × 5包',page:32},
+ {id:'px002',name:'味王香辣牛肉湯麵',category:'食品',price:64,unit:'87g × 5包',page:32},
+ {id:'px003',name:'維力炸醬湯麵',category:'食品',price:72,unit:'95g × 5包',page:32},
+ {id:'px004',name:'維力杯麵',category:'食品',price:19,unit:'56–58g／杯',page:32},
+ {id:'px005',name:'五木蔬麥麵',category:'食品',price:85,unit:'750g／包',page:32},
+ {id:'px006',name:'咖啡菠蘿麵包',category:'食品',price:35,unit:'120g／包',page:50},
+ {id:'px007',name:'咖啡香可頌',category:'食品',price:45,unit:'120g／包',page:50},
+ {id:'px008',name:'摩卡咖啡麵包',category:'食品',price:39,unit:'120g／包',page:50},
+ {id:'px009',name:'咖啡雙色吐司',category:'食品',price:59,unit:'4片／206g',page:50},
+ {id:'px010',name:'原味奶油餐包',category:'食品',price:49,unit:'1份',page:50},
+ {id:'px011',name:'維大力汽水',category:'飲料',price:27,unit:'600ml／瓶',page:31},
+ {id:'px012',name:'寶礦力水得',category:'飲料',price:38,unit:'1460ml／瓶',page:31},
+ {id:'px013',name:'BIOES 100%蘋果汁',category:'飲料',price:89,unit:'1000ml／瓶',page:31},
+ {id:'px014',name:'Only 100%蘋果汁',category:'飲料',price:89,unit:'900ml／瓶',page:31},
+ {id:'px015',name:'Sparkle礦泉水',category:'飲料',price:119,unit:'330ml × 20瓶',page:5},
+ {id:'px016',name:'義美全脂鮮乳',category:'乳品',price:86,unit:'1000ml／瓶',page:38},
+ {id:'px017',name:'林鳳營鮮乳',category:'乳品',price:85,unit:'936ml／瓶',page:38},
+ {id:'px018',name:'光泉鮮乳',category:'乳品',price:88,unit:'936ml／瓶',page:38},
+ {id:'px019',name:'乳香世家鮮乳',category:'乳品',price:169,unit:'1857ml／瓶',page:38},
+ {id:'px020',name:'義美益生菌優酪乳',category:'乳品',price:119,unit:'1700ml／瓶',page:38},
+ {id:'px021',name:'一匙靈洗衣粉',category:'清潔',price:99,unit:'1.6–1.7kg／包',page:44},
+ {id:'px022',name:'妙管家洗衣粉',category:'清潔',price:129,unit:'4.5kg／包',page:44},
+ {id:'px023',name:'加倍潔洗衣粉',category:'清潔',price:149,unit:'4.5kg／包',page:44},
+ {id:'px024',name:'超能洗衣精補充包',category:'清潔',price:89,unit:'1000g／包',page:44},
+ {id:'px025',name:'白帥帥洗衣粉補充包',category:'清潔',price:59,unit:'1650g／包',page:44},
+ {id:'px026',name:'水晶肥皂洗衣液',category:'清潔',price:169,unit:'1600g／包',page:44},
+ {id:'px027',name:'ARIEL抗菌洗衣精',category:'清潔',price:119,unit:'800g／瓶',page:44},
+ {id:'px028',name:'一滴淨親膚洗手乳',category:'清潔',price:139,unit:'500ml／瓶',page:44},
+ {id:'px029',name:'柔情抽取式衛生紙',category:'紙品',price:79,unit:'100抽 × 8包',page:46},
+ {id:'px030',name:'情人抽取式衛生紙',category:'紙品',price:99,unit:'110抽 × 10包',page:46},
+ {id:'px031',name:'唯潔雅抽取式衛生紙',category:'紙品',price:125,unit:'140抽 × 10包',page:46},
+ {id:'px032',name:'五月花抽取式衛生紙',category:'紙品',price:145,unit:'110抽 × 10包',page:46},
+ {id:'px033',name:'五月花廚房紙巾',category:'紙品',price:115,unit:'130抽 × 6捲',page:46},
+ {id:'px034',name:'春風便抽式面紙',category:'紙品',price:105,unit:'120抽 × 10包',page:46},
+ {id:'px035',name:'乖乖濕式巾',category:'日用',price:29,unit:'88抽／包',page:46},
+ {id:'px036',name:'日光生活陶瓷削皮刀',category:'日用',price:99,unit:'1個',page:46}
+];
+const DEFAULT_STORAGE='life_decision_catalogue_v1';
+const SESSION_STORAGE='life_decision_session_v1';
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number.isInteger(+n)?String(+n):(+n).toFixed(1);
+const money=n=>'NT$ '+Number(n||0).toLocaleString('zh-TW',{minimumFractionDigits:Number.isInteger(n)?0:1,maximumFractionDigits:1});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b};
+const round10=n=>Math.ceil(n/10)*10;
+const finite=n=>typeof n==='number' && Number.isFinite(n);
+const CAT_FAMILIES=['食品','飲料','清潔','紙品'];
+const LEVELS={easy:{name:'簡單任務',points:10},medium:{name:'進階任務',points:15},hard:{name:'困難任務',points:20}};
+function copyProducts(a){return JSON.parse(JSON.stringify(a))}
+function validateProduct(p){return p&&typeof p.name==='string'&&p.name.trim().length>0&&p.name.length<100&&CATEGORIES.includes(p.category)&&Number.isFinite(Number(p.price))&&Number(p.price)>0&&Number(p.price)<=99999&&typeof p.id==='string'&&p.id.length<100}
+function loadProducts(){try{const raw=JSON.parse(localStorage.getItem(DEFAULT_STORAGE));if(Array.isArray(raw)&&raw.length>=5&&raw.every(validateProduct)&&new Set(raw.map(x=>x.id)).size===raw.length)return raw.map(cleanProduct)}catch(e){}return copyProducts(INITIAL_PRODUCTS)}
+function cleanProduct(p){return {id:String(p.id),name:String(p.name).trim(),category:p.category,price:Math.round(Number(p.price)*2)/2,unit:String(p.unit||'1件').slice(0,60),page:(String(p.page||'自訂')).slice(0,15)}}
+let products=loadProducts();
+let state={mode:'teams',level:'easy',rounds:10,round:1,scores:{left:0,right:0},turn:0,task:null,cart:{},answered:false,revealed:false,history:[],finished:false};
+let stagedProducts=[];let toastTimer=null;
+function itemById(id){return products.find(p=>p.id===id)}
+function getFamily(item){return FAMILY[item.category]||'食品'}
+function uniqueSample(a,n){return shuffle(a).slice(0,n)}
+function getAllowedPool(){return products.filter(validateProduct)}
+function shelfForHard(all){let chosen=[];for(const group of CAT_FAMILIES){const grp=all.filter(p=>getFamily(p)===group);if(grp.length<3)return null;chosen.push(...uniqueSample(grp,3))}return shuffle(chosen)}
+function createTask(){
+ const all=getAllowedPool();const level=state.level;let shelf=[],type='exact',requirements=[],budget=0,title='',description='',goal='',event=null;
+ if(all.length<6)throw Error('題庫至少需要6件商品，請在「編輯商品與價格」新增。');
+ if(level==='hard')shelf=shelfForHard(all);
+ if(!shelf || !shelf.length){shelf=uniqueSample(all,level==='easy'?6:level==='medium'?9:12);if(shelf.length<6)throw Error('可出題商品不足。');}
+ if(level==='hard'&&shelfForHard(all)){
+   type='family';title='家庭採購計畫';description='請從四種商品類別各選1件，且不可超出預算。不同商品有不同價格，請思考怎麼組合。';goal='每類別各1件';
+   const minCost=CAT_FAMILIES.reduce((sum,f)=>sum+Math.min(...shelf.filter(p=>getFamily(p)===f).map(p=>p.price)),0);
+   const gaps=CAT_FAMILIES.map(f=>{const prices=shelf.filter(p=>getFamily(p)===f).map(p=>p.price).sort((a,b)=>a-b);return prices[1]-prices[0]});
+   budget=round10(minCost+Math.max(...gaps)+pick([40,50,60,80]));
+ }else{
+   const n=level==='easy'?2:level==='medium'?3:4;
+   const reqProducts=uniqueSample(shelf,n);
+   requirements=reqProducts.map((p,i)=>({id:p.id,qty:(level!=='easy'&&i===0)?2:1}));
+   const total=requirements.reduce((s,r)=>s+itemById(r.id).price*r.qty,0);
+   const extras=shelf.filter(p=>!requirements.some(r=>r.id===p.id));
+   const maxExtra=extras.length?Math.max(...extras.map(p=>p.price)):40;
+   budget=round10(total+maxExtra+pick([30,40,50,60]));
+   if(level==='easy') {title='採購清單核對';description='依照清單找出2種商品，各買1件，計算付款總金額與找零。';}
+   else if(level==='medium'){title='多件採購計算';description='依照清單購物，注意其中一種商品需要買2件。請算出總金額與找零。';}
+   else {title='進階採購組合';description='依照清單購物，注意數量與總預算。請先逐項計算，再核對找零。';}
+   goal=`指定 ${requirements.length} 種商品`;
+ }
+ return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),level,mode:state.mode,type,shelf:shelf.map(p=>p.id),requirements,budget,title,description,goal,event,eventDone:false,solved:false,recorded:false,skipped:false,createdAt:new Date().toLocaleString('zh-TW')};
+}
+function showToast(message){const node=$('#toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2600)}
+function persist(){try{localStorage.setItem(SESSION_STORAGE,JSON.stringify(state))}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem(SESSION_STORAGE));if(!s||!s.task||!['teams','coop'].includes(s.mode)||!LEVELS[s.level])return false;
+ if(!Array.isArray(s.task.shelf)||!s.task.shelf.every(id=>!!itemById(id))||!Array.isArray(s.history))return false;
+ state={...state,...s};state.scores={left:Number(s.scores?.left)||0,right:Number(s.scores?.right)||0};state.cart=s.cart||{};return true;
+ }catch(e){return false}}
+function cartCount(cart=state.cart){return Object.values(cart).reduce((s,q)=>s+(+q||0),0)}
+function cartTotal(cart=state.cart){return Math.round(Object.entries(cart).reduce((sum,[id,q])=>sum+(itemById(id)?.price||0)*q,0)*2)/2}
+function changeDue(cart=state.cart){return Math.round((state.task.budget-cartTotal(cart))*2)/2}
+function categoryCartCounts(cart=state.cart){const result={食品:0,飲料:0,清潔:0,紙品:0};Object.entries(cart).forEach(([id,q])=>{const p=itemById(id);if(p)result[getFamily(p)]+=Number(q)});return result}
+function checkShopping(cart=state.cart){const task=state.task;
+ if(task.type==='exact'){
+   const ideal=Object.fromEntries(task.requirements.map(r=>[r.id,r.qty]));
+   return Object.keys({...ideal,...cart}).every(id=>(Number(cart[id]||0)===Number(ideal[id]||0)));
+ }
+ const counts=categoryCartCounts(cart);
+ return CAT_FAMILIES.every(f=>counts[f]===1)&&cartCount(cart)===4&&cartTotal(cart)<=task.budget&&!Object.keys(cart).some(id=>task.event?.kind==='unavailable'&&id===task.event.productId);
+}
+function sourceLabel(p){const txt=String(p.page||'自訂');return /^\d+$/.test(txt)?`DM 第${txt}頁`:'教師自訂'}
+function render(){
+ const task=state.task; if(!task)return;
+ $$('#modeChoices .choice').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+ $$('#levelChoices .choice').forEach(b=>b.classList.toggle('active',b.dataset.level===state.level));
+ $('#roundCount').value=String(state.rounds);
+ $('#levelSummary').textContent=state.level==='easy'?'從6件商品中選指定2件，練習金額加總與找零。':state.level==='medium'?'從9件商品中買指定3種，其中一種買2件。':'從12件商品中每類選1件，達到採購目標且不超支。';
+ $('#roundIndicator').innerHTML=`${String(state.round).padStart(2,'0')} <small>/ ${state.rounds}</small>`;
+ $('#levelIndicator').textContent=LEVELS[state.level].name;
+ const coop=state.mode==='coop'; const teamName=state.turn%2?'橘隊':'藍隊';
+ $('#leftScoreName').textContent=coop?'全體合作 TEAM':'藍隊 BLUE';
+ $('#rightScoreName').textContent=coop?'電腦老師 TEACHER':'橘隊 ORANGE';
+ $('#scoreVs').textContent=coop?'挑戰':'VS';
+ $('#leftScore').textContent=state.scores.left;$('#rightScore').textContent=state.scores.right;
+ $('#turnTitle').textContent=coop?'本題作答':'本題作答';
+ $('#turnIndicator').textContent=state.finished?'已完成':coop?'全體合作':teamName;
+ $('#taskName').textContent=state.finished?'本次活動完成':task.title;
+ $('#taskDescription').textContent=state.finished?'你可以查看紀錄、匯出成績，或重設開始新的活動。':task.description;
+ $('#rewardChip').textContent=`答對 +${LEVELS[state.level].points} 分`;
+ $('#budgetText').textContent=money(task.budget);
+ $('#taskKind').textContent=task.type==='family'?'四類任務':'指定商品';
+ $('#eventStatus').textContent=task.event?task.event.kind==='unavailable'?'部分缺貨':'追加需求':'正常供貨';
+ if(task.type==='exact')$('#requirementList').innerHTML=task.requirements.map(r=>`<span class="req">${escapeHTML(itemById(r.id)?.name||'已刪除')} × ${r.qty}</span>`).join('');
+ else $('#requirementList').innerHTML=CAT_FAMILIES.map(c=>`<span class="req">${c} × 1件</span>`).join('')+'<span class="req">不得超過預算</span>';
+ $('#eventBanner').hidden=!task.event;
+ if(task.event){let t=task.event.kind==='extra'?`模擬情境｜臨時追加：還需要 ${itemById(task.event.productId)?.name||'指定商品'} 1件，請重新計算總價與找零。`:`模擬情境｜${itemById(task.event.productId)?.name||'某商品'} 暫時缺貨，請改選其他同類商品，預算不變。`;
+  $('#eventBanner').textContent=t;}
+ $('#productCount').textContent=`${task.shelf.length} 件可選`;
+ $('#productGrid').innerHTML=task.shelf.map(id=>{const p=itemById(id);if(!p)return '';const un=task.event?.kind==='unavailable'&&task.event.productId===id;const fam=getFamily(p);return `<article class="product-card${un?' unavailable':''}"><div class="product-top"><div class="product-icon" aria-hidden="true">${EMOJI[p.category]||'🛒'}</div><span class="product-cat">${escapeHTML(p.category)}</span></div><div class="product-name">${escapeHTML(p.name)}${un?'（缺貨）':''}</div><div class="product-spec">${escapeHTML(p.unit||'1件')}</div><div class="source">${escapeHTML(sourceLabel(p))}</div><div class="product-foot"><div class="price"><small>$</small> ${num(p.price)}</div><button class="add-btn" type="button" data-add="${escapeHTML(id)}" ${un||state.answered||state.finished?'disabled':''}>＋ 加入</button></div></article>`}).join('');
+ renderBasket();$('#eventBtn').disabled=task.eventDone||state.answered||state.finished;
+ $('#hintBtn').disabled=state.finished;
+ $('#checkBtn').disabled=state.answered||state.finished;
+ $('#nextBtn').textContent=state.round===state.rounds?'完成活動 ✓':'下一題 →';
+ $('#nextBtn').disabled=state.finished;
+ $('#skipBtn').disabled=state.answered||state.finished;
+ $('#revealBtn').disabled=state.finished;
+ $('#clearCartBtn').disabled=state.answered||state.finished;
+ $('#totalInput').disabled=state.answered||state.finished;
+ $('#changeInput').disabled=state.answered||state.finished;
+ persist();
+}
+function renderBasket(){const ids=Object.keys(state.cart).filter(id=>Number(state.cart[id])>0&&itemById(id));
+ $('#basketList').innerHTML=ids.length?ids.map(id=>{const p=itemById(id);const q=state.cart[id];return `<div class="cart-row"><div class="cart-row-name"><strong>${escapeHTML(p.name)}</strong><small>${num(p.price)}元／件</small></div><div class="qty"><button type="button" aria-label="減少${escapeHTML(p.name)}" data-qty="${escapeHTML(id)}" data-qchange="-1" ${state.answered||state.finished?'disabled':''}>−</button><strong>${q}</strong><button type="button" aria-label="增加${escapeHTML(p.name)}" data-qty="${escapeHTML(id)}" data-qchange="1" ${state.answered||state.finished?'disabled':''}>＋</button></div></div>`}).join(''):'<p class="empty-cart">購物車尚未加入商品</p>';
+ $('#cartCount').textContent=`${cartCount()} 件`;
+}
+function addProduct(id,delta){if(state.answered||state.finished)return;const task=state.task;if(!task.shelf.includes(id))return;if(task.event?.kind==='unavailable'&&task.event.productId===id)return;
+ const next=Math.min(10,Math.max(0,(Number(state.cart[id])||0)+delta));if(next)state.cart[id]=next;else delete state.cart[id];$('#resultBox').hidden=true;render();}
+function checkAnswer(){if(state.answered||state.finished)return;
+ const totalEntered=Number($('#totalInput').value),changeEntered=Number($('#changeInput').value);
+ if($('#totalInput').value.trim()===''||$('#changeInput').value.trim()===''||!finite(totalEntered)||!finite(changeEntered)){showToast('請先填寫總金額與找零金額。');return;}
+ const correctCart=checkShopping(),sum=cartTotal(),change=changeDue();
+ const mathOkay=Math.abs(totalEntered-sum)<.001&&Math.abs(changeEntered-change)<.001&&sum<=state.task.budget;
+ const res=$('#resultBox');res.hidden=false;res.classList.toggle('ok',correctCart&&mathOkay);
+ if(correctCart&&mathOkay){const gain=LEVELS[state.level].points;const who=state.mode==='coop'?'left':state.turn%2?'right':'left';state.scores[who]+=gain;state.answered=true;state.task.solved=true;
+   res.innerHTML=`<strong>✓ 採購及計算都正確！</strong><div>商品合計 ${money(sum)}，${money(state.task.budget)} 找零 ${money(change)}。本隊獲得 ${gain} 分。</div>`;recordTask('正確',gain);showToast(`答對！獲得 ${gain} 分`);
+ }else{let tips=[];if(!correctCart)tips.push('購物商品或件數尚未符合任務要求。');if(!mathOkay)tips.push('請再核對乘法、加總或找零。');if(sum>state.task.budget)tips.push('目前購物車超過預算，請調整。');
+   res.innerHTML=`<strong>還差一點，請再試一次</strong><ul>${tips.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul>`;
+ }
+ render();}
+function recordTask(result,points){if(state.task.recorded)return;state.task.recorded=true;
+ state.history.push({round:state.round,mode:state.mode,level:state.level,title:state.task.title,team:state.mode==='coop'?'團體':state.turn%2?'橘隊':'藍隊',result,points,amount:cartTotal(),budget:state.task.budget,when:new Date().toLocaleString('zh-TW')});
+}
+function makeEvent(){const t=state.task;if(t.eventDone||state.answered||state.finished)return;
+ if(t.type==='exact'){
+  const choices=t.shelf.map(itemById).filter(p=>p&&!t.requirements.some(r=>r.id===p.id)&&p.price<=t.budget-t.requirements.reduce((s,r)=>s+itemById(r.id).price*r.qty,0));
+  if(!choices.length){showToast('此題無法安全追加需求，換下一題即可。');return;}
+  const extra=pick(choices);t.requirements.push({id:extra.id,qty:1});t.event={kind:'extra',productId:extra.id};
+ }else{
+  const candidates=t.shelf.map(itemById).filter(Boolean);
+  // Removing one item never makes the task impossible: each family has 3 choices and the budget reserves the next-cheapest gap.
+  const unavailable=pick(candidates);t.event={kind:'unavailable',productId:unavailable.id};if(state.cart[unavailable.id]){delete state.cart[unavailable.id];showToast('原本選的商品缺貨了，已從購物車移除。');}
+ }
+ t.eventDone=true;$('#resultBox').hidden=true;render();}
+function hint(){const t=state.task;let text='';if(t.type==='exact'){const first=t.requirements[0];const p=itemById(first.id);text=`提示：先找「${p.name}」，單價 ${money(p.price)}；如果要買 ${first.qty} 件，請先用單價 × 件數。再逐項相加。`;}else{text='提示：先把食品、飲料、清潔、紙品四類分開；各挑1件，先從價格較低的選項開始，再核對預算。';}
+ const res=$('#resultBox');res.hidden=false;res.classList.remove('ok');res.textContent=text;showToast('提示已顯示，沒有扣分。');}
+function reveal(){const t=state.task;let proposed={};if(t.type==='exact'){for(const r of t.requirements)proposed[r.id]=r.qty;}else{
+  CAT_FAMILIES.forEach(f=>{const arr=t.shelf.map(itemById).filter(p=>p&&getFamily(p)===f&&!(t.event?.kind==='unavailable'&&p.id===t.event.productId));const best=arr.sort((a,b)=>a.price-b.price)[0];if(best)proposed[best.id]=1;});
+ }
+ const sum=cartTotal(proposed);const change=t.budget-sum;
+ const rows=Object.entries(proposed).map(([id,q])=>`${escapeHTML(itemById(id)?.name||'商品')} × ${q} = ${money((itemById(id)?.price||0)*q)}`).join('<br>');
+ const res=$('#resultBox');res.hidden=false;res.classList.add('ok');res.innerHTML=`<strong>參考解答（老師公布）</strong><div style="margin-top:7px">${rows}</div><div style="margin-top:7px"><b>總價 ${money(sum)}｜找零 ${money(change)}</b></div>${t.type==='family'?'<small>此為一組符合條件的參考解；其他組合也可能正確。</small>':''}`;
+ t.revealed=true;persist();}
+function skipTask(){if(state.answered||state.finished)return;const yes=confirm(state.mode==='coop'?'確定略過？電腦老師將加5分。':'確定略過這題並繼續下一題？');if(!yes)return;
+ if(state.mode==='coop')state.scores.right+=5;
+ state.task.skipped=true;state.answered=true;recordTask('略過',0);render();showToast('本題已略過，可按下一題。');}
+function nextRound(){if(state.finished)return;if(!state.task.recorded)recordTask(state.answered?'已完成':'未作答',0);
+ if(state.round>=state.rounds){state.finished=true;render();openHistory();showToast('活動已完成，可以匯出團體紀錄。');return;}
+ state.round++;state.turn++;state.answered=false;state.revealed=false;state.cart={};
+ $('#totalInput').value='';$('#changeInput').value='';$('#resultBox').hidden=true;
+ try{state.task=createTask()}catch(e){showToast(e.message);state.round--;return;}render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetSession(message='確定重新開始嗎？目前團體計分與紀錄將清除。',force=false){
+ if(!force&&state.history.length&&!confirm(message))return;
+ state.round=1;state.turn=0;state.scores={left:0,right:0};state.cart={};state.answered=false;state.revealed=false;state.history=[];state.finished=false;
+ try{state.task=createTask()}catch(e){showToast(e.message);return;}
+ $('#totalInput').value='';$('#changeInput').value='';$('#resultBox').hidden=true;render();showToast('已建立新的活動。');
+}
+function changeSetting(type,value){if(state[type]===value)return;const old=state[type];state[type]=value;
+ if(type==='level'&&value==='hard'&&!shelfForHard(getAllowedPool())){state[type]=old;showToast('困難模式需要食品、飲料、清潔、紙品各至少3項商品。');return;}
+ if(state.history.length&&!confirm('更改模式／難度將重新開始並清除本次計分，確定嗎？')){state[type]=old;render();return;}
+ resetSession(undefined,true);}
+function scoreManual(side,delta){state.scores[side]=Math.max(0,state.scores[side]+delta);render();}
+function makeCSV(){const lines=[['題號','模式','難度','任務','作答組別','結果','獲得分數','採購金額','預算','時間'],...state.history.map(h=>[h.round,h.mode==='coop'?'合作':'雙隊',LEVELS[h.level]?.name||h.level,h.title,h.team,h.result,h.points,h.amount,h.budget,h.when])];
+ const csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadFile('living_decision_scores.csv',csv,'text/csv;charset=utf-8');}
+function downloadFile(name,body,type){const blob=new Blob([body],{type});const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),5000);}
+function openDialog(id){$('#overlay').hidden=false;$(id).hidden=false; if(id==='#productDialog')renderProductEditor();if(id==='#historyDialog')renderHistory();}
+function closeDialogs(){['#overlay','#productDialog','#historyDialog'].forEach(id=>$(id).hidden=true)}
+function renderHistory(){const h=state.history;const leader=state.scores.left>state.scores.right?state.mode==='coop'?'全體合作分數較高':'藍隊領先':state.scores.left<state.scores.right?state.mode==='coop'?'電腦老師分數較高':'橘隊領先':'目前平手';
+ $('#historyContent').innerHTML=`<div style="background:#edf5f4;border-radius:8px;padding:15px;margin:15px 0"><strong>目前得分：${state.scores.left} : ${state.scores.right}</strong><div style="margin-top:5px;font-size:12px">${leader} · 已紀錄 ${h.length} 題</div></div>`+(h.length?h.map(r=>`<div class="history-row"><strong>第${r.round}題</strong><span>${escapeHTML(r.title)} · ${escapeHTML(r.team)}</span><strong>${escapeHTML(r.result)}　+${r.points}</strong></div>`).join(''):'<p style="font-size:13px;color:#789">尚無已完成的任務。</p>');}
+function renderProductEditor(){stagedProducts=copyProducts(products);updateRows();}
+function updateRows(){const tbody=$('#productEditRows');tbody.innerHTML=stagedProducts.map((p,i)=>`<tr data-i="${i}"><td><input aria-label="商品名稱" data-field="name" value="${escapeHTML(p.name)}"></td><td><select aria-label="類別" data-field="category">${CATEGORIES.map(c=>`<option value="${c}"${p.category===c?' selected':''}>${c}</option>`).join('')}</select></td><td><input aria-label="價格" data-field="price" type="number" min="0.5" step="0.5" value="${num(p.price)}"></td><td><input aria-label="規格" data-field="unit" value="${escapeHTML(p.unit)}"></td><td><input aria-label="來源頁" data-field="page" value="${escapeHTML(p.page)}"></td><td><button type="button" data-remove="${i}" class="del" aria-label="刪除商品">✕</button></td></tr>`).join('');$('#editCount').textContent=`${stagedProducts.length} 件商品`;}
+function collectEdit(){ $$('#productEditRows tr').forEach((tr)=>{let i=Number(tr.dataset.i);if(!stagedProducts[i])return;tr.querySelectorAll('[data-field]').forEach(el=>{let field=el.dataset.field;stagedProducts[i][field]=field==='price'?Number(el.value):el.value;});});}
+function saveEdits(){collectEdit();if(stagedProducts.length<6||!stagedProducts.every(validateProduct)){showToast('請至少保留6件商品，並確認名稱、類別及正確價格。');return;}
+ if(state.level==='hard'&&!shelfForHard(stagedProducts)){showToast('目前是困難模式：食品、飲料、清潔、紙品各需至少3件，請補足後儲存。');return;}
+ products=stagedProducts.map(cleanProduct);try{localStorage.setItem(DEFAULT_STORAGE,JSON.stringify(products))}catch(e){showToast('瀏覽器儲存空間不足。');}
+ closeDialogs();resetSession(undefined,true);showToast('題庫已儲存，已更新新的出題內容。');}
+function init(){if(!restore())state.task=createTask();
+ // settings: buttons are separate from the playing surface
+ $$('#modeChoices .choice').forEach(btn=>btn.addEventListener('click',()=>changeSetting('mode',btn.dataset.mode)));
+ $$('#levelChoices .choice').forEach(btn=>btn.addEventListener('click',()=>changeSetting('level',btn.dataset.level)));
+ $('#roundCount').addEventListener('change',e=>changeSetting('rounds',Number(e.target.value)));
+ $('#productGrid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addProduct(b.dataset.add,1)});
+ $('#basketList').addEventListener('click',e=>{const b=e.target.closest('[data-qty]');if(b)addProduct(b.dataset.qty,Number(b.dataset.qchange))});
+ $('#clearCartBtn').addEventListener('click',()=>{state.cart={};$('#resultBox').hidden=true;render()});
+ $('#checkBtn').addEventListener('click',checkAnswer);$('#hintBtn').addEventListener('click',hint);$('#eventBtn').addEventListener('click',makeEvent);$('#revealBtn').addEventListener('click',reveal);$('#skipBtn').addEventListener('click',skipTask);$('#nextBtn').addEventListener('click',nextRound);
+ $('#resetBtn').addEventListener('click',()=>resetSession());
+ $$('.score-step button').forEach(b=>b.addEventListener('click',()=>scoreManual(b.dataset.score,Number(b.dataset.delta))));
+ $('#projectorBtn').addEventListener('click',()=>{const active=document.body.classList.toggle('projector');$('#projectorBtn').textContent=active?'⛶ 退出投影':'⛶ 投影模式';if(active&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}else if(!active&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});});
+ $('#mobileMenu').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#overlay').hidden=false;});
+ $('#overlay').addEventListener('click',()=>{$('#sidebar').classList.remove('open');closeDialogs()});
+ $$('.close-dialog').forEach(b=>b.addEventListener('click',closeDialogs));
+ $('#editProductsBtn').addEventListener('click',()=>{ $('#sidebar').classList.remove('open');openDialog('#productDialog')});
+ $('#historyBtn').addEventListener('click',()=>{$('#sidebar').classList.remove('open');openDialog('#historyDialog')});
+ $('#exportBtn').addEventListener('click',()=>{makeCSV();showToast('已匯出活動紀錄 CSV。')});
+ $('#addProductBtn').addEventListener('click',()=>{collectEdit();stagedProducts.push({id:'local'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'新商品',category:'食品',price:50,unit:'1件',page:'自訂'});updateRows();$('#productEditRows').lastElementChild?.scrollIntoView({block:'nearest'});});
+ $('#productEditRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;collectEdit();stagedProducts.splice(Number(b.dataset.remove),1);updateRows()});
+ $('#saveProductsBtn').addEventListener('click',saveEdits);
+ $('#restoreProductsBtn').addEventListener('click',()=>{if(confirm('確定將編輯中的題庫恢復為內建 DM 商品嗎？尚未儲存的修改會消失。')){stagedProducts=copyProducts(INITIAL_PRODUCTS);updateRows()}});
+ $('#downloadProductsBtn').addEventListener('click',()=>{collectEdit();downloadFile('living_decision_catalogue.json',JSON.stringify(stagedProducts,null,2),'application/json;charset=utf-8')});
+ $('#uploadProductsBtn').addEventListener('click',()=>$('#uploadProductsInput').click());
+ $('#uploadProductsInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=JSON.parse(await file.text());if(!Array.isArray(incoming)||incoming.length<6||incoming.length>300||!incoming.every(validateProduct)||new Set(incoming.map(p=>p.id)).size!==incoming.length)throw Error('檔案格式不正確或商品少於6項。');stagedProducts=incoming.map(cleanProduct);updateRows();showToast('題庫已匯入，請按「儲存題庫變更」套用。');}catch(err){showToast('匯入失敗：'+err.message)}e.target.value='';});
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sidebar').classList.remove('open');closeDialogs();}});
+ render();}
+init();
+
+</script>
+</body></html>

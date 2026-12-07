@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b3b">
+<meta name="description" content="急性精神科職能治療認知團體：以全聯DM商品練習生活採購、心算與預算決策。">
+<title>生活決策室｜超市採購任務</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">D<span>+</span></div><div><strong>生活決策室</strong><small>OT COGNITIVE LAB</small></div></div>
+    <div class="side-head"><span class="side-eyebrow">SESSION SETUP</span><h2>團體設定</h2><p>教師控制台 · 設定後隨時可以換題</p></div>
+    <section class="set-section"><label class="set-label">01　遊戲模式</label>
+      <div class="choice-grid two" id="modeChoices">
+        <button type="button" class="choice active" data-mode="teams"><b>雙隊競賽</b><span>藍隊 vs 橘隊</span></button>
+        <button type="button" class="choice" data-mode="coop"><b>全體合作</b><span>20人 vs 電腦老師</span></button>
+      </div>
+    </section>
+    <section class="set-section"><label class="set-label">02　認知難度</label>
+      <div class="choice-grid three" id="levelChoices">
+        <button type="button" class="choice active" data-level="easy"><b>簡單</b><span>2種</span></button>
+        <button type="button" class="choice" data-level="medium"><b>進階</b><span>3種</span></button>
+        <button type="button" class="choice" data-level="hard"><b>困難</b><span>4類</span></button>
+      </div>
+      <p class="help" id="levelSummary">從6件商品中找出指定2件，練習加總與找零。</p>
+    </section>
+    <section class="set-section"><label class="set-label" for="roundCount">03　題目數量</label><select id="roundCount"><option value="5">5 題｜短時段</option><option value="10" selected>10 題｜建議</option><option value="15">15 題｜延長</option><option value="20">20 題｜完整</option></select></section>
+    <section class="set-section"><label class="set-label">04　教師工具</label><div class="side-actions"><button type="button" class="side-tool" id="editProductsBtn"><span>▤</span> 編輯商品與價格</button><button type="button" class="side-tool" id="historyBtn"><span>▦</span> 查看任務紀錄</button><button type="button" class="side-tool" id="exportBtn"><span>↓</span> 匯出成績 CSV</button></div></section>
+    <div class="sidebar-note"><strong>教學提醒</strong><p>網頁中的商品價格參照上傳的全聯 DM，促銷期間、組合規格請以原刊物為準。突發事件及模擬折價是教學情境，非真實促銷。</p></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar"><div class="top-left"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="開啟設定選單">☰</button><span class="eyebrow">CLINICAL ACTIVITY / 生活認知訓練</span><h1>超市採購挑戰 <span>／ 生活決策室</span></h1></div><div class="top-actions"><button type="button" id="projectorBtn" class="btn ghost">⛶ 投影模式</button><button type="button" id="resetBtn" class="btn ghost">↺ 重設活動</button></div></header>
+    <main class="work-area">
+      <div class="summary-row"><div class="summary-cell"><span>目前關卡</span><strong id="roundIndicator">01 <small>/ 10</small></strong></div><div class="summary-cell"><span>任務難度</span><strong id="levelIndicator">簡單任務</strong></div><div class="summary-cell"><span>題庫來源</span><strong>全聯 DM <small>2026.10–12</small></strong></div><div class="summary-cell current-turn"><span id="turnTitle">本題作答</span><strong id="turnIndicator">藍隊</strong></div></div>
+      <section class="score-board" aria-label="隊伍計分"><div class="score side-blue"><div><span class="score-label" id="leftScoreName">藍隊 BLUE</span><strong id="leftScore">0</strong></div><div class="score-step"><button type="button" data-score="left" data-delta="-5" aria-label="藍隊減5分">−</button><button type="button" data-score="left" data-delta="5" aria-label="藍隊加5分">＋</button></div></div><div class="score-vs" id="scoreVs">VS</div><div class="score side-orange"><div><span class="score-label" id="rightScoreName">橘隊 ORANGE</span><strong id="rightScore">0</strong></div><div class="score-step"><button type="button" data-score="right" data-delta="-5" aria-label="橘隊減5分">−</button><button type="button" data-score="right" data-delta="5" aria-label="橘隊加5分">＋</button></div></div></section>
+      <section class="task-panel" aria-labelledby="taskName"><div class="task-top"><div><span class="eyebrow">TODAY'S CHALLENGE <span class="divider-dot">·</span> 任務卡</span><h2 id="taskName">採購清單核對</h2></div><div class="reward-chip" id="rewardChip">完成 +10 分</div></div><p class="task-lead" id="taskDescription">請按照購物清單挑選商品，完成預算計算。</p><div class="task-meta"><div class="meta"><span>購物預算</span><strong id="budgetText">NT$ 0</strong></div><div class="meta"><span>任務要求</span><strong id="taskKind">指定商品</strong></div><div class="meta"><span>目前情境</span><strong id="eventStatus">正常供貨</strong></div></div><div class="requirement-list" id="requirementList"></div><div id="eventBanner" class="event-banner" hidden></div></section>
+      <div class="content-grid"><section class="catalogue" aria-labelledby="catalogueTitle"><div class="section-title"><div><span class="eyebrow">PRODUCT SHELF</span><h2 id="catalogueTitle">本題商品架</h2></div><div class="tiny-tag" id="productCount">6 件可選</div></div><p class="section-hint">點選「＋ 加入」購物車，標示的價格是每個商品單位售價。</p><div class="products-grid" id="productGrid" aria-live="polite"></div></section>
+        <aside class="basket" aria-label="購物車與計算"><div class="section-title"><div><span class="eyebrow">CHECKOUT DESK</span><h2>購物車與結帳</h2></div><button type="button" class="mini-link" id="clearCartBtn">清空</button></div><div id="basketList" class="basket-list"><p class="empty-cart">購物車尚未加入商品</p></div><div class="basket-count"><span>已選件數</span><strong id="cartCount">0 件</strong></div><div class="amount-hidden" id="hiddenAmount"><span>購物金額</span><strong>請先心算，再填寫答案</strong><small>系統不會提前顯示合計</small></div><div class="calculate"><label for="totalInput">你們算出的總金額（元）</label><input id="totalInput" type="number" min="0" step="0.5" inputmode="decimal" placeholder="例如：185.5"><label for="changeInput">你們算出的找零金額（元）</label><input id="changeInput" type="number" min="0" step="0.5" inputmode="decimal" placeholder="例如：14.5"><button type="button" class="btn primary wide" id="checkBtn">核對採購與計算 →</button></div><div id="resultBox" class="result-box" hidden role="status"></div></aside></div>
+      <section class="control-strip" aria-label="帶領者操作"><div class="control-intro"><strong>教師操作列</strong><span>可自由發題，沒有倒數壓力</span></div><div class="control-buttons"><button type="button" class="btn secondary" id="hintBtn">◎ 提示</button><button type="button" class="btn secondary" id="eventBtn">⚑ 突發事件</button><button type="button" class="btn secondary" id="revealBtn">◉ 公布答案</button><button type="button" class="btn secondary" id="skipBtn">略過此題</button><button type="button" class="btn primary" id="nextBtn">下一題 →</button></div></section>
+      <footer class="footer-note">設計用途：成人精神科認知團體｜促進注意力、工作記憶、基本計算與生活決策。題庫價格僅供活動計算，未連接商店即時售價或庫存。<span>版次 1.0 · 離線可用</span></footer>
+    </main>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="dialog" id="productDialog" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle" hidden><div class="dialog-head"><div><span class="eyebrow">CATALOGUE EDITOR</span><h2 id="productDialogTitle">編輯教學商品題庫</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉">✕</button></div><p class="dialog-desc">修改商品與價格後，新題目才會套用。可自行加入新的 DM 商品；資料只儲存在目前瀏覽器。</p><div class="product-edit-tools"><button class="btn secondary" id="addProductBtn" type="button">＋ 新增商品</button><button class="btn secondary" id="restoreProductsBtn" type="button">還原內建題庫</button><button class="btn secondary" id="downloadProductsBtn" type="button">匯出題庫 JSON</button><button class="btn secondary" id="uploadProductsBtn" type="button">匯入題庫 JSON</button><input id="uploadProductsInput" type="file" accept=".json,application/json" hidden></div><div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>名稱</th><th>類別</th><th>價格</th><th>規格</th><th>來源頁</th><th>移除</th></tr></thead><tbody id="productEditRows"></tbody></table></div><div class="dialog-foot"><span id="editCount"></span><button type="button" id="saveProductsBtn" class="btn primary">儲存題庫變更</button></div></div>
+<div class="dialog slim" id="historyDialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden><div class="dialog-head"><div><span class="eyebrow">ACTIVITY REPORT</span><h2 id="historyTitle">本次團體紀錄</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉">✕</button></div><div id="historyContent" class="history-content"></div><div class="dialog-foot"><span>僅保存任務分數，請勿輸入病人個資。</span><button class="btn primary close-dialog" type="button">完成</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

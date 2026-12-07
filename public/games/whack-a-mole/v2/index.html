@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5ec">
+  <meta name="description" content="打地鼠樂園 V2：提供直接點擊、方向鍵、畫面方向鍵與滑動選擇的五級反應訓練遊戲。">
+  <title>打地鼠樂園 V2｜方向鍵與滑動友善版</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#283a30;background:#f5f5ec;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f19f47;outline-offset:3px}
+    .wrap{max-width:1450px;margin:0 auto;padding:20px 28px 34px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:14px}.brand-icon{width:62px;height:62px;border-radius:20px;background:#d6e7be;display:grid;place-items:center;font-size:32px;box-shadow:0 5px 0 #b8d19e}.overline{font-size:12px;letter-spacing:.16em;color:#6e856c;font-weight:900}.brand h1{font-size:clamp(25px,3vw,38px);margin:1px 0 0;letter-spacing:.035em;color:#284a3c;font-weight:900}.top-note{font-size:13px;font-weight:800;background:#fff;border:1px solid #e1e5d7;border-radius:99px;padding:11px 16px;color:#567263;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:22px;align-items:start}.left{min-width:0}.scorebar{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}.stat{background:#fff;border:1px solid #e9e9de;border-radius:18px;padding:12px 16px;min-height:80px;box-shadow:0 3px 0 #e6e8dc}.stat-label{color:#668073;font-size:13px;font-weight:800}.stat-value{font-size:28px;line-height:1.3;font-weight:900;color:#294838;font-variant-numeric:tabular-nums}.stat-value small{font-size:13px;color:#718b7c}.stat:nth-child(1) .stat-value{color:#d68335}.stat:nth-child(4) .stat-value{color:#6e8c49}
+    .stage{position:relative;overflow:hidden;border:5px solid #fff;border-radius:29px;background:linear-gradient(180deg,#d5edf1 0%,#e5f3e7 39%,#a7cf8a 40%,#a7cf8a 100%);min-height:585px;box-shadow:0 8px 0 #dee4d4,0 10px 30px #45674717;isolation:isolate}.stage:before,.stage:after{content:"";position:absolute;z-index:0;border-radius:50%;background:#ffffffaa;width:150px;height:44px;top:38px;left:10%;box-shadow:36px -15px 0 8px #ffffffaa,70px 4px 0 -5px #ffffffaa}.stage:after{transform:scale(.7);left:auto;right:6%;top:70px;opacity:.8}.hills{position:absolute;inset:39% 0 auto;height:90px;background:radial-gradient(ellipse at 24% 100%,#77ae73 0 48%,transparent 50%),radial-gradient(ellipse at 72% 100%,#88b87b 0 48%,transparent 50%);opacity:.8}.stage-heading{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 19px 6px}.stage-title{font-weight:900;color:#395c45;background:#ffffffdb;border-radius:100px;padding:9px 14px;font-size:14px}.round-chip{background:#fdf2d4;color:#92602f;padding:9px 13px;border-radius:100px;font-size:13px;font-weight:900;white-space:nowrap}.progress-track{position:relative;z-index:2;height:8px;background:#ffffffaa;border-radius:20px;margin:8px 22px 12px;overflow:hidden}.progress-fill{height:100%;width:100%;background:#efab53;transition:width .1s linear}
+    .field{position:relative;z-index:1;margin:4px 18px 18px;border-radius:28px;padding:12px 12px 25px;background:linear-gradient(180deg,#98c87c,#76ac65 100%);box-shadow:inset 0 5px #ffffff44,0 6px 0 #679b5b;overflow:hidden}.field:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff24 2px,transparent 2px);background-size:30px 30px;pointer-events:none}.hole-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px 7px;min-height:433px}.hole{position:relative;display:block;width:100%;height:101px;border:0;border-radius:17px;background:transparent;padding:0;touch-action:manipulation;overflow:hidden;-webkit-tap-highlight-color:transparent}.hole:before{content:"";position:absolute;bottom:3px;left:5%;width:90%;height:43px;border-radius:50%;background:#4a5e42;box-shadow:inset 0 10px 5px #2b4938,0 7px 0 #a1c57f;z-index:0}.hole:after{content:"";position:absolute;bottom:7px;left:6%;width:88%;height:24px;border-radius:0 0 90px 90px;background:linear-gradient(#a37454,#d59b68);z-index:3;pointer-events:none;clip-path:ellipse(53% 95% at 50% 0%)}.creature{position:absolute;left:50%;bottom:9px;transform:translate(-50%,130%);width:76px;height:85px;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none;opacity:0}.hole.active .creature{animation:popUp .23s cubic-bezier(.2,1.1,.3,1) forwards}.hole.is-hit .creature{animation:popDown .22s forwards}.mole-svg{width:76px;height:83px;filter:drop-shadow(1px 3px 0 #52472b25)}.distractor{font-size:65px;line-height:1;filter:drop-shadow(0 3px 2px #38522d30)}.hole.active[data-kind="mole"]:hover .creature{filter:brightness(1.07)}.hole.hit-flash:before{background:#66814d}.hit-bubble{position:absolute;z-index:5;left:50%;top:3px;transform:translateX(-50%);color:#fff;background:#ed9154;border-radius:100px;padding:4px 8px;font-weight:900;white-space:nowrap;font-size:13px;animation:floatAway .55s ease-out both;pointer-events:none}.hit-bubble.bad{background:#a86370}.hole[data-kind="mole"]:focus-visible{outline:4px solid #ffc64d;outline-offset:-4px}
+    .overlay{position:absolute;z-index:8;inset:0;background:linear-gradient(180deg,#f0f7e9e8,#f4efe3f2);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.overlay[hidden]{display:none}.overlay-panel{background:#fff;border:2px solid #dce7cc;border-radius:27px;padding:29px 26px;max-width:490px;width:100%;box-shadow:0 10px 0 #cadcb9,0 14px 35px #30422a21}.overlay-emote{font-size:72px;line-height:1.1}.overlay h2{font-size:clamp(25px,3vw,35px);margin:7px 0;color:#2e5340}.overlay p{margin:9px auto 18px;line-height:1.75;color:#627364;font-size:16px}.overlay .result-line{background:#eff7e6;border-radius:14px;padding:12px;font-weight:900;color:#375c43;margin:10px 0 16px;line-height:1.7}.primary{background:#387b61;border:2px solid #387b61;color:#fff;padding:13px 22px;border-radius:15px;font-weight:900;box-shadow:0 4px 0 #265b48;min-height:49px}.primary:hover:not(:disabled){background:#2e6953}.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #265b48}.secondary{border:2px solid #d4dfcb;background:#fff;color:#3d694e;padding:12px 19px;border-radius:15px;font-weight:900;min-height:49px}.secondary:hover:not(:disabled){background:#f3f9ed}.overlay-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+    .controls{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}.controls .primary{min-width:157px}.keytip{margin-left:auto;color:#718a77;font-weight:750;font-size:13px}.feedback{font-weight:900;color:#4f7356;min-height:29px;margin:15px 5px 0;font-size:15px}.feedback.bad{color:#a15e61}
+    .side{border:1px solid #e5e7db;border-radius:25px;background:white;padding:21px;box-shadow:0 4px 0 #e4e8db}.side h2{font-size:23px;margin:0 0 3px;color:#2e5541}.side .sub{margin:0 0 18px;color:#778a7b;font-size:13px;line-height:1.55}.section-title{font-weight:900;font-size:15px;color:#345541;display:flex;justify-content:space-between;margin:0 0 10px}.level-buttons{display:grid;grid-template-columns:1fr;gap:8px}.level{border:2px solid #e2e9df;background:#fafffa;text-align:left;border-radius:13px;display:flex;align-items:center;gap:11px;padding:9px 11px;color:#315341;min-height:57px}.level.selected{border-color:#4a9670;background:#eaf7e9;box-shadow:inset 4px 0 #4a9670}.level:hover:not(:disabled){background:#f0f8ea}.level-emoji{font-size:24px;flex:0 0 29px;text-align:center}.level-main{flex:1}.level strong{display:block;font-size:15px}.level small{display:block;font-size:11px;margin-top:2px;color:#708477;font-weight:650}.level-number{font-size:12px;font-weight:900;background:#fff;border-radius:40px;padding:5px 7px;color:#55936a}.level[aria-pressed="true"] .level-number{background:#4a9670;color:#fff}
+    .details{background:#fff7e8;border:1px solid #f5e6c8;margin:13px 0 18px;border-radius:14px;padding:11px 12px;color:#865f37;font-size:13px;line-height:1.65}.rule{display:grid;grid-template-columns:1fr auto;gap:5px 8px}.rule strong{color:#714b2d}.section-divider{height:1px;background:#e8e9df;margin:16px 0}.form-field{display:grid;gap:7px;margin-bottom:13px}.form-field label{font-weight:850;color:#42614f;font-size:14px}.form-field select{border:2px solid #dae5d9;border-radius:11px;background:#fff;color:#304f40;padding:11px 13px;min-height:44px;width:100%}.check-row{display:flex;align-items:start;gap:10px;padding:10px 0}.check-row input{width:21px;height:21px;accent-color:#4d9471;margin:1px 0;flex:0 0 21px}.check-row strong{font-size:14px;display:block;color:#385b47}.check-row small{font-size:12px;color:#788b7a;line-height:1.5;display:block;margin-top:3px}.muted{font-size:11px;color:#8c988d;line-height:1.65;margin:10px 1px 0}
+    .below{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.help-card{border:1px solid #e4e7d8;border-radius:17px;padding:16px 19px;background:#fff;line-height:1.7}.help-card strong{display:block;color:#315842;font-size:15px;margin-bottom:3px}.help-card p{font-size:13px;color:#708075;margin:0}.help-emoji{font-size:24px;margin-bottom:5px}.footer{font-size:12px;color:#839084;margin-top:21px;text-align:center}
+    @keyframes popUp{from{transform:translate(-50%,110%);opacity:0}to{transform:translate(-50%,0);opacity:1}}@keyframes popDown{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,120%);opacity:0}}@keyframes floatAway{from{opacity:1;transform:translate(-50%,10px)}to{opacity:0;transform:translate(-50%,-28px)}}
+    @media(max-width:1100px){.wrap{padding:18px}.layout{grid-template-columns:minmax(0,1fr) 310px;gap:13px}.side{padding:16px}.hole-grid{min-height:380px}.hole{height:89px}.stage{min-height:535px}.creature{width:65px;height:77px}.mole-svg{width:65px;height:77px}.distractor{font-size:57px}.level small{font-size:10px}}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:-1}.level-buttons{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.level{padding:9px 3px;flex-direction:column;justify-content:center;text-align:center;gap:3px;min-height:83px}.level-emoji{font-size:20px;flex:none}.level strong{font-size:13px}.level small{display:none}.level-number{display:none}.side .sub{margin-bottom:11px}.side .details{display:grid;grid-template-columns:1fr;gap:2px}.side-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.side-settings .section-divider{grid-column:1/-1;margin:4px 0 12px}.stage{min-height:520px}.hole-grid{min-height:387px}.hole{height:90px}.below{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:500px){.wrap{padding:12px 10px 24px}.topbar{margin-bottom:12px}.brand-icon{width:48px;height:48px;border-radius:15px;font-size:27px}.brand{gap:8px}.brand h1{font-size:24px}.overline{font-size:9px}.top-note{display:none}.scorebar{gap:5px}.stat{padding:9px 7px;min-height:66px;border-radius:12px}.stat-label{font-size:11px}.stat-value{font-size:21px}.stat-value small{font-size:11px}.side{border-radius:18px;padding:15px}.side h2{font-size:21px}.section-title{margin-bottom:9px}.level strong{font-size:12px}.level-buttons{gap:4px}.level{border-radius:10px;min-height:74px}.details{font-size:12px;margin:10px 0 10px}.side-settings{display:block}.side-settings .section-divider{margin:12px 0}.form-field{margin-bottom:8px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.check-row{padding:6px 0}.check-row strong{font-size:12px}.check-row small{font-size:10px}.check-row input{width:18px;height:18px;flex-basis:18px}.stage{min-height:auto;border-radius:20px;border-width:3px}.stage-heading{padding:12px 9px 3px}.stage-title,.round-chip{padding:7px 8px;font-size:11px}.progress-track{margin:7px 12px 9px}.field{margin:3px 7px 13px;border-radius:18px;padding:5px 4px 14px}.hole-grid{gap:1px;min-height:0;grid-template-rows:repeat(4,76px)}.hole{height:76px;border-radius:10px}.hole:before{height:30px;bottom:5px}.hole:after{height:19px;bottom:6px}.creature{width:49px;height:65px;bottom:6px}.mole-svg{width:49px;height:65px}.distractor{font-size:45px}.hit-bubble{font-size:10px;padding:3px 5px}.overlay{padding:10px}.overlay-panel{padding:19px 11px}.overlay-emote{font-size:53px}.overlay h2{font-size:23px}.overlay p{font-size:13px}.controls{gap:6px}.controls button{padding:9px 9px;font-size:12px;min-height:43px}.controls .primary{min-width:110px}.keytip{font-size:10px;margin-left:0}.feedback{font-size:13px;margin:10px 4px 0}.below{grid-template-columns:1fr;gap:9px}.help-card{padding:12px 14px}.help-emoji{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* V2 accessibility: large D-pad, visible grid cursor and drag-to-select */
+    .hole.selected{box-shadow:inset 0 0 0 5px #ffce4d,0 0 0 2px #366f58;background:#fef3ae55;z-index:4}
+    .hole.selected:before{box-shadow:inset 0 10px 5px #2b4938,0 7px 0 #a1c57f}
+    .hole-grid.swipe-mode,.hole-grid.swipe-mode .hole{touch-action:none}
+    .direction-panel{margin-top:14px;background:#fff;border:2px solid #d9e8d2;border-radius:23px;padding:13px 17px;box-shadow:0 3px 0 #d7e4d2}
+    .direction-panel[hidden]{display:none}
+    .direction-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-weight:900;color:#385940}
+    .direction-current{background:#fff0bb;color:#5c4b1f;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:900}
+    .direction-body{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+    .d-pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,52px);gap:4px}
+    .pad-btn{font-size:28px;border:2px solid #b6cbbb;color:#2e664a;background:#f0f9ed;border-radius:14px;font-weight:900;min-height:50px;touch-action:manipulation;box-shadow:0 3px #bed3bc}
+    .pad-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px #bed3bc}
+    .pad-btn:disabled,.hit-big:disabled{opacity:.45}
+    .pad-hint{display:grid;place-items:center;color:#648174;font-weight:900;font-size:18px}
+    .hit-big{min-width:175px;min-height:112px;padding:18px 20px;font-size:27px;font-weight:900;color:#fff;background:#d5793d;border:3px solid #c36c30;border-radius:26px;box-shadow:0 6px #9b542b;touch-action:manipulation}
+    .hit-big:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px #9b542b}
+    .direction-explain{text-align:center;color:#69816e;font-size:13px;font-weight:700;margin:9px 0 0;line-height:1.5}
+    @media(max-width:500px){.direction-panel{padding:10px 8px;border-radius:16px}.direction-body{gap:10px}.d-pad{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,48px);gap:3px}.pad-btn{min-height:46px;font-size:25px}.hit-big{min-width:125px;min-height:105px;font-size:22px;padding:10px}.direction-header{justify-content:center;font-size:13px}.direction-current{font-size:12px}.direction-explain{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){.hole.selected{transition:none}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true">🐹</div><div><div class="overline">REACTION · ATTENTION · FUN</div><h1>打地鼠樂園</h1></div></div>
+    <div class="top-note">🌱 五級難度　·　即時回饋　·　團體友善</div>
+  </header>
+  <main class="layout">
+    <section class="left" aria-label="遊戲區">
+      <div class="scorebar" aria-live="off">
+        <div class="stat"><div class="stat-label">⭐ 分數</div><div class="stat-value" id="score">0</div></div>
+        <div class="stat"><div class="stat-label">🎯 打中地鼠</div><div class="stat-value" id="hits">0</div></div>
+        <div class="stat"><div class="stat-label">⏰ 剩餘時間</div><div class="stat-value" id="time">60<small> 秒</small></div></div>
+        <div class="stat"><div class="stat-label">✨ 正確率</div><div class="stat-value" id="accuracy">—</div></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="hills" aria-hidden="true"></div>
+        <div class="stage-heading"><span class="stage-title" id="stageTitle">🎯 打中地鼠，避開干擾物</span><span class="round-chip" id="roundLabel">第 0 回合</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+        <div class="field"><div class="hole-grid" id="holeGrid" aria-label="16 個地鼠洞"></div></div>
+        <div class="overlay" id="overlay"><div class="overlay-panel"><div class="overlay-emote" id="overlayEmote">🐹</div><h2 id="overlayTitle">準備好打地鼠了嗎？</h2><p id="overlayText">看見地鼠就點一下！<br>遇到其他小動物或物品，記得不要點。</p><div class="result-line" id="resultLine" hidden></div><div class="overlay-actions"><button class="primary" id="overlayPlay" type="button">▶ 開始遊戲</button><button class="secondary" id="overlayExport" type="button" hidden>↓ 下載成績</button></div></div></div>
+      </div>
+
+      <section class="direction-panel" id="directionPanel" aria-label="替代操作控制板" hidden>
+        <div class="direction-header"><span>🎮 移動黃色選框，再按「打地鼠」</span><span class="direction-current" id="cursorStatus" aria-live="off">第 2 排 · 第 2 格</span></div>
+        <div class="direction-body">
+          <div class="d-pad" aria-label="方向控制鍵">
+            <span></span><button class="pad-btn" type="button" data-move="up" aria-label="向上移動一格">▲</button><span></span>
+            <button class="pad-btn" type="button" data-move="left" aria-label="向左移動一格">◀</button><span class="pad-hint" aria-hidden="true">＋</span><button class="pad-btn" type="button" data-move="right" aria-label="向右移動一格">▶</button>
+            <span></span><button class="pad-btn" type="button" data-move="down" aria-label="向下移動一格">▼</button><span></span>
+          </div>
+          <button class="hit-big" id="hitBtn" type="button">🔨 打地鼠！</button>
+        </div>
+        <p class="direction-explain" id="directionExplain">鍵盤方向鍵移動，Enter／空白鍵打地鼠；也能點按畫面上的方向控制鍵。</p>
+      </section>
+      <div class="controls"><button class="primary" type="button" id="playBtn">▶ 開始遊戲</button><button class="secondary" type="button" id="pauseBtn" disabled>⏸ 暫停</button><button class="secondary" type="button" id="endBtn" disabled>■ 結束並結算</button><button class="secondary" type="button" id="exportBtn" disabled>↓ 匯出 CSV</button><span class="keytip">可切換點擊、方向鍵或滑動操作</span></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite">選擇右側難度後，按「開始遊戲」。</div>
+    </section>
+    <aside class="side" aria-label="治療師設定介面">
+      <h2>⚙️ 帶領者設定</h2><p class="sub">每回合固定依照所選級別出現，途中不會自動加速。</p>
+      <div class="section-title">選擇反應難度 <span>01 / 05</span></div>
+      <div class="level-buttons" id="levelButtons">
+        <button class="level selected" aria-pressed="true" data-level="1" type="button"><span class="level-emoji">🌱</span><span class="level-main"><strong>入門</strong><small>每 2 秒，1–2 隻地鼠</small></span><span class="level-number">01</span></button>
+        <button class="level" aria-pressed="false" data-level="2" type="button"><span class="level-emoji">🌼</span><span class="level-main"><strong>基礎</strong><small>每 3 秒，3–4 隻地鼠</small></span><span class="level-number">02</span></button>
+        <button class="level" aria-pressed="false" data-level="3" type="button"><span class="level-emoji">🎈</span><span class="level-main"><strong>初階</strong><small>每 3 秒，5–6 隻地鼠</small></span><span class="level-number">03</span></button>
+        <button class="level" aria-pressed="false" data-level="4" type="button"><span class="level-emoji">🎯</span><span class="level-main"><strong>進階</strong><small>每 3 秒，6–8 隻地鼠</small></span><span class="level-number">04</span></button>
+        <button class="level" aria-pressed="false" data-level="5" type="button"><span class="level-emoji">⚡</span><span class="level-main"><strong>高階</strong><small>每 3 秒，8–10 隻地鼠</small></span><span class="level-number">05</span></button>
+      </div>
+      <div class="details" id="levelDetails" aria-live="polite"><div class="rule"><span>地鼠出現</span><strong>每 2 秒 · 1–2 隻</strong></div><div class="rule"><span>干擾物種類</span><strong>0 種（無干擾）</strong></div></div>
+      <div class="section-divider"></div>
+      <div class="side-settings">
+
+        <div class="form-field"><label for="controlMode">🕹️ 操作方式</label>
+          <select id="controlMode">
+            <option value="tap">直接點擊（原版）</option>
+            <option value="arrows" selected>方向鍵＋大按鈕</option>
+            <option value="swipe">滑動選框＋大按鈕</option>
+          </select>
+          <small class="muted">方向鍵模式：鍵盤 ↑↓←→ 或畫面上的方向按鈕；滑動模式：手指在洞口區拖曳選框，放開後按「打地鼠」。</small>
+        </div>
+        <div class="form-field"><label for="pace">🐢 地鼠停留時間（動作輔助）</label>
+          <select id="pace">
+            <option value="1">標準（依照原本五級設定）</option>
+            <option value="1.5" selected>延長 1.5 倍（建議）</option>
+            <option value="2">延長 2 倍（動作練習）</option>
+          </select>
+          <small class="muted">此選項延長每批地鼠的顯示時間，不會改變地鼠數量與干擾物種類。</small>
+        </div>
+        <div class="section-divider"></div>
+        <div class="form-field"><label for="duration">⏱ 每局訓練時間</label><select id="duration"><option value="30">30 秒（快速體驗）</option><option value="60" selected>60 秒（建議）</option><option value="90">90 秒</option><option value="120">120 秒</option><option value="0">不限時間</option></select></div>
+        <div class="section-divider"></div>
+        <div class="checks">
+          <label class="check-row"><input type="checkbox" id="gentle" checked><span><strong>安心練習</strong><small>點錯不扣分，避免過度挫折</small></span></label>
+          <label class="check-row"><input type="checkbox" id="hint" checked><span><strong>辨識提示</strong><small>地鼠外圍加上淡黃色光圈</small></span></label>
+          <label class="check-row"><input type="checkbox" id="sound"><span><strong>開啟音效</strong><small>預設靜音，適合團體空間</small></span></label>
+        </div>
+      </div>
+      <button class="primary" id="settingsPlay" type="button" style="width:100%;margin-top:10px">▶ 套用設定並開始</button>
+      <p class="muted">玩法：打中地鼠 +10 分；每連續打中 5 隻加 5 分。關閉安心練習後，誤按干擾物 −5 分。所有結果只儲存在當前網頁，匯出 CSV 不包含病人姓名。</p>
+    </aside>
+  </main>
+  <section class="below" aria-label="團體帶領提示">
+    <div class="help-card"><div class="help-emoji">👀</div><strong>一看｜找出地鼠</strong><p>先辨認地鼠的位置，再與兔子、蝴蝶、香菇或胡蘿蔔區分。</p></div>
+    <div class="help-card"><div class="help-emoji">👆</div><strong>二動｜移動選框</strong><p>可以使用方向鍵、畫面箭頭或手指滑動選框，最後按大按鈕打地鼠；其他人可口頭協助。</p></div>
+    <div class="help-card"><div class="help-emoji">🌟</div><strong>三鼓勵｜即時回饋</strong><p>先重視參與與成功經驗，再視理解程度調整難度和干擾。</p></div>
+  </section>
+  <footer class="footer">打地鼠樂園 V2 · 可離線使用 · 無外部套件 · 非標準化認知測驗</footer>
+</div>
+<script>
+(()=>{'use strict';
+  const LEVELS={
+    1:{name:'入門',interval:2000,moles:[1,2],distractors:[0,0]},
+    2:{name:'基礎',interval:3000,moles:[3,4],distractors:[1,1]},
+    3:{name:'初階',interval:3000,moles:[5,6],distractors:[1,2]},
+    4:{name:'進階',interval:3000,moles:[6,8],distractors:[2,3]},
+    5:{name:'高階',interval:3000,moles:[8,10],distractors:[3,4]}
+  };
+  const DISTRACTORS=[{id:'rabbit',name:'兔子',emoji:'🐰'},{id:'butterfly',name:'蝴蝶',emoji:'🦋'},{id:'mushroom',name:'香菇',emoji:'🍄'},{id:'carrot',name:'胡蘿蔔',emoji:'🥕'}];
+  const $=id=>document.getElementById(id);
+  const holeGrid=$('holeGrid'),holes=[];
+  const ui={score:$('score'),hits:$('hits'),time:$('time'),accuracy:$('accuracy'),round:$('roundLabel'),progress:$('progress'),feedback:$('feedback'),overlay:$('overlay'),overlayEmote:$('overlayEmote'),overlayTitle:$('overlayTitle'),overlayText:$('overlayText'),resultLine:$('resultLine'),overlayPlay:$('overlayPlay'),overlayExport:$('overlayExport'),play:$('playBtn'),pause:$('pauseBtn'),end:$('endBtn'),export:$('exportBtn'),duration:$('duration'),gentle:$('gentle'),hint:$('hint'),sound:$('sound'),details:$('levelDetails'),title:$('stageTitle'),controlMode:$('controlMode'),pace:$('pace'),directionPanel:$('directionPanel'),cursorStatus:$('cursorStatus'),directionExplain:$('directionExplain'),hitBtn:$('hitBtn')};
+  const MOLE='<svg class="mole-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="85" rx="38" ry="36" fill="#a77653"/><circle cx="23" cy="28" r="16" fill="#986645"/><circle cx="77" cy="28" r="16" fill="#986645"/><circle cx="23" cy="28" r="9" fill="#e9b29d"/><circle cx="77" cy="28" r="9" fill="#e9b29d"/><ellipse cx="50" cy="57" rx="40" ry="43" fill="#b7835d"/><ellipse cx="50" cy="75" rx="26" ry="19" fill="#ecd9bc"/><circle cx="35" cy="52" r="5.6" fill="#292f2d"/><circle cx="65" cy="52" r="5.6" fill="#292f2d"/><circle cx="36.5" cy="50.5" r="1.7" fill="white"/><circle cx="66.5" cy="50.5" r="1.7" fill="white"/><ellipse cx="50" cy="70" rx="8" ry="5.7" fill="#815a59"/><path d="M50 75v5m0 0q-6 6-12 1m12-1q6 6 12 1" fill="none" stroke="#7b5950" stroke-width="2.7" stroke-linecap="round"/><ellipse cx="23" cy="70" rx="9" ry="5" fill="#ecab98" opacity=".7"/><ellipse cx="77" cy="70" rx="9" ry="5" fill="#ecab98" opacity=".7"/><path d="M12 90q-12 10 9 13m67-13q12 10-9 13" fill="#b7835d" stroke="#a77653" stroke-width="3"/></svg>';
+  let level=1,game=null,raf=0,lastStamp=0,session=0,audioContext=null,cursor=5,dragPointer=null;
+  function intBetween(a,b,rng=Math.random){return a+Math.floor(rng()*(b-a+1));}
+  function shuffle(arr,rng=Math.random){const copy=arr.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+  // A round places distinct targets and distractors in distinct holes; 10+4 <= 16.
+  function generateRound(cfg,rng=Math.random){
+    const n=intBetween(...cfg.moles,rng),d=intBetween(...cfg.distractors,rng);
+    const positions=shuffle(Array.from({length:16},(_,i)=>i),rng);
+    const chosen=shuffle(DISTRACTORS,rng).slice(0,d);
+    const items=Array.from({length:16},()=>null);
+    for(let i=0;i<n;i++)items[positions[i]]={kind:'mole',hit:false};
+    for(let i=0;i<d;i++)items[positions[n+i]]={kind:'distractor',type:chosen[i],hit:false};
+    return {items,moles:n,distractors:d};
+  }
+  function constructHoles(){for(let i=0;i<16;i++){
+    const button=document.createElement('button');button.type='button';button.className='hole';button.dataset.position=String(i);button.dataset.kind='empty';button.setAttribute('aria-label',`第 ${i+1} 洞，空的`);button.innerHTML='<span class="creature" aria-hidden="true"></span>';
+    button.addEventListener('click',()=>{if((game?.options?.controlMode??ui.controlMode.value)==='tap')tapHole(i);else setCursor(i);});holeGrid.appendChild(button);holes.push(button);
+  }}
+
+  function activeMode(){return game&&(game.status==='playing'||game.status==='paused')?game.options.controlMode:ui.controlMode.value;}
+  function renderCursor(){
+    const mode=activeMode(),usesSelector=mode!=='tap';
+    ui.directionPanel.hidden=!usesSelector;
+    holeGrid.classList.toggle('swipe-mode',mode==='swipe');
+    ui.cursorStatus.textContent=`第 ${Math.floor(cursor/4)+1} 排 · 第 ${cursor%4+1} 格`;
+    ui.directionExplain.textContent=mode==='swipe'?'在地鼠區滑動手指或點選洞口，選好位置後按「打地鼠」；也可使用方向鍵。':'鍵盤 ↑↓←→ 移動、Enter／空白鍵擊打；也可點選畫面方向鍵，無須使用滑鼠。';
+    for(let i=0;i<16;i++){holes[i].classList.toggle('selected',usesSelector&&cursor===i);holes[i].setAttribute('aria-pressed',String(usesSelector&&cursor===i));}
+    const enabled=game?.status==='playing';
+    ui.hitBtn.disabled=!enabled;
+    for(const b of document.querySelectorAll('[data-move]'))b.disabled=!enabled;
+  }
+  function setCursor(i){if(!Number.isInteger(i)||i<0||i>15)return;cursor=i;renderCursor();}
+  function moveCursor(direction){if(!game||game.status!=='playing'||activeMode()==='tap')return;
+    const row=Math.floor(cursor/4),col=cursor%4;
+    const next={up:[Math.max(0,row-1),col],down:[Math.min(3,row+1),col],left:[row,Math.max(0,col-1)],right:[row,Math.min(3,col+1)]}[direction];
+    if(next)setCursor(next[0]*4+next[1]);
+  }
+  function hitSelected(){if(game?.status==='playing'&&activeMode()!=='tap')tapHole(cursor);}
+  function indexFromPoint(event){const r=holeGrid.getBoundingClientRect();
+    const col=Math.max(0,Math.min(3,Math.floor((event.clientX-r.left)/r.width*4)));
+    const row=Math.max(0,Math.min(3,Math.floor((event.clientY-r.top)/r.height*4)));
+    return row*4+col;
+  }
+  function updateLevel(){const cfg=LEVELS[level];const dmin=cfg.distractors[0],dmax=cfg.distractors[1];
+    const dText=dmax===0?'0 種（無干擾）':dmin===dmax?`${dmin} 種`: `${dmin}–${dmax} 種`;
+    ui.details.innerHTML=`<div class="rule"><span>地鼠出現</span><strong>每 ${cfg.interval/1000} 秒 · ${cfg.moles[0]}–${cfg.moles[1]} 隻</strong></div><div class="rule"><span>干擾物種類</span><strong>${dText}</strong></div>`;
+    for(const button of document.querySelectorAll('[data-level]')){const selected=Number(button.dataset.level)===level;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));}
+    ui.title.textContent=level===1?'🎯 打中地鼠，建立成功經驗':'🎯 打中地鼠，不要點干擾物';
+    if(!game||game.status==='idle'||game.status==='ended')ui.feedback.textContent=`已選擇「${cfg.name}」。按「開始遊戲」即可練習。`;
+  }
+  function readOptions(){return {level,duration:Number(ui.duration.value),gentle:ui.gentle.checked,hint:ui.hint.checked,sound:ui.sound.checked,controlMode:ui.controlMode.value,pace:Number(ui.pace.value)};}
+  function lockSettings(locked){for(const el of [...document.querySelectorAll('[data-level]'),ui.duration,ui.gentle,ui.hint,ui.sound,ui.controlMode,ui.pace])el.disabled=locked;}
+  function renderHoles(){const items=game?.round?.items;for(let i=0;i<holes.length;i++){
+    const el=holes[i],item=items?.[i];const active=Boolean(item&&!item.hit);
+    el.classList.toggle('active',active);el.classList.remove('is-hit','hit-flash');el.dataset.kind=active?item.kind:'empty';
+    el.setAttribute('aria-label',active?(item.kind==='mole'?`第 ${i+1} 洞，地鼠`:`第 ${i+1} 洞，${item.type.name}，請不要打`):`第 ${i+1} 洞，空的`);
+    const creature=el.querySelector('.creature');creature.innerHTML=active?(item.kind==='mole'?MOLE:`<span class="distractor">${item.type.emoji}</span>`):'';
+    el.style.filter=(active&&item.kind==='mole'&&game.options.hint)?'drop-shadow(0 0 8px #ffe588)':'none';
+    el.querySelectorAll('.hit-bubble').forEach(b=>b.remove());
+  }renderCursor();}
+  function renderStats(){
+    if(!game){ui.score.textContent='0';ui.hits.textContent='0';ui.time.innerHTML=`${ui.duration.value==='0'?'∞':ui.duration.value}<small>${ui.duration.value==='0'?'':' 秒'}</small>`;ui.accuracy.textContent='—';ui.round.textContent='第 0 回合';ui.progress.style.width='100%';return;}
+    ui.score.textContent=String(game.score);ui.hits.textContent=String(game.hits);ui.time.innerHTML=game.duration===0?'∞':`${Math.max(0,Math.ceil(game.remaining/1000))}<small> 秒</small>`;
+    const total=game.hits+game.wrong;ui.accuracy.textContent=total?`${Math.round(game.hits/total*100)}%`:'—';ui.round.textContent=`第 ${game.roundIndex} 回合`;
+    ui.progress.style.width=`${Math.max(0,100*(1-game.roundElapsed/(LEVELS[game.options.level].interval*game.options.pace)))}%`;
+  }
+  function setFeedback(text,bad=false){ui.feedback.textContent=text;ui.feedback.classList.toggle('bad',bad);}
+  function beep(ok){if(!game?.options.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext??=new AC();if(audioContext.state==='suspended')audioContext.resume();const o=audioContext.createOscillator(),v=audioContext.createGain();o.type='sine';o.frequency.value=ok?720:270;v.gain.setValueAtTime(.035,audioContext.currentTime);v.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.13);o.connect(v);v.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.14);}catch(e){/* sound is optional */}}
+  function spawnRound(){if(!game||game.status!=='playing')return;
+    if(game.round){for(const item of game.round.items){if(item?.kind==='mole'&&!item.hit){game.missed++;game.combo=0;}}}
+    game.round=generateRound(LEVELS[game.options.level]);game.roundIndex++;game.roundElapsed=0;
+    renderHoles();renderStats();
+  }
+  function floatLabel(el,text,bad=false){const b=document.createElement('span');b.className='hit-bubble'+(bad?' bad':'');b.textContent=text;el.appendChild(b);setTimeout(()=>b.remove(),600);}
+  function tapHole(i){if(!game||game.status!=='playing')return;const item=game.round?.items[i];if(!item||item.hit)return;const el=holes[i];item.hit=true;el.classList.add('is-hit');el.classList.remove('active');el.dataset.kind='empty';
+    if(item.kind==='mole'){
+      game.hits++;game.score+=10;game.combo++;game.maxCombo=Math.max(game.maxCombo,game.combo);
+      const bonus=game.combo%5===0?5:0;game.score+=bonus;floatLabel(el,bonus?'+15':'+10');setFeedback(bonus?'太棒了！連續打中 5 隻，額外 +5 分！':'答對了！繼續找地鼠！');beep(true);
+    }else{
+      game.wrong++;game.combo=0;const penalty=game.options.gentle?0:5;game.score-=penalty;floatLabel(el,penalty?'−5':'再試一次',true);setFeedback(`這是${item.type.name}，不是地鼠。${penalty?'扣 5 分。':'不扣分，繼續試試看！'}`,true);beep(false);
+    }
+    el.setAttribute('aria-label',`第 ${i+1} 洞，已點擊`);renderStats();
+  }
+  function showOverlay(kind){ui.overlay.hidden=false;ui.resultLine.hidden=true;ui.overlayExport.hidden=true;
+    if(kind==='idle'){
+      ui.overlayEmote.textContent='🐹';ui.overlayTitle.textContent='準備好打地鼠了嗎？';ui.overlayText.innerHTML='看見地鼠就點一下！<br>遇到其他動物或物品，記得不要點。';ui.overlayPlay.textContent='▶ 開始遊戲';
+    }else if(kind==='paused'){
+      ui.overlayEmote.textContent='☕';ui.overlayTitle.textContent='休息一下';ui.overlayText.textContent='遊戲已暫停，準備好再繼續。';ui.overlayPlay.textContent='▶ 繼續遊戲';
+    }else{
+      ui.overlayEmote.textContent='🏆';ui.overlayTitle.textContent='這一局完成了！';ui.overlayText.textContent='謝謝每一位一起找地鼠的參與者。';ui.resultLine.hidden=false;
+      const total=game.hits+game.wrong,acc=total?Math.round(game.hits/total*100)+'%':'—';
+      ui.resultLine.textContent=`得分 ${game.score} 分 · 打中 ${game.hits} 隻 · 正確率 ${acc} · 最長連擊 ${game.maxCombo} 次`;
+      ui.overlayPlay.textContent='↻ 再玩一次';ui.overlayExport.hidden=false;
+    }
+  }
+  function syncButtons(){const st=game?.status??'idle';ui.play.textContent=st==='paused'?'▶ 繼續遊戲':st==='playing'?'↻ 重新開始':st==='ended'?'↻ 再玩一次':'▶ 開始遊戲';ui.pause.disabled=st!=='playing';ui.end.disabled=st!=='playing'&&st!=='paused';ui.export.disabled=st!=='ended';$('settingsPlay').disabled=st==='playing'||st==='paused';renderCursor();}
+  function start(){if(raf)cancelAnimationFrame(raf);session++;const options=readOptions();game={status:'playing',options,duration:options.duration,remaining:options.duration*1000,score:0,hits:0,wrong:0,missed:0,combo:0,maxCombo:0,round:null,roundIndex:0,roundElapsed:0,startedAt:new Date().toISOString()};
+    ui.overlay.hidden=true;lockSettings(true);cursor=5;syncButtons();renderCursor();setFeedback('開始囉！先找地鼠，再選擇正確的位置！');spawnRound();lastStamp=performance.now();raf=requestAnimationFrame(loop);
+  }
+  function loop(now){if(!game||game.status!=='playing')return;
+    const delta=Math.min(Math.max(now-lastStamp,0),150);lastStamp=now;
+    if(game.duration!==0){game.remaining=Math.max(0,game.remaining-delta);if(game.remaining<=0){finish();return;}}
+    game.roundElapsed+=delta;
+    if(game.roundElapsed>=LEVELS[game.options.level].interval*game.options.pace)spawnRound();
+    renderStats();raf=requestAnimationFrame(loop);
+  }
+  function pause(){if(!game||game.status!=='playing')return;game.status='paused';cancelAnimationFrame(raf);raf=0;showOverlay('paused');syncButtons();setFeedback('已暫停，計時停止。');}
+  function resume(){if(!game||game.status!=='paused')return;game.status='playing';ui.overlay.hidden=true;lastStamp=performance.now();syncButtons();renderCursor();setFeedback('繼續找地鼠！');raf=requestAnimationFrame(loop);}
+  function finish(){if(!game||game.status==='ended')return;cancelAnimationFrame(raf);raf=0;if(game.round)for(const item of game.round.items){if(item?.kind==='mole'&&!item.hit)game.missed++;}game.status='ended';game.finishedAt=new Date().toISOString();renderHoles();renderStats();lockSettings(false);syncButtons();showOverlay('ended');setFeedback('遊戲完成！可下載匿名成績紀錄。');}
+  function exportCSV(){if(!game||game.status!=='ended')return;
+    const o=game.options;const total=game.hits+game.wrong;const rows=[['欄位','數值'],['遊戲','打地鼠樂園'],['級別',`${o.level} ${LEVELS[o.level].name}`],['開始時間',game.startedAt],['結束時間',game.finishedAt],['每批間隔秒數',(LEVELS[o.level].interval/1000).toString()],['每批地鼠數',LEVELS[o.level].moles.join('-')],['干擾物種類數',LEVELS[o.level].distractors.join('-')],['設定時間秒數',game.duration===0?'不限時間':String(game.duration)],['操作方式',({tap:'直接點擊',arrows:'方向鍵＋大按鈕',swipe:'滑動選框＋大按鈕'})[o.controlMode]],['地鼠停留時間倍率',String(o.pace)],['安心練習',o.gentle?'是':'否'],['分數',String(game.score)],['打中地鼠數',String(game.hits)],['誤點干擾物數',String(game.wrong)],['未點到地鼠數',String(game.missed)],['正確率',total?`${(game.hits/total*100).toFixed(1)}%`:'未作答'],['最長連擊',String(game.maxCombo)],['回合數',String(game.roundIndex)]];
+    const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`打地鼠樂園_第${o.level}級_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  for(const button of document.querySelectorAll('[data-level]'))button.addEventListener('click',()=>{if(game?.status==='playing'||game?.status==='paused')return;level=Number(button.dataset.level);updateLevel();});
+  ui.duration.addEventListener('change',()=>{if(!game||game.status==='ended')renderStats();});
+  ui.overlayPlay.addEventListener('click',()=>game?.status==='paused'?resume():start());
+  $('settingsPlay').addEventListener('click',()=>{start();$('stage').scrollIntoView({behavior:'smooth',block:'center'});});
+  ui.overlayExport.addEventListener('click',exportCSV);
+  ui.play.addEventListener('click',()=>game?.status==='paused'?resume():start());
+  ui.pause.addEventListener('click',pause);
+  ui.end.addEventListener('click',finish);
+  ui.export.addEventListener('click',exportCSV);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&game?.status==='playing')pause();});
+  ui.controlMode.addEventListener('change',renderCursor);
+  ui.pace.addEventListener('change',()=>{if(!game||game.status==='ended')renderStats();});
+  ui.hitBtn.addEventListener('click',hitSelected);
+  for(const button of document.querySelectorAll('[data-move]'))button.addEventListener('click',()=>moveCursor(button.dataset.move));
+  holeGrid.addEventListener('pointerdown',event=>{if(activeMode()!=='swipe'||game?.status!=='playing')return;
+    dragPointer=event.pointerId;holeGrid.setPointerCapture(event.pointerId);setCursor(indexFromPoint(event));
+  });
+  holeGrid.addEventListener('pointermove',event=>{if(dragPointer!==event.pointerId||activeMode()!=='swipe')return;setCursor(indexFromPoint(event));});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])holeGrid.addEventListener(type,event=>{if(dragPointer===event.pointerId)dragPointer=null;});
+  window.addEventListener('keydown',event=>{
+    if(game?.status!=='playing')return;
+    const target=event.target;
+    if(target instanceof HTMLElement&&(target.matches('input,select,textarea')||target.closest('aside')))return;
+    if(event.code==='KeyP'&&!event.repeat){event.preventDefault();pause();return;}
+    if(activeMode()==='tap')return;
+    const directions={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Numpad8:'up',Numpad2:'down',Numpad4:'left',Numpad6:'right'};
+    if(directions[event.code]){event.preventDefault();moveCursor(directions[event.code]);return;}
+    if((event.code==='Enter'||event.code==='Space'||event.code==='Numpad5')&&!event.repeat){
+      // Do not hijack native button activation when a visible control has focus.
+      if(target instanceof HTMLElement&&target.closest('button')&& !target.classList.contains('hole'))return;
+      event.preventDefault();hitSelected();
+    }
+  });
+  constructHoles();updateLevel();renderStats();syncButtons();renderCursor();showOverlay('idle');
+  // Read-only QA surface for automated regression checks.
+  Object.defineProperty(window,'MoleGameQA',{value:Object.freeze({levels:LEVELS,generateRound,getCursor:()=>cursor,setCursor,moveCursor,hitSelected,getState:()=>game?{...game,round:game.round?{...game.round,items:game.round.items.map(item=>item?{...item}:null)}:null}:null})});
+})();
+</script>
+</body>
+</html>

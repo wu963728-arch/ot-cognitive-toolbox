@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="積木偵探：適合團體活動的閉眼找變化遊戲，支援雙隊計分、輪流改動、限時記憶與自動揭曉。">
+  <title>積木偵探｜閉眼找變化</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2b49;
+      --muted: #6e7b92;
+      --navy: #233b68;
+      --primary: #375bd2;
+      --primary-dark: #2b49b1;
+      --pale: #edf1ff;
+      --border: #dae2ef;
+      --shadow: 0 14px 38px rgba(36, 62, 112, .09);
+      --red: #f0525e;
+      --blue: #3b85e8;
+      --green: #2da97d;
+      --yellow: #f2ba3c;
+      --purple: #9a69d6;
+      --orange: #ef924c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at 5% -10%, #dfe9ff 0, transparent 35%),
+                  radial-gradient(circle at 100% 5%, #f8e7d9 0, transparent 28%), #f7f9fd;
+      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+    }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #7189f5; outline-offset: 3px; }
+    .app { max-width: 1390px; margin: 0 auto; padding: 25px 23px 40px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:13px; }
+    .brand-icon { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; font-size:30px; background:#fff; box-shadow:var(--shadow); }
+    .brand h1 { font-size:clamp(25px,3vw,35px); line-height:1.08; margin:0 0 6px; font-weight:900; letter-spacing: .02em; }
+    .brand p { margin:0; color:var(--muted); font-size:14px; font-weight:600; }
+    .head-actions { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+    .pill { color:#3d5684; background:#e7eeff; font-size:13px; font-weight:850; border-radius:30px; padding:9px 12px; }
+    .plain-btn { border:1px solid var(--border); background:white; color:var(--navy); border-radius:11px; padding:10px 13px; font-weight:750; }
+    .plain-btn:hover:not(:disabled) { background:#eef3ff; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-bottom:17px; }
+    .step { border:1px solid var(--border); border-radius:14px; padding:11px 14px; color:#8c97a9; background:#fff9; font-size:14px; font-weight:800; display:flex; align-items:center; gap:9px; }
+    .step .step-num { display:grid; place-items:center; height:27px; min-width:27px; border-radius:50%; background:#e9edf5; color:#7785a0; font-size:13px; }
+    .step.active { border-color:#a8b9ff; color:#2945a8; background:#e9eeff; box-shadow:0 5px 14px #7793de12; }
+    .step.active .step-num { color:white; background:var(--primary); }
+    .step.done { color:#487763; }
+    .step.done .step-num { background:#d9f5e9; color:#26785b; }
+    .shell { display:grid; grid-template-columns:minmax(0,1fr) 315px; gap:20px; align-items:start; }
+    .card { background:#fff; border:1px solid #e4e9f2; border-radius:22px; box-shadow:var(--shadow); }
+    .main-card { padding:23px; min-width:0; }
+    .main-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+    .overline { display:inline-flex; align-items:center; gap:7px; color:var(--primary); font-weight:850; font-size:13px; letter-spacing:.09em; }
+    h2 { margin:7px 0 7px; font-size:clamp(22px,2.65vw,30px); line-height:1.32; font-weight:900; }
+    .subtitle { margin:0; color:#65738b; font-size:15px; max-width:670px; }
+    .timer {
+      flex:0 0 auto; min-width:93px; text-align:center; border-radius:17px;
+      background:#f0f3ff; color:#3d50a7; padding:9px 13px; border:1px solid #dce4ff;
+    }
+    .timer strong { display:block; font-size:32px; line-height:1.15; font-variant-numeric:tabular-nums; }
+    .timer small { font-size:12px; font-weight:800; }
+    .timer.warning { background:#fff0e9; color:#af4c28; border-color:#f9d5c3; }
+    .board-wrap {
+      position:relative; margin-top:21px; border-radius:21px; padding:24px;
+      background:linear-gradient(155deg, #f2f5fa, #e7edf6);
+      border:2px solid #dae3f1; overflow:hidden;
+    }
+    .board {
+      display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(7px,1.2vw,13px);
+      max-width:840px; margin:auto; position:relative;
+    }
+    .cell { min-width:0; aspect-ratio:1 / .93; background:#fffafa; border:2px dashed #d9e1ef;
+      border-radius:13px; display:grid; place-items:center; position:relative; padding:6px;
+      transition:transform .12s,border .12s,background .12s; }
+    .cell:enabled:hover { transform:translateY(-2px); border-color:#9caded; background:#fff; }
+    .cell:disabled { opacity:1; cursor:default; }
+    .cell .coord { position:absolute; top:5px; left:7px; font-size:10px; font-weight:800; color:#8c9bb2; z-index:2; line-height:1; }
+    .brick { width:83%; height:65%; border-radius:10px; background:var(--brick-bg); position:relative;
+      border:2px solid rgba(17,29,52,.10); box-shadow:inset 0 -8px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3),0 5px 7px #17234125;
+      display:grid; place-items:center; color:var(--brick-fg); font-size:clamp(14px,2.2vw,24px); font-weight:950;
+      text-shadow:0 1px 0 rgba(0,0,0,.04);
+    }
+    .brick::before,.brick::after { content:""; width:22%; height:14%; border-radius:6px 6px 2px 2px; background:var(--brick-bg);
+      position:absolute; top:-15%; border:2px solid rgba(17,29,52,.08); box-shadow:inset 0 2px rgba(255,255,255,.3); }
+    .brick::before { left:18%; }.brick::after { right:18%; }
+    .cell.move-source { border:3px solid #6e52c8; background:#f0ebff; box-shadow:0 0 0 3px #bfb0ff55; }
+    .cell.changed { border:3px solid #e68b35; background:#fff0db; }
+    .cell.changed::after { content:"!"; position:absolute; top:-7px; right:-7px; z-index:3; width:22px; height:22px;
+      display:grid; place-items:center; border-radius:50%; background:#e58a2d; color:white; font-weight:950; font-size:13px; box-shadow:0 2px 7px #0002; }
+    .board-veil { position:absolute; z-index:6; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column;
+      gap:8px; background:#233b68; color:white; text-align:center; padding:25px; }
+    .board-veil[hidden] { display:none; }
+    .board-veil .veil-emoji { font-size:64px; line-height:1.2; }
+    .board-veil strong { font-size:clamp(26px,4vw,39px); }
+    .board-veil p { margin:0; color:#dce4ff; }
+    .board-footer { display:flex; justify-content:space-between; gap:10px; align-items:center; padding-top:13px; color:#73829b; font-size:13px; font-weight:700; }
+    .tag { display:inline-flex; gap:5px; align-items:center; padding:5px 10px; border-radius:20px; background:#eff3fb; color:#557099; font-size:12px; font-weight:850; }
+    .tools { margin-top:20px; padding:17px; border-radius:18px; background:#f9fbff; border:1px solid #e5eaf4; }
+    .tools-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:11px; }
+    .tools-head strong { font-size:16px; }.tools-head small { color:var(--muted); font-weight:650; }
+    .tool-row { display:flex; gap:9px; flex-wrap:wrap; }
+    .tool { display:flex; align-items:center; justify-content:center; gap:7px; background:#fff; border:2px solid #e2e7f1;
+      color:#304362; border-radius:12px; padding:10px 13px; font-weight:850; min-height:47px; }
+    .tool[aria-pressed="true"] { border-color:#5069d5; background:#ecf0ff; box-shadow:0 0 0 2px #5069d51e; }
+    .tool .dot { height:19px; width:19px; border-radius:5px; background:var(--dot); border:1px solid #27344a20; }
+    .tools.is-disabled { opacity:.55; }
+    .action-area { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .primary-btn { border:0; border-radius:13px; background:var(--primary); color:white; font-size:17px; font-weight:900;
+      min-height:52px; padding:12px 22px; box-shadow:0 7px 14px #344fc126; }
+    .primary-btn:hover:not(:disabled) { background:var(--primary-dark); transform:translateY(-1px); }
+    .secondary-btn { border:1px solid #d9e1ee; border-radius:13px; background:#fff; color:#2f4267; font-weight:850; min-height:52px; padding:11px 16px; }
+    .secondary-btn:hover:not(:disabled) { background:#f3f6ff; }
+    .helper-text { font-size:13px; font-weight:650; color:#78869b; width:100%; margin-top:2px; }
+    .answer-zone { margin-top:20px; padding:20px; background:#fffbf3; border:1px solid #f0dfbc; border-radius:18px; }
+    .answer-zone h3 { margin:0 0 11px; font-size:19px; }
+    .answer-zone p { margin:0 0 12px; color:#6b6657; }
+    .answer-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:10px; }
+    .answer-item { border:1px solid #efdab6; background:#fff; border-radius:12px; padding:11px 14px; font-weight:800; }
+    .sidebar { display:flex; flex-direction:column; gap:15px; }
+    .side-card { padding:19px; }
+    .side-card h3 { margin:0 0 12px; font-size:18px; }
+    .small-headline { color:#75849b; text-transform:uppercase; font-size:12px; font-weight:850; letter-spacing:.08em; }
+    .round-number { font-size:37px; font-weight:950; color:#223c6e; line-height:1.16; margin-top:6px; }
+    .mover { margin-top:12px; padding:11px 12px; border-radius:13px; background:#f1f5ff; font-weight:800; }
+    .mover strong { color:#2f54bc; }
+    .score-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .team-score { border:1px solid #e5e9f1; background:#f8faff; padding:12px; border-radius:15px; }
+    .team-score.team-b { background:#fff8f3; }
+    .team-label { font-weight:900; font-size:15px; }
+    .score-number { font-size:45px; font-weight:950; font-variant-numeric:tabular-nums; line-height:1.2; color:#335fbc; }
+    .team-b .score-number { color:#d0743c; }
+    .score-btns { display:flex; gap:6px; }
+    .score-btns button { flex:1; min-height:39px; border:1px solid #d9e3f3; color:#35517c; background:white; border-radius:10px; font-size:18px; font-weight:900; }
+    .team-b .score-btns button { border-color:#f4decb; color:#b35a2a; }
+    .side-divider { border:0; border-top:1px solid #e7ebf4; margin:18px 0; }
+    .row-setting { display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:space-between; margin:11px 0; }
+    .row-setting label { font-size:14px; font-weight:800; }
+    .row-setting select { padding:7px 9px; border:1px solid #d7e0ed; border-radius:10px; background:#fff; color:#2c4365; font-weight:800; }
+    .hint-list { padding-left:20px; margin:10px 0 0; font-size:14px; color:#64748d; }
+    .hint-list li { margin:7px 0; }
+    .footer-note { color:#8a96a8; text-align:center; font-size:12px; margin-top:22px; }
+    .toast { position:fixed; left:50%; bottom:23px; transform:translateX(-50%); background:#23395e; color:white;
+      border-radius:15px; padding:12px 18px; font-weight:800; box-shadow:0 10px 30px #142c5650; z-index:20;
+      max-width:min(92vw,550px); text-align:center; pointer-events:none; }
+    .toast[hidden] { display:none; }
+    @media (min-width:1100px) { .main-card { min-height:710px; } }
+    @media (max-width:1000px) { .shell { grid-template-columns:minmax(0,1fr); } .sidebar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) {
+      .app { padding:13px 10px 28px; }.topbar { align-items:flex-start; }
+      .brand-icon { height:45px; width:45px; border-radius:12px; font-size:25px; }
+      .brand { gap:8px; } .brand h1 { font-size:24px; }.brand p { font-size:11px; }
+      .pill { display:none; } .head-actions .plain-btn { padding:7px 9px; font-size:12px; }
+      .steps { gap:5px; } .step { padding:8px 5px; font-size:11px; gap:4px; justify-content:center; }
+      .step .step-num { height:21px; min-width:21px; font-size:11px; }
+      .main-card { padding:13px; border-radius:16px; }.main-head { gap:7px; }
+      .main-head h2 { font-size:20px; } .subtitle { font-size:12px; }
+      .timer { min-width:66px; padding:6px 7px; border-radius:11px; }.timer strong { font-size:23px; }.timer small { font-size:10px; }
+      .board-wrap { margin-top:14px; padding:9px 6px; border-radius:14px; }
+      .board { gap:5px; }.cell { border-radius:7px; border-width:1px; padding:2px; }
+      .cell .coord { font-size:8px; top:3px; left:4px; }
+      .brick { border-radius:5px; border-width:1px; font-size:14px; box-shadow:inset 0 -5px 0 #0002,0 2px 4px #17234124; }
+      .brick::before,.brick::after { border-width:1px; border-radius:3px 3px 1px 1px; }
+      .board-footer { font-size:11px; flex-wrap:wrap; }
+      .tools { margin-top:14px; padding:11px; } .tool { padding:8px 10px; min-height:41px; font-size:13px; }
+      .tool-row { gap:6px; } .tool .dot { height:15px; width:15px; }
+      .primary-btn,.secondary-btn { min-height:45px; padding:10px 13px; font-size:14px; }
+      .sidebar { display:flex; } .side-card { padding:16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before,*::after { transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🧱</div>
+      <div><h1>積木偵探</h1><p>閉眼找變化 · 團體認知活動</p></div>
+    </div>
+    <div class="head-actions">
+      <span class="pill">免安裝 · 可離線使用</span>
+      <button class="plain-btn" id="fullscreenBtn" type="button">⛶ 全螢幕</button>
+      <button class="plain-btn" id="resetBtn" type="button">↺ 重開遊戲</button>
+    </div>
+  </header>
+
+  <nav class="steps" aria-label="遊戲步驟" id="steps">
+    <div class="step active"><span class="step-num">1</span>記住積木</div>
+    <div class="step"><span class="step-num">2</span>閉眼改動</div>
+    <div class="step"><span class="step-num">3</span>睜眼搶答</div>
+    <div class="step"><span class="step-num">4</span>公布答案</div>
+  </nav>
+
+  <main class="shell">
+    <section class="card main-card" aria-label="遊戲操作區">
+      <div class="main-head">
+        <div>
+          <div class="overline" id="phaseLabel">● 準備遊戲</div>
+          <h2 id="phaseTitle">先排好第一組積木</h2>
+          <p class="subtitle" id="phaseDescription">帶領者可點選顏色，再點格子放入積木；也能使用隨機排列。</p>
+        </div>
+        <div class="timer" id="timerBox" hidden>
+          <strong id="timerNumber">20</strong><small id="timerLabel">記憶倒數</small>
+        </div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board" role="group" aria-label="六欄四列的積木遊戲盤"></div>
+        <div class="board-veil" id="boardVeil" hidden aria-live="polite">
+          <div class="veil-emoji" aria-hidden="true">🙈</div>
+          <strong>請大家閉上眼睛</strong>
+          <p>改動者準備動手，其他人先不要偷看喔！</p>
+        </div>
+      </div>
+      <div class="board-footer"><span id="boardCount">目前有 8 個積木</span><span class="tag" id="changesTag">6 × 4 格積木盤</span></div>
+
+      <div class="tools" id="toolsPanel">
+        <div class="tools-head"><strong>🧩 積木工具箱</strong><small id="toolHelp">選顏色，再點格子</small></div>
+        <div class="tool-row" id="colorTools">
+          <button type="button" class="tool" data-tool="red" aria-pressed="true"><span class="dot" style="--dot:var(--red)"></span>紅色</button>
+          <button type="button" class="tool" data-tool="blue" aria-pressed="false"><span class="dot" style="--dot:var(--blue)"></span>藍色</button>
+          <button type="button" class="tool" data-tool="green" aria-pressed="false"><span class="dot" style="--dot:var(--green)"></span>綠色</button>
+          <button type="button" class="tool" data-tool="yellow" aria-pressed="false"><span class="dot" style="--dot:var(--yellow)"></span>黃色</button>
+          <button type="button" class="tool" data-tool="purple" aria-pressed="false"><span class="dot" style="--dot:var(--purple)"></span>紫色</button>
+          <button type="button" class="tool" data-tool="orange" aria-pressed="false"><span class="dot" style="--dot:var(--orange)"></span>橘色</button>
+          <button type="button" class="tool" data-tool="erase" aria-pressed="false">⌫ 移除</button>
+          <button type="button" class="tool" data-tool="move" aria-pressed="false">↗ 移動</button>
+        </div>
+      </div>
+
+      <div class="action-area" id="actionArea"></div>
+      <div id="answerContainer" aria-live="polite"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="隊伍計分與設定">
+      <section class="card side-card">
+        <div class="small-headline">現在進行</div>
+        <div class="round-number" id="roundNumber">第 1 回合</div>
+        <div class="mover">本回合改動者：<strong id="editTeamText">A 隊</strong></div>
+        <button type="button" class="plain-btn" id="switchTeamBtn" style="margin-top:11px;width:100%">⇄ 改由另一隊改動</button>
+        <hr class="side-divider">
+        <h3>🏆 兩隊搶答計分</h3>
+        <div class="score-row">
+          <div class="team-score">
+            <div class="team-label">🔵 A 隊</div><div class="score-number" id="scoreA">0</div>
+            <div class="score-btns"><button type="button" data-score="A:-1" aria-label="A隊扣一分">−</button><button type="button" data-score="A:1" aria-label="A隊加一分">＋</button></div>
+          </div>
+          <div class="team-score team-b">
+            <div class="team-label">🟠 B 隊</div><div class="score-number" id="scoreB">0</div>
+            <div class="score-btns"><button type="button" data-score="B:-1" aria-label="B隊扣一分">−</button><button type="button" data-score="B:1" aria-label="B隊加一分">＋</button></div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#7a899d;margin:10px 0 0">答對後，由帶領者按 ＋1；需要更正可按 −1。</p>
+      </section>
+
+      <section class="card side-card">
+        <h3>⚙️ 活動設定</h3>
+        <div class="row-setting"><label for="memorizeSelect">記憶時間</label>
+          <select id="memorizeSelect"><option value="10">10 秒</option><option value="15">15 秒</option><option value="20" selected>20 秒</option><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option></select></div>
+        <div class="row-setting"><label for="guessSelect">搶答時間</label>
+          <select id="guessSelect"><option value="15">15 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option></select></div>
+        <div class="row-setting"><label for="densitySelect">隨機積木數</label>
+          <select id="densitySelect"><option value="6">6 個（簡單）</option><option value="9" selected>9 個（適中）</option><option value="14">14 個（進階）</option><option value="18">18 個（挑戰）</option></select></div>
+        <p style="font-size:12px;color:#7d8da3;margin:12px 0 0">可依團體反應調整時間與積木數；已開始的倒數不受設定變更影響。</p>
+      </section>
+
+      <section class="card side-card">
+        <h3>💡 帶領者小提醒</h3>
+        <ol class="hint-list">
+          <li>大家先觀察原本的積木顏色與位置。</li>
+          <li>其他人閉眼，輪到的成員改動 1～3 個地方。</li>
+          <li>睜眼後搶答：「紅色多了一個」、「藍色移到 B3」等。</li>
+          <li>公布答案、加分，再換下一位改動。</li>
+        </ol>
+        <p style="font-size:12px;color:#74829a;margin:13px 0 0">團體人數多時，可分 A、B 兩隊，每隊輪流派 1 人擔任改動者；由帶領者判定答題。</p>
+      </section>
+    </aside>
+  </main>
+  <div class="footer-note">所有資料保留在這台裝置的瀏覽器中，不需要帳號或網路連線。</div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'brickDetective_v1';
+  const COLORS = {
+    red:{name:'紅色',short:'紅',bg:'#f0525e',fg:'#fff'},
+    blue:{name:'藍色',short:'藍',bg:'#3b85e8',fg:'#fff'},
+    green:{name:'綠色',short:'綠',bg:'#2da97d',fg:'#fff'},
+    yellow:{name:'黃色',short:'黃',bg:'#f2ba3c',fg:'#3c300e'},
+    purple:{name:'紫色',short:'紫',bg:'#9a69d6',fg:'#fff'},
+    orange:{name:'橘色',short:'橘',bg:'#ef924c',fg:'#31250c'}
+  };
+  const COLOR_KEYS = Object.keys(COLORS);
+  const CELL_TOTAL=24;
+  const coords = Array.from({length:CELL_TOTAL}, (_,i) => 'ABCDEF'[i%6]+(Math.floor(i/6)+1));
+  const $ = id => document.getElementById(id);
+  const initialBoard = () => {
+    const board=Array(CELL_TOTAL).fill(null);
+    [[1,'red'],[3,'blue'],[8,'yellow'],[10,'green'],[13,'purple'],[15,'orange'],[20,'red'],[22,'blue']].forEach(([i,c]) => board[i]=c);
+    return board;
+  };
+  function newState() {
+    const b=initialBoard();
+    return { phase:'setup',board:b,original:b.slice(),round:1,team:'A',scoreA:0,scoreB:0,
+      tool:'red',moveFrom:null,history:[],memorizeSeconds:20,guessSeconds:30,density:9,secondsLeft:20 };
+  }
+  const cleanBoard = value => Array.isArray(value) && value.length===CELL_TOTAL
+    ? value.map(v => COLOR_KEYS.includes(v) ? v : null) : null;
+  function loadState() {
+    try {
+      const raw=JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!raw || !cleanBoard(raw.board) || !cleanBoard(raw.original)) return newState();
+      const state=newState();
+      state.board=cleanBoard(raw.board); state.original=cleanBoard(raw.original);
+      state.phase=['setup','observe','closed','edit','guess','answer'].includes(raw.phase)?raw.phase:'setup';
+      state.round=Number.isInteger(raw.round)?Math.max(1,Math.min(9999,raw.round)):1;
+      state.team=raw.team==='B'?'B':'A';
+      state.scoreA=Number.isInteger(raw.scoreA)?Math.max(0,Math.min(9999,raw.scoreA)):0;
+      state.scoreB=Number.isInteger(raw.scoreB)?Math.max(0,Math.min(9999,raw.scoreB)):0;
+      state.tool=[...COLOR_KEYS,'erase','move'].includes(raw.tool)?raw.tool:'red';
+      for (const key of ['memorizeSeconds','guessSeconds','density']) {
+        const allowed={memorizeSeconds:[10,15,20,30,45,60],guessSeconds:[15,30,45,60,90],density:[6,9,14,18]};
+        if (allowed[key].includes(raw[key])) state[key]=raw[key];
+      }
+      state.secondsLeft=Number.isInteger(raw.secondsLeft)?Math.max(0,Math.min(90,raw.secondsLeft)):state.memorizeSeconds;
+      return state;
+    } catch {return newState();}
+  }
+  let state=loadState();
+  let toastTimeout;
+  function save() {
+    try {
+      const {history,moveFrom,...persist}=state;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(persist));
+    } catch { /* localStorage may be unavailable in private browsing */ }
+  }
+  function toast(msg) {
+    const el=$('toast'); el.textContent=msg; el.hidden=false;
+    clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>el.hidden=true,2300);
+  }
+  const editing=() => state.phase==='setup'||state.phase==='edit';
+  const diffIndices=() => Array.from({length:CELL_TOTAL}, (_,i)=>i).filter(i=>state.original[i]!==state.board[i]);
+  function pushHistory() {state.history.push(state.board.slice()); if (state.history.length>40) state.history.shift();}
+  function setBoard(next) {pushHistory();state.board=next;state.moveFrom=null;render();}
+  function action(cell) {
+    if (!editing()) return;
+    if (state.tool==='move') {
+      if (state.moveFrom===null) {
+        if (!state.board[cell]) return toast('請先點選一個有積木的格子');
+        state.moveFrom=cell;renderBoard();return;
+      }
+      if (state.moveFrom===cell) {state.moveFrom=null;renderBoard();return;}
+      if (state.board[cell]) {state.moveFrom=cell;renderBoard();return toast('已改選另一塊積木，請點空格移動');}
+      const copy=state.board.slice();copy[cell]=copy[state.moveFrom];copy[state.moveFrom]=null;
+      setBoard(copy);return;
+    }
+    const copy=state.board.slice();
+    if (state.tool==='erase') {
+      if (!copy[cell]) return;
+      copy[cell]=null;
+    } else {
+      copy[cell]=copy[cell]===state.tool ? null : state.tool;
+    }
+    setBoard(copy);
+  }
+  function summarize() {
+    const added=[],removed=[],replaced=[];
+    const changed=new Set();
+    for (let i=0;i<CELL_TOTAL;i++) {
+      const a=state.original[i], b=state.board[i];
+      if (a===b) continue;
+      changed.add(i);
+      if (!a) added.push({i,color:b});
+      else if (!b) removed.push({i,color:a});
+      else replaced.push({i,from:a,to:b});
+    }
+    const used=new Set(),moves=[],leftAdds=[];
+    for(const item of added) {
+      const matched=removed.findIndex((r,index)=>!used.has(index)&&r.color===item.color);
+      if(matched>=0) {used.add(matched); moves.push({from:removed[matched].i,to:item.i,color:item.color});}
+      else leftAdds.push(item);
+    }
+    const leftRemoved=removed.filter((_,index)=>!used.has(index));
+    return {changed,moves,added:leftAdds,removed:leftRemoved,replaced};
+  }
+  function renderBoard() {
+    const editable=editing();
+    const changed=state.phase==='answer'?summarize().changed:new Set();
+    $('board').innerHTML=state.board.map((color,i) => {
+      const c=COLORS[color];
+      const label=c?`${coords[i]}：${c.name}積木`:`${coords[i]}：空格`;
+      const cls=['cell',changed.has(i)?'changed':'',state.moveFrom===i?'move-source':''].filter(Boolean).join(' ');
+      const piece=c?`<span class="brick" style="--brick-bg:${c.bg};--brick-fg:${c.fg}">${c.short}</span>`:'';
+      return `<button type="button" class="${cls}" data-cell="${i}" aria-label="${label}" ${editable?'':'disabled'}><span class="coord">${coords[i]}</span>${piece}</button>`;
+    }).join('');
+    $('boardVeil').hidden=state.phase!=='closed';
+    $('boardCount').textContent=`目前有 ${state.board.filter(Boolean).length} 個積木`;
+    $('changesTag').textContent=state.phase==='edit'?`已改變 ${diffIndices().length} 格`:
+      state.phase==='answer'?`共 ${diffIndices().length} 格有變化`:'6 × 4 格積木盤';
+  }
+  const phases={
+    setup:{label:'● 準備遊戲', title:'先排好第一組積木',desc:'帶領者選擇顏色並點格子，或按「隨機排列」。排好後開始讓大家記憶。'},
+    observe:{label:'● 第一步｜記住原本排列', title:'仔細看看，記住位置與顏色！',desc:'大家睜眼觀察原本的積木。倒數結束時，畫面會自動遮住。'},
+    closed:{label:'● 第二步｜全員閉眼', title:'請其他人閉上眼睛',desc:'確認大家都閉眼後，請這回合的改動者開始操作積木。'},
+    edit:{label:'● 第二步｜改動積木', title:'改動者動手，其他人保持閉眼',desc:'新增、移除、換色，或用「移動」工具把積木換位置。建議一回合先改 1～3 處。'},
+    guess:{label:'● 第三步｜觀察並搶答', title:'睜開眼！找出哪裡不一樣',desc:'輪流或舉手搶答：哪個顏色多了、少了、換了位置？帶領者決定何時公布答案。'},
+    answer:{label:'● 第四步｜公布答案', title:'答案揭曉！看看找對了幾個',desc:'橘色框標出改變的格子。帶領者替答對的隊伍加分，再開始下一回合。'}
+  };
+  function progressStep(){return {setup:0,observe:0,closed:1,edit:1,guess:2,answer:3}[state.phase];}
+  function renderAnswer() {
+    const wrap=$('answerContainer');
+    if(state.phase!=='answer'){wrap.innerHTML='';return;}
+    const d=summarize();
+    const items=[
+      ...d.moves.map(v=>`↗ ${COLORS[v.color].name}積木：${coords[v.from]} → ${coords[v.to]}`),
+      ...d.added.map(v=>`＋ ${coords[v.i]}：新增${COLORS[v.color].name}積木`),
+      ...d.removed.map(v=>`− ${coords[v.i]}：移除${COLORS[v.color].name}積木`),
+      ...d.replaced.map(v=>`↔ ${coords[v.i]}：${COLORS[v.from].name} → ${COLORS[v.to].name}`)
+    ];
+    wrap.innerHTML=`<div class="answer-zone"><h3>🔎 本回合變化答案（${items.length} 項）</h3>
+      <p>橘框是有變化的格子；若同色積木一邊少、一邊多，會視為「位置移動」。</p>
+      <div class="answer-list">${items.map(t=>`<div class="answer-item">${t}</div>`).join('')}</div></div>`;
+  }
+  const button=(text,act,primary=false,disabled=false) => `<button type="button" data-act="${act}" class="${primary?'primary-btn':'secondary-btn'}" ${disabled?'disabled':''}>${text}</button>`;
+  function renderActions() {
+    const p=state.phase;
+    let html='';
+    if(p==='setup') html=button('🎲 隨機排一組','random')+button('🧹 清空盤面','clear')+button('↶ 復原','undo',false,!state.history.length)+button('👀 開始記憶','observe',true);
+    if(p==='observe') html=button('🙈 大家閉眼，開始改動','close',true)+button('↺ 重看一次','rewatch')+'<span class="helper-text">倒數結束也會自動遮住積木。</span>';
+    if(p==='closed') html=button('🧱 確認已閉眼，開始改動','edit',true)+button('👀 回到記憶畫面','backObserve');
+    if(p==='edit') html=button('🙋 改好了！大家睜眼搶答','guess',true,diffIndices().length===0)+button('↶ 復原上一步','undo',false,!state.history.length)+button('🔄 還原本回合','revert')+'<span class="helper-text">至少要有一格與原本不同，才能進入搶答。</span>';
+    if(p==='guess') html=button('🔎 公布變化答案','answer',true)+button('↺ 重設搶答時間','restartGuess')+'<span class="helper-text">分數可在右側隨時增減，不會自動判定勝負。</span>';
+    if(p==='answer') html=button('➡ 下一回合，換人改動','next',true)+button('🧩 重新安排起始積木','setupAgain');
+    $('actionArea').innerHTML=html;
+  }
+  function render() {
+    const p=phases[state.phase];
+    $('phaseLabel').textContent=p.label;$('phaseTitle').textContent=p.title;$('phaseDescription').textContent=p.desc;
+    $('roundNumber').textContent=`第 ${state.round} 回合`;
+    $('editTeamText').textContent=state.team+' 隊';
+    $('scoreA').textContent=state.scoreA;$('scoreB').textContent=state.scoreB;
+    $('memorizeSelect').value=state.memorizeSeconds;
+    $('guessSelect').value=state.guessSeconds;
+    $('densitySelect').value=state.density;
+    $('steps').querySelectorAll('.step').forEach((el,i) => {
+      const n=progressStep();el.classList.toggle('active',i===n);el.classList.toggle('done',i<n);
+      el.querySelector('.step-num').textContent=i<n?'✓':String(i+1);
+    });
+    const canEdit=editing();
+    $('toolsPanel').classList.toggle('is-disabled',!canEdit);
+    $('toolHelp').textContent=!canEdit?'目前不可操作積木':state.tool==='move'?'先點積木，再點要移動的空格':
+      state.tool==='erase'?'點有積木的格子即可移除':'點空格放入；再點同色積木可移除';
+    document.querySelectorAll('[data-tool]').forEach(el => {
+      el.disabled=!canEdit;el.setAttribute('aria-pressed',String(state.tool===el.dataset.tool));
+    });
+    $('switchTeamBtn').disabled=['observe','closed','edit','guess'].includes(state.phase);
+    renderBoard();renderActions();renderAnswer();updateCountdown();save();
+  }
+  function updateCountdown() {
+    const timerOn=state.phase==='observe'||state.phase==='guess';
+    $('timerBox').hidden=!timerOn;
+    if(!timerOn) return;
+    $('timerNumber').textContent=state.secondsLeft;
+    $('timerLabel').textContent=state.phase==='observe'?'記憶倒數':'搶答倒數';
+    $('timerBox').classList.toggle('warning',state.secondsLeft<=5);
+  }
+  function startPhase(phase) {
+    state.phase=phase;state.moveFrom=null;
+    if(phase==='observe') state.secondsLeft=state.memorizeSeconds;
+    if(phase==='guess') state.secondsLeft=state.guessSeconds;
+    if(phase==='edit') state.history=[];
+    render();
+  }
+  function randomize() {
+    const copy=Array(CELL_TOTAL).fill(null);const indices=Array.from({length:CELL_TOTAL},(_,i)=>i);
+    for(let i=indices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[indices[i],indices[j]]=[indices[j],indices[i]];}
+    for(let i=0;i<state.density;i++) copy[indices[i]]=COLOR_KEYS[Math.floor(Math.random()*COLOR_KEYS.length)];
+    setBoard(copy);
+  }
+  function handleMainAction(act) {
+    switch(act) {
+      case 'random': if(state.phase==='setup')randomize();break;
+      case 'clear': if(state.phase==='setup')setBoard(Array(CELL_TOTAL).fill(null));break;
+      case 'undo': if(editing()&&state.history.length){state.board=state.history.pop();state.moveFrom=null;render();}break;
+      case 'observe': if(state.phase==='setup') {state.original=state.board.slice();startPhase('observe');}break;
+      case 'rewatch': if(state.phase==='observe'){state.secondsLeft=state.memorizeSeconds;render();}break;
+      case 'close': if(state.phase==='observe')startPhase('closed');break;
+      case 'backObserve': if(state.phase==='closed')startPhase('observe');break;
+      case 'edit': if(state.phase==='closed') {state.board=state.original.slice();startPhase('edit');}break;
+      case 'revert': if(state.phase==='edit'&&confirm('確定還原本回合所有改動？')){state.board=state.original.slice();state.history=[];render();}break;
+      case 'guess': if(state.phase==='edit'&&diffIndices().length>0)startPhase('guess');break;
+      case 'restartGuess': if(state.phase==='guess'){state.secondsLeft=state.guessSeconds;render();}break;
+      case 'answer': if(state.phase==='guess')startPhase('answer');break;
+      case 'next': if(state.phase==='answer'){
+        state.original=state.board.slice();state.round+=1;state.team=state.team==='A'?'B':'A';state.history=[];startPhase('observe');
+      }break;
+      case 'setupAgain': if(state.phase==='answer'){
+        state.original=state.board.slice();state.round+=1;state.team=state.team==='A'?'B':'A';state.history=[];startPhase('setup');
+      }break;
+    }
+  }
+  $('board').addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b)action(Number(b.dataset.cell));});
+  $('colorTools').addEventListener('click',e=>{
+    const b=e.target.closest('[data-tool]');if(!b||!editing())return;
+    state.tool=b.dataset.tool;state.moveFrom=null;render();
+  });
+  $('actionArea').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)handleMainAction(b.dataset.act);});
+  document.querySelector('.score-row').addEventListener('click',e=>{
+    const b=e.target.closest('[data-score]');if(!b)return;
+    const [team,delta]=b.dataset.score.split(':');const key=team==='A'?'scoreA':'scoreB';
+    state[key]=Math.max(0,state[key]+Number(delta));render();
+  });
+  $('switchTeamBtn').addEventListener('click',()=>{if($('switchTeamBtn').disabled)return;state.team=state.team==='A'?'B':'A';render();});
+  $('resetBtn').addEventListener('click',()=>{if(confirm('確定重新開始？這會清除積木排列、回合數與兩隊分數。')){state=newState();render();toast('已開始新遊戲');}});
+  $('fullscreenBtn').addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+      else toast('此瀏覽器不支援全螢幕');
+    }catch {toast('無法切換全螢幕，請使用瀏覽器的全螢幕功能');}
+  });
+  document.addEventListener('fullscreenchange',()=>{$('fullscreenBtn').textContent=document.fullscreenElement?'⛶ 離開全螢幕':'⛶ 全螢幕';});
+  for(const [id,key] of [['memorizeSelect','memorizeSeconds'],['guessSelect','guessSeconds'],['densitySelect','density']]){
+    $(id).addEventListener('change',e=>{state[key]=Number(e.target.value);save();});
+  }
+  setInterval(()=>{
+    if(state.phase!=='observe'&&state.phase!=='guess')return;
+    if(state.secondsLeft<=0)return;
+    state.secondsLeft--;
+    if(state.secondsLeft===0&&state.phase==='observe'){
+      startPhase('closed');toast('記憶時間到！請大家閉眼');
+    } else { updateCountdown(); save(); if(state.secondsLeft===0&&state.phase==='guess')toast('搶答時間到！可以公布答案'); }
+  },1000);
+  render();
+})();
+</script>
+</body>
+</html>

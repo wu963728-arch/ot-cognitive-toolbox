@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#153c53"><title>水管接接樂 V4｜認知團體</title><style>:root{font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;color:#15354a;background:#edf5f7;font-weight:600;--ink:#15354a;--blue:#087cba;--border:#b7d0d9}*{box-sizing:border-box}body{margin:0}header{background:#153c53;color:white;padding:14px clamp(14px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:40px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:.05em}.eyebrow{font-size:14px;letter-spacing:.06em;opacity:.85}main{max-width:1280px;margin:auto;padding:12px clamp(10px,3vw,30px)}.settings{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.settings label{display:block;font-size:15px;margin-bottom:4px}.setting-check{align-self:center}.setting-check label{display:flex;align-items:center;gap:6px;margin:0}.setting-check input{width:20px;height:20px;accent-color:#087cba}button,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--border);border-radius:12px;padding:10px 15px;min-height:46px;cursor:pointer}button:hover:not(:disabled){border-color:#087cba;background:#e7f5ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #f3b137;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button.primary{background:#0876ad;border-color:#0876ad;color:white}button.primary:hover:not(:disabled){background:#045d90;color:white}header .quiet{background:transparent;color:white;border-color:#8eacbd}header .quiet:hover{color:var(--ink)}.reset-score{font-size:14px;min-height:40px;padding:6px 10px;margin-left:auto}.game{background:#fff;border:1px solid #c9dce2;border-radius:20px;padding:clamp(12px,2.5vw,24px);box-shadow:0 6px 22px #153c5310}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-head h2{font-size:clamp(20px,2.6vw,31px);margin-top:3px}.scores{display:flex;gap:8px}.score{background:#eaf6ff;border:2px solid #b9d8eb;border-radius:12px;padding:5px 14px;text-align:center;min-width:98px;font-size:14px}.score strong{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.score.active{border-color:#0876ad}.progress-row{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:16px}.progress{flex:1;height:12px;border-radius:20px;background:#e1e9ed;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#087cba;transition:width .2s}.board-area{position:relative;display:grid;place-items:center;background:#e8f1f4;border:2px solid #d1e1e6;border-radius:16px;padding:10px;min-height:190px;min-width:0;overflow:hidden}.board{display:grid;gap:5px;max-width:100%;width:max-content;--cell:80px;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell))}.cell{position:relative;width:var(--cell);height:var(--cell);padding:0;min-height:0;border-radius:10px;display:grid;place-items:center;border:0;background:#fff;box-shadow:inset 0 0 0 2px #b8cbd3;touch-action:manipulation}.cell.blank{background:transparent;box-shadow:none;pointer-events:none}.cell.pipe:hover:not(:disabled){background:#f8fdff;box-shadow:inset 0 0 0 3px #087cba}.cell.pipe:active:not(:disabled){background:#d5eafd}.cell svg{width:100%;height:100%;overflow:visible;display:block}.cell.pipe:disabled{opacity:1}.cell.source{background:#dff3e8;box-shadow:inset 0 0 0 2px #4a9c71}.cell.sink{background:#fff0d9;box-shadow:inset 0 0 0 2px #c58b37}.cell.hinted{box-shadow:inset 0 0 0 4px #b66e00,0 0 0 2px #ffd67d!important;z-index:2}.pipe-wall{fill:none;stroke:#24475b;stroke-width:31;stroke-linecap:butt;stroke-linejoin:round}.pipe-inner{fill:none;stroke:#b8d1df;stroke-width:22;stroke-linecap:butt;stroke-linejoin:round}.water{fill:none;stroke:#007ac6;stroke-width:16;stroke-linecap:butt;stroke-linejoin:round}.water-shine{fill:none;stroke:#b5f3ff;stroke-width:4;stroke-dasharray:10 13;animation:flow .75s linear infinite}.water-shine.reverse{animation-direction:reverse}@keyframes flow{to{stroke-dashoffset:-23}}.board.won .water,.board.won .water-shine{animation:fillpipe .4s both;animation-delay:var(--delay)}.board.won .water-shine{animation:fillpipe .4s both,flow .75s linear infinite;animation-delay:var(--delay),var(--delay)}@keyframes fillpipe{from{opacity:0}to{opacity:1}}.status{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(17px,2.2vw,23px);padding:7px 4px;color:#224e69}.status.success{background:#e4f6e9;color:#175a37;border-radius:10px;font-weight:800}.status.hint{color:#835000}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.actions button{font-size:clamp(16px,1.8vw,20px);min-height:48px}.hint-btn{background:#fff8e7;border-color:#e5c06d}.overlay{position:absolute;inset:0;background:#e5f0f5eb;z-index:5;display:grid;place-items:center;text-align:center}.overlay button{margin-top:12px}[hidden]{display:none!important}details{margin-top:12px;font-size:14px;color:#456375}details p{margin:6px 0;line-height:1.6}summary{cursor:pointer}footer{text-align:center;font-size:14px;color:#486879;margin:12px 0}@media(max-width:600px){header{padding:10px}.logo{font-size:26px}header .quiet{font-size:13px;padding:5px 8px}.settings{gap:8px}.settings select{min-height:40px;padding:6px 8px}.reset-score{margin-left:0}.progress-row{font-size:13px}.actions button{padding:8px 10px}.board{gap:0}.board-area{padding:7px}.score{min-width:75px}.game{border-radius:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Keep the main controls visible on typical projection screens. */
+.board{gap:0}.progress i{min-width:0}.board-area{min-height:150px}@media(min-width:800px) and (max-height:850px){header{padding-top:7px;padding-bottom:7px}.game{padding:12px 20px}.settings{margin-bottom:8px}.progress-row{margin:7px 0}.status{min-height:40px}.actions button{min-height:44px;padding:7px 12px}details{margin-top:7px}footer{margin:6px 0}}
+.cell.obstacle{background:#626a72;box-shadow:inset 0 0 0 2px #41484f;cursor:default}.cell.obstacle svg{width:100%;height:100%}.setting-check.obstacles{padding:8px 10px;background:#e0edf3;border-radius:10px}.route-note{font-size:14px;color:#496579;margin-top:4px}.board .cell.blank{background:#e2ebee;box-shadow:inset 0 0 0 1px #d5e1e5}.board.classic .cell.blank{background:transparent;box-shadow:none}.cell.source,.cell.sink{background:var(--terminal-bg,#e4f1ee);box-shadow:inset 0 0 0 2px var(--terminal-border,#5b8b80)}.cell.obstacle{pointer-events:none}.water{stroke:var(--water,#007ac6)}.water-shine{stroke:var(--shine,#b5f3ff)}.board.won .water,.board.won .water-shine{animation-delay:var(--delay)}.legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.legend span{border:1px solid #cbdbe2;border-radius:8px;padding:3px 9px;font-size:15px}.legend span.ok{background:#e4f6e9;color:#175a37}.legend span.bad{background:#fff1db;color:#875000}.cell svg{pointer-events:none}.status{line-height:1.3}.board-area{overflow:auto}@media(min-width:800px) and (max-height:850px){header{padding-top:5px;padding-bottom:5px}h1{font-size:29px}.logo{font-size:32px}main{padding-top:6px}.settings{gap:9px;margin-bottom:6px}.settings button,.settings select{min-height:40px;padding:6px 10px}.game{padding:10px 16px}.game-head h2{font-size:25px}.legend{margin:4px 0}.status{min-height:34px;padding:4px}.actions button{min-height:40px;font-size:17px;padding:6px 10px}.board-area{padding:7px}}</style></head><body>
+<header><div class="brand"><span class="logo" aria-hidden="true">💧</span><div><p class="eyebrow">認知團體 · 空間與問題解決 · V4 整合版</p><h1>水管接接樂</h1></div></div><button id="fullscreen" class="quiet">⛶ 全螢幕</button></header>
+<main><section class="settings" aria-label="帶領者設定"><div><label for="level">難度分級</label><select id="level"><option value="1">Lv.1 入門</option><option value="2">Lv.2 新手</option><option value="3">Lv.3 初級</option><option value="4">Lv.4 中級</option><option value="5">Lv.5 高級</option></select></div><div><label for="mode">團體模式</label><select id="mode"><option value="coop">全體合作</option><option value="teams">兩隊挑戰</option></select></div><div id="team-select" hidden><label for="team">目前作答隊伍</label><select id="team"><option value="A">A 隊</option><option value="B">B 隊</option></select></div><div><label for="variant">遊戲版本</label><select id="variant"><option value="1">V1 經典接管</option><option value="2">V2 磚牆障礙</option><option value="3">V3 多色水源</option><option value="4">V4 T 型多出口</option></select></div><div class="setting-check"><label><input id="assist" type="checkbox" checked> 顯示已接通水流</label></div><button class="quiet reset-score" id="reset-score">重設團體分數</button></section>
+<section class="game" aria-label="遊戲區"><div class="game-head"><div><p class="eyebrow" id="level-info"></p><h2 id="instruction">點一下水管，讓水流到終點！</h2><p class="route-note" id="route-note" hidden>灰色磚牆不能旋轉；有些水管不需要使用。</p></div><div class="scores" id="scores"></div></div><div id="legend" class="legend" hidden></div><div class="progress-row"><span id="progress-label">已接通 0 / 2</span><div class="progress" role="progressbar" aria-label="已接通水管" aria-valuemin="0" id="progress"><i></i></div><span id="stats">轉動 0 次</span></div>
+<div class="board-area" id="board-area"><div class="board" id="board" aria-label="水管棋盤"></div><div id="pause-overlay" class="overlay" hidden><div><h2>休息一下</h2><button class="primary" id="resume">繼續遊戲</button></div></div></div>
+<div class="status" id="status" role="status" aria-live="polite">從水源開始，將水管接起來。</div><div class="actions"><button id="hint" class="hint-btn">💡 提示下一步</button><button id="undo">↶ 復原一步</button><button id="restart">重做本題</button><button id="pause">暫停</button><button id="next" class="primary">換一題 →</button></div><details><summary>帶領者操作說明</summary><p>點選水管順時針旋轉 90°。V1 經典、V2 繞磚牆（灰牆固定，有些水管不必使用）、V3 紅藍各自配對（不可串色）、V4 一個水源經 T 型管分流，所有終點都須接通且 T 型管開口不可漏接。提示標出下一根水管及正確方向；可關閉即時水流。每題首次完成得 5 分，重做不重複計分。兩隊模式可選目前隊伍；不倒數、不扣分。切換版本或難度會換題，分數保留。</p></details></section>
+<footer>建議每人輪流操作一步，也可用口頭指出下一步。依團體狀況調整提示。</footer></main><script>'use strict';
+// Direction order N E S W, masks are independent of presentation.
+const D=[[0,-1],[1,0],[0,1],[-1,0]], O=d=>(d+2)%4, bit=d=>1<<d;
+const LEVELS=[null,{n:[2,3],b:[0,1],name:'入門'},{n:[4,5],b:[1,2],name:'新手'},{n:[6,7],b:[2,3],name:'初級'},{n:[8,9],b:[3,4],name:'中級'},{n:[10,10],b:[4,5],name:'高級'}];
+const rand=(a,b,r=Math.random)=>a+Math.floor(r()*(b-a+1));
+const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=rand(0,i,r);[a[i],a[j]]=[a[j],a[i]]}return a};
+const rotate=m=>((m<<1)&15)|(m>>3);
+function makePuzzle(level,r=Math.random,override=null){
+ const cfg=override||LEVELS[level], n=rand(...cfg.n,r), bends=rand(...cfg.b,r);
+ for(let attempt=0;attempt<2000;attempt++){
+  const turns=new Set(shuffle(Array.from({length:n},(_,i)=>i),r).slice(0,bends));
+  const points=[{x:0,y:0}], dirs=[rand(0,3,r)];
+  for(let i=0;i<=n;i++){
+   if(i>0)dirs[i]=turns.has(i-1)?(dirs[i-1]+(r()<.5?1:3))%4:dirs[i-1];
+   const p=points[i], [dx,dy]=D[dirs[i]];points.push({x:p.x+dx,y:p.y+dy});
+  }
+  if(new Set(points.map(p=>p.x+','+p.y)).size!==points.length)continue;
+  const xs=points.map(p=>p.x),ys=points.map(p=>p.y),minX=Math.min(...xs),minY=Math.min(...ys),cols=Math.max(...xs)-minX+1,rows=Math.max(...ys)-minY+1;
+  if(Math.max(cols,rows)>7)continue;
+  const cells=points.map((p,i)=>{
+   const kind=i===0?'source':i===n+1?'sink':'pipe';const incoming=i>0?O(dirs[i-1]):null,outgoing=i<=n?dirs[i]:null;
+   const target=(incoming===null?0:bit(incoming))|(outgoing===null?0:bit(outgoing));let mask=target;
+   if(kind==='pipe')for(let k=rand(0,3,r);k>0;k--)mask=rotate(mask);
+   return {x:p.x-minX,y:p.y-minY,kind,target,mask,incoming,outgoing,i};
+  });
+  const pipes=cells.slice(1,-1);
+  // At entry level require just one or two rotations of one/two pieces.
+  if(level===1){pipes.forEach(c=>c.mask=c.target);const c=pipes[rand(0,pipes.length-1,r)];c.mask=rotate(rotate(rotate(c.target)));if(n===3&&r()<.35){const d=pipes.find(p=>p!==c);d.mask=rotate(rotate(rotate(d.target)))}}
+  if(pipes.every(c=>c.mask===c.target))pipes[0].mask=rotate(pipes[0].target);
+  return {n,bends,cols,rows,cells,initial:pipes.map(c=>c.mask)};
+ }
+ throw new Error('無法建立關卡');
+}
+// Obstacle boards: aligned endpoints, a wall on the unique shortest straight route,
+// and a simple, non-self-touching detour. Extra pipes attach as dead-end leaves.
+const OB=[null,{n:[3,3],b:[2,2],walls:[1,1],extra:[0,0]},{n:[4,5],b:[2,2],walls:[1,1],extra:[1,1]},{n:[6,7],b:[2,3],walls:[1,2],extra:[1,2]},{n:[8,9],b:[3,4],walls:[2,3],extra:[2,3]},{n:[10,10],b:[4,5],walls:[2,3],extra:[3,4]}];
+const key=(x,y)=>x+','+y;
+function makeObstacle(level,r=Math.random){
+ const cfg=OB[level];
+ for(let attempt=0;attempt<6000;attempt++){
+  const p=makePuzzle(level,r,cfg), main=p.cells, start=main[0], end=main.at(-1);
+  if(start.x!==end.x&&start.y!==end.y)continue;
+  const dx=Math.sign(end.x-start.x),dy=Math.sign(end.y-start.y),dist=Math.abs(end.x-start.x)+Math.abs(end.y-start.y);
+  if(dist<2||p.n+1<=dist)continue;
+  // Prevent shortcuts between nonconsecutive solution tiles.
+  if(main.some((a,i)=>main.some((b,j)=>j>i+1&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1)))continue;
+  const mainKeys=new Set(main.map(c=>key(c.x,c.y))), wallCandidates=[];
+  for(let k=1;k<dist;k++){const x=start.x+k*dx,y=start.y+k*dy;if(!mainKeys.has(key(x,y)))wallCandidates.push({x,y})}
+  const wallN=rand(...cfg.walls,r),extraN=rand(...cfg.extra,r);
+  if(wallCandidates.length<wallN)continue;
+  const walls=shuffle(wallCandidates,r).slice(0,wallN).map((c,i)=>({...c,kind:'obstacle',i:-(i+2)}));
+  // Add space around the detour only when distractors are requested.
+  if(extraN){const sx=p.cols<6?1:0,sy=p.rows<6?1:0;for(const c of [...main,...walls]){c.x+=sx;c.y+=sy}p.cols=Math.min(7,p.cols+2*sx);p.rows=Math.min(7,p.rows+2*sy)}
+  const all=[...main], wallKeys=new Set(walls.map(c=>key(c.x,c.y))), extras=[];
+  for(let k=0;k<extraN;k++){
+   const candidates=[];
+   for(let y=0;y<p.rows;y++)for(let x=0;x<p.cols;x++){
+    if(wallKeys.has(key(x,y))||all.some(c=>c.x===x&&c.y===y))continue;
+    const adj=all.filter(c=>Math.abs(c.x-x)+Math.abs(c.y-y)===1);
+    if(adj.length!==1||adj[0].kind!=='pipe'||adj[0].i>p.n)continue;
+    const a=adj[0],d=D.findIndex(([vx,vy])=>a.x+vx===x&&a.y+vy===y);
+    // The neighboring path pipe can rotate toward this distractor from its incoming side.
+    let m=a.target,can=false;for(let j=0;j<4;j++,m=rotate(m))if((m&bit(a.incoming))&&(m&bit(d)))can=true;
+    if(can)candidates.push({x,y});
+   }
+   if(!candidates.length)break;
+   const c=candidates[rand(0,candidates.length-1,r)], target=r()<.5?5:3;let mask=target;for(let j=rand(0,3,r);j>0;j--)mask=rotate(mask);
+   const extra={...c,kind:'pipe',i:p.n+2+extras.length,target,mask,incoming:null,outgoing:null,decoy:true};extras.push(extra);all.push(extra);
+  }
+  if(extras.length!==extraN)continue;
+  p.obstacle=true;p.walls=walls;p.extras=extras;p.extraInitial=extras.map(c=>c.mask);return p;
+ }
+ throw new Error('無法建立障礙關卡');
+}
+// Build a graph of fixed cells and rotatable pipes from known valid routes.
+const pop=m=>[0,1,2,3].filter(d=>m&bit(d)).length;
+function graphPuzzle(level,variant,r=Math.random){
+ const nodes=new Map(), extras=[];
+ const get=(x,y)=>{const k=key(x,y);if(!nodes.has(k))nodes.set(k,{x,y,kind:'pipe',target:0});return nodes.get(k)};
+ function link(a,b){const d=D.findIndex(([dx,dy])=>a.x+dx===b.x&&a.y+dy===b.y);if(d<0)throw Error('nonadjacent');a.target|=bit(d);b.target|=bit(O(d));}
+ function route(points){let prev;for(let j=0;j<points.length;j++){const [x,y]=points[j],c=get(x,y);if(prev)link(prev,c);prev=c;}}
+ function terminal(x,y,kind,color,label){Object.assign(get(x,y),{kind,color,label})}
+ function arm(x,y,tx,ty){const out=[[x,y]];while(x!==tx){x+=Math.sign(tx-x);out.push([x,y])}while(y!==ty){y+=Math.sign(ty-y);out.push([x,y])}return out}
+ function chain(...pieces){return pieces.flatMap((p,i)=>i?p.slice(1):p)}
+ if(variant===3){
+  if(level===1){for(const [y,col,label] of [[0,'red','紅'],[1,'blue','藍']]){route(arm(0,y,3,y));terminal(0,y,'source',col,label+'源');terminal(3,y,'sink',col,label+'終點')}}
+  else {const a=level>=4?2:1,b=level>=5?2:1;
+   route(chain(arm(-a-1,0,-a,0),arm(-a,0,-a,-b),arm(-a,-b,0,-b),arm(0,-b,0,-b-1)));
+   route(chain(arm(a+1,0,a,0),arm(a,0,a,b),arm(a,b,0,b),arm(0,b,0,b+1)));
+   terminal(-a-1,0,'source','red','紅源');terminal(0,-b-1,'sink','red','紅終點');terminal(a+1,0,'source','blue','藍源');terminal(0,b+1,'sink','blue','藍終點');
+   if(level>=3){ // Alternative arms make swapped-color routes physically possible.
+    for(const [x,y] of [[a,-b],[-a,b]]){
+     const alt=chain(arm(x,0,x,y),arm(x,y,0,y));
+     for(let j=1;j<alt.length-1;j++){const [cx,cy]=alt[j], prev=alt[j-1],next=alt[j+1];const dirs=[prev,next].map(([px,py])=>D.findIndex(([dx,dy])=>cx+dx===px&&cy+dy===py));extras.push({x:cx,y:cy,kind:'pipe',target:bit(dirs[0])|bit(dirs[1]),decoy:true});}
+    }
+   }
+  }
+ }else{
+  // Explicit tree: one trunk, two branches; later a second T adds a third goal.
+  const templates=[null,
+   [[[-1,0],[0,0]],[[0,0],[0,-1],[0,-2]],[[0,0],[0,1],[0,2]]],
+   [[[-2,0],[-1,0],[0,0]],[[0,0],[0,-1],[1,-1],[2,-1]],[[0,0],[0,1],[0,2]]],
+   [[[-2,0],[-1,0],[0,0]],[[0,0],[0,-1],[1,-1],[2,-1],[2,-2]],[[0,0],[0,1],[-1,1],[-2,1]]],
+   [[[-3,0],[-2,0],[-1,0],[0,0]],[[0,0],[0,-1],[1,-1],[2,-1],[2,-2]],[[0,0],[0,1],[0,2],[1,2],[2,2]]],
+   [[[-3,0],[-2,0],[-1,0],[0,0]],[[0,0],[0,-1],[1,-1],[2,-1],[2,-2]],[[0,0],[0,1],[0,2],[1,2],[2,2]],[[0,1],[-1,1],[-2,1]]]
+  ];const paths=templates[level];paths.forEach(route);terminal(...paths[0][0],'source','blue','水源');paths.slice(1).forEach((a,i)=>terminal(...a.at(-1),'sink','blue','終點'+(i+1)));
+ }
+ let cells=[...nodes.values(),...extras];const rot=rand(0,3,r),flip=r()<.5;
+ for(const c of cells){if(flip){c.x=-c.x;const m=c.target;c.target=(m&5)|((m&2)?8:0)|((m&8)?2:0)}for(let k=0;k<rot;k++){[c.x,c.y]=[-c.y,c.x];c.target=rotate(c.target)}}
+ const minX=Math.min(...cells.map(c=>c.x)),minY=Math.min(...cells.map(c=>c.y));cells.forEach((c,i)=>{c.x-=minX;c.y-=minY;c.i=i;c.mask=c.target;if(c.kind==='pipe')for(let k=rand(0,3,r);k>0;k--)c.mask=rotate(c.mask)});
+ const main=cells.filter(c=>!c.decoy),decoys=cells.filter(c=>c.decoy),pipes=main.filter(c=>c.kind==='pipe');
+ if(level===1){pipes.forEach(c=>c.mask=c.target);if(variant===3){for(const row of [pipes.slice(0,2),pipes.slice(2)]){const c=row[rand(0,row.length-1,r)];c.mask=rotate(c.target)}}else{const t=pipes.find(c=>pop(c.target)===3);t.mask=rotate(rotate(rotate(t.target)));}}
+ const p={variant,cells:main,extras:decoys,walls:[],n:pipes.length,bends:pipes.filter(c=>pop(c.target)===2&&c.target!==5&&c.target!==10).length,tees:pipes.filter(c=>pop(c.target)===3).length,cols:Math.max(...cells.map(c=>c.x))+1,rows:Math.max(...cells.map(c=>c.y))+1};
+ if(analyze(p).won){const c=pipes.find(c=>pop(c.target)===3)||pipes[0];c.mask=rotate(c.target)}
+ p.initial=Object.fromEntries(cells.filter(c=>c.kind==='pipe').map(c=>[c.i,c.mask]));return p;
+}
+const allCells=p=>[...p.cells,...(p.extras||[]),...(p.walls||[])];
+const pipesOf=p=>allCells(p).filter(c=>c.kind==='pipe');
+function analyze(p){
+ const all=allCells(p),map=new Map(all.map(c=>[key(c.x,c.y),c])),sources=all.filter(c=>c.kind==='source'),sinks=all.filter(c=>c.kind==='sink'),wet=new Map(),depth=new Map(),reached=new Map(),leaks=new Set();
+ for(const source of sources){const color=source.color||'blue',seen=new Set([source.i]),q=[[source,0]];while(q.length){const [c,distance]=q.shift();if(!wet.has(c.i))wet.set(c.i,new Set());wet.get(c.i).add(color);depth.set(c.i,Math.min(depth.get(c.i)??Infinity,distance));if(c.kind==='sink'){if(!reached.has(c.i))reached.set(c.i,new Set());reached.get(c.i).add(color);}
+  for(let d=0;d<4;d++){if(!(c.mask&bit(d)))continue;const [dx,dy]=D[d],next=map.get(key(c.x+dx,c.y+dy));if(!next||next.kind==='obstacle'||!(next.mask&bit(O(d)))){leaks.add(c.i);continue}if(!seen.has(next.i)){seen.add(next.i);q.push([next,distance+1]);}}
+ }}
+ const wrong=sinks.some(c=>[...(reached.get(c.i)||[])].some(col=>col!==(c.color||'blue')))||[...wet.values()].some(v=>v.size>1);
+ const goals=sinks.filter(c=>reached.get(c.i)?.size===1&&reached.get(c.i).has(c.color||'blue')).length;
+ const count=p.cells.filter(c=>c.kind==='pipe'&&wet.has(c.i)).length;
+ return {wet,depth,reached,wrong,goals,total:sinks.length,count,leaks,won:goals===sinks.length&&!wrong&&leaks.size===0};
+}
+function createPuzzle(level,variant,r=Math.random){if(variant>=3)return graphPuzzle(level,variant,r);const p=variant===2?makeObstacle(level,r):makePuzzle(level,r);p.variant=variant;p.initial=Object.fromEntries(pipesOf(p).map(c=>[c.i,c.mask]));return p;}
+if(typeof module!=='undefined'&&module.exports)module.exports={makePuzzle,makeObstacle,createPuzzle,analyze,rotate,LEVELS,OB,D,bit,O,pipesOf,allCells,pop};
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);let p,history=[],moves=0,paused=false,won=false,awarded=false,hinted=-1,score={coop:0,A:0,B:0};
+ const dirs=['上','右','下','左'],pts=[[50,0],[100,50],[50,100],[0,50]],palette={red:{dark:'#ad243b',water:'#d83b51',shine:'#ffd1d8',bg:'#fbe5e8'},blue:{dark:'#0866a6',water:'#007ac6',shine:'#b5f3ff',bg:'#e0f1fd'},mixed:{water:'#8c54a2',shine:'#eed8ff'}};
+ function path(a,b){const s=pts[a],e=pts[b];return O(a)===b?`M ${s.join(' ')} L ${e.join(' ')}`:`M ${s.join(' ')} Q 50 50 ${e.join(' ')}`}
+ function svg(c,colors,done){if(c.kind==='obstacle')return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="7" fill="#626a72"/><g stroke="#c5cbd0" stroke-width="4" fill="none"><path d="M5 29 H95 M5 53 H95 M5 77 H95 M50 5 V29 M26 29 V53 M74 29 V53 M50 53 V77 M26 77 V95 M74 77 V95"/></g><rect x="9" y="35" width="82" height="30" rx="5" fill="#41484f"/><text x="50" y="56" font-size="20" font-weight="800" text-anchor="middle" fill="white">障礙</text></svg>`;
+  const ds=[0,1,2,3].filter(d=>c.mask&bit(d)),wet=colors?.size>0;let d;if(c.kind==='pipe')d=ds.length===2?path(...ds):ds.map(a=>`M ${pts[a].join(' ')} L 50 50`).join(' ');else d=`M ${pts[ds[0]].join(' ')} L 50 50`;
+  const lines=`<path class="pipe-wall" d="${d}"/><path class="pipe-inner" d="${d}"/>${wet?`<path class="water" d="${d}"/><path class="water-shine" d="${d}"/>`:''}`;
+  if(c.kind==='pipe')return `<svg viewBox="0 0 100 100" aria-hidden="true">${lines}${ds.length===3?`<circle cx="50" cy="50" r="11" fill="${wet?'var(--water)':'#b8d1df'}"/>`:''}</svg>`;
+  const label=c.label||(c.kind==='source'?'水源':'終點'),fill=p.variant===3?palette[c.color].dark:c.kind==='source'?'#238453':'#b56d16';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${lines}<rect x="5" y="26" width="90" height="48" rx="12" fill="${fill}"/><text x="50" y="56" font-size="${label.length>2?19:24}" font-weight="800" text-anchor="middle" fill="white">${label}</text>${done&&c.kind==='sink'?'<circle cx="83" cy="16" r="12" fill="#16724c"/><path d="M 77 16 L 81 20 L 89 11" fill="none" stroke="white" stroke-width="3"/>':''}</svg>`;
+ }
+ function say(s,cls=''){$('status').textContent=s;$('status').className='status '+cls}
+ function renderScore(){const team=$('team').value,mode=$('mode').value;$('team-select').hidden=mode!=='teams';$('scores').innerHTML=mode==='coop'?`<div class="score active">團體分數<strong>${score.coop}</strong></div>`:['A','B'].map(t=>`<div class="score ${t===team?'active':''}">${t} 隊<strong>${score[t]}</strong></div>`).join('')}
+ function resize(){if(!p)return;const available=$('board-area').clientWidth-24,height=Math.max(180,Math.min(500,innerHeight*(innerWidth>=800&&innerHeight<=850?.38:.44)));const size=Math.max(24,Math.floor(Math.min(112,available/p.cols,height/p.rows)));$('board').style.setProperty('--cell',size+'px')}
+ function render(){const a=analyze(p),board=$('board'),assist=$('assist').checked,visible=assist||won,focused=document.activeElement?.dataset?.pipe,all=allCells(p),map=new Map(all.map(c=>[key(c.x,c.y),c]));
+  board.style.setProperty('--cols',p.cols);board.style.setProperty('--rows',p.rows);board.classList.toggle('won',won);board.classList.toggle('classic',p.variant===1);board.innerHTML='';
+  for(let y=0;y<p.rows;y++)for(let x=0;x<p.cols;x++){const c=map.get(key(x,y));if(!c){const e=document.createElement('div');e.className='cell blank';e.setAttribute('aria-hidden','true');board.append(e);continue}
+   const el=document.createElement(c.kind==='pipe'?'button':'div');el.className='cell '+c.kind+(c.kind==='pipe'&&c.i===hinted?' hinted':'');el.style.setProperty('--delay',`${(a.depth.get(c.i)||0)*.15}s`);
+   const colors=visible?a.wet.get(c.i):null,col=colors?.size>1?'mixed':colors?.values().next().value||c.color||'blue',pal=palette[col];el.style.setProperty('--water',pal.water);el.style.setProperty('--shine',pal.shine);
+   if(c.kind==='source'||c.kind==='sink'){const tc=p.variant===3?palette[c.color]:null;el.style.setProperty('--terminal-bg',tc?.bg||(c.kind==='source'?'#dff3e8':'#fff0d9'));el.style.setProperty('--terminal-border',tc?.dark||(c.kind==='source'?'#4a9c71':'#c58b37'))}
+   el.innerHTML=svg(c,colors,visible&&a.reached.get(c.i)?.has(c.color||'blue')&&a.reached.get(c.i).size===1);
+   if(c.kind==='pipe'){el.type='button';el.dataset.pipe=c.i;el.setAttribute('aria-label',`第 ${y+1} 列第 ${x+1} 欄${pop(c.mask)===3?'T 型':'直／彎'}水管，開口${dirs.filter((_,d)=>c.mask&bit(d)).join('、')}，點擊旋轉`);el.disabled=paused||won;el.addEventListener('click',()=>turn(c.i))}else el.setAttribute('aria-label',c.label||(c.kind==='source'?'水源':c.kind==='obstacle'?'固定障礙物':'終點'));board.append(el);
+  }
+  $('level-info').textContent=`V${p.variant} · ${LEVELS[+$('level').value].name} · ${p.n} 根必要水管 · ${p.bends} 個彎管${p.variant===2?` · ${p.walls.length} 個障礙`:''}${p.tees?` · ${p.tees} 個 T 型`:''}${p.extras?.length?` · ${p.extras.length} 根干擾`:''}`;
+  $('instruction').textContent=['','點一下水管，讓水流到終點！','繞過磚牆，讓水流到終點！','紅接紅、藍接藍，兩色都要到終點！','轉動 T 型水管，讓所有終點接通！'][p.variant];
+  $('route-note').hidden=p.variant===1;$('route-note').textContent=['','','灰色磚牆不能旋轉；有些水管不需要使用。','紅、藍水流不能混接；有些水管不需要使用。','每個 T 型管的三個開口都要接好。'][p.variant];
+  $('legend').hidden=p.variant<3;$('legend').innerHTML=all.filter(c=>c.kind==='sink').map(c=>{const v=a.reached.get(c.i),ok=visible&&v?.size===1&&v.has(c.color||'blue'),bad=visible&&v?.size&&!ok;return `<span class="${ok?'ok':bad?'bad':''}">${c.label} ${ok?'✓ 已接通':bad?'配對錯誤':'待接通'}</span>`}).join('');
+  const count=p.variant>=3?a.goals:a.count,total=p.variant>=3?a.total:p.n;$('progress-label').textContent=visible?`${p.variant>=3?'終點':'已接通'} ${count} / ${total}`:`共 ${p.variant>=3?total+' 個終點':p.n+' 根水管'}`;$('progress').setAttribute('aria-valuemax',total);$('progress').setAttribute('aria-valuenow',visible?count:0);$('progress').firstElementChild.style.width=(visible?count/total*100:0)+'%';$('stats').textContent=`轉動 ${moves} 次`;
+  $('hint').disabled=paused||won;$('undo').disabled=paused||won||!history.length;for(const id of ['restart','next','level','variant'])$(id).disabled=paused;$('pause').textContent=paused?'繼續':'暫停';$('pause-overlay').hidden=!paused;$('next').textContent=won?'下一題 →':'換一題 →';resize();if(focused&&!won&&!paused)board.querySelector(`[data-pipe="${focused}"]`)?.focus({preventScroll:true});
+ }
+ function newGame(){try{p=createPuzzle(+$('level').value,+$('variant').value)}catch(e){say('關卡產生失敗，請再換一題。');console.error(e);return}history=[];moves=0;paused=false;won=false;awarded=false;hinted=-1;say(['','從水源開始，點擊水管轉動。','從水源開始，試著繞過灰色磚牆。','先找紅色或藍色水源，接到同色終點。','從水源開始，找出需要分流的 T 型管。'][p.variant]);render()}
+ function turn(i){if(paused||won)return;const c=pipesOf(p).find(c=>c.i===i);if(!c)return;history.push([i,c.mask]);c.mask=rotate(c.mask);moves++;hinted=-1;const a=analyze(p);if(a.won){won=true;const k=$('mode').value==='coop'?'coop':$('team').value;if(!awarded){score[k]+=5;awarded=true;say('成功！所有終點已接通！＋5 分','success')}else say('成功接通！本題已得過分。','success');renderScore()}else if(a.wrong&&$('assist').checked)say('顏色配對不正確，再試試其他路線。','hint');else say('繼續接，把水管的開口對起來。');render()}
+ $('hint').onclick=()=>{if(paused||won)return;const c=p.cells.find(c=>c.kind==='pipe'&&c.mask!==c.target);if(!c)return;hinted=c.i;say(`請轉動亮框水管，讓開口朝「${dirs.filter((_,d)=>c.target&bit(d)).join('、')}」。`,'hint');render()};
+ $('undo').onclick=()=>{if(paused||won||!history.length)return;const [i,mask]=history.pop();pipesOf(p).find(c=>c.i===i).mask=mask;moves--;hinted=-1;say('已復原上一步。');render()};
+ $('restart').onclick=()=>{if(paused)return;pipesOf(p).forEach(c=>c.mask=p.initial[c.i]);history=[];moves=0;won=false;hinted=-1;say('回到本題起始狀態，再試一次。');render()};
+ function togglePause(){paused=!paused;render();$(paused?'resume':'pause').focus()}
+ $('pause').onclick=togglePause;$('resume').onclick=togglePause;$('next').onclick=newGame;$('level').onchange=newGame;$('variant').onchange=newGame;$('assist').onchange=render;$('team').onchange=renderScore;$('mode').onchange=renderScore;
+ $('reset-score').onclick=()=>{if(confirm('確定將所有團體分數歸零？')){score={coop:0,A:0,B:0};renderScore()}};
+ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){say('此瀏覽器不支援全螢幕，可使用 F11。')}};
+ document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'⛶ 離開全螢幕':'⛶ 全螢幕';resize()});window.addEventListener('resize',resize);renderScore();newGame();
+}
+</script></body></html>

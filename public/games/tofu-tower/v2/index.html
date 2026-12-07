@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7ed">
+  <meta name="description" content="豆腐高高塔：以抓準跳躍時機為主的原創反應與手眼協調訓練遊戲，支援職能治療團體及個人練習。">
+  <title>豆腐高高塔｜反應力訓練遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true">▣</span>
+        <div><div class="brand-name">豆腐高高塔 <span class="brand-en">TOFU TOWER</span></div><div class="brand-sub">抓準時機，堆高也要顧平衡！</div></div>
+      </div>
+      <button id="howButton" class="btn btn-quiet help-btn" type="button">❔ 玩法說明</button>
+    </header>
+
+    <main class="dashboard">
+      <section class="play-column" aria-label="豆腐高高塔遊戲">
+        <div class="game-heading">
+          <div><span class="eyebrow">REACTION & TIMING</span><h1>來疊一座豆腐塔！<span aria-hidden="true"> ✨</span></h1></div>
+          <span id="stateBadge" class="status-badge">● 等待開始</span>
+        </div>
+        <div class="game-card">
+          <div class="game-hud">
+            <div><span class="hud-label">已堆高度</span><strong id="hudHeight">0 <small>層</small></strong></div>
+            <div><span class="hud-label">累積分數</span><strong id="hudScore">0</strong></div>
+            <div><span class="hud-label">連續完美</span><strong id="hudStreak">0 <small>次</small></strong></div>
+            <div><span class="hud-label">剩餘時間</span><strong id="hudTime">∞</strong></div>
+          </div>
+          <div class="balance-status" id="balanceStatus" role="group" aria-label="豆腐塔平衡度">
+            <span class="balance-title">⚖ 豆腐塔平衡度</span>
+            <div class="balance-track" role="progressbar" aria-label="目前平衡度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="balanceTrack"><span class="balance-fill" id="balanceFill"></span></div>
+            <strong id="balanceText" aria-live="polite">100% · 穩固</strong>
+          </div>
+          <div id="gameStage" class="game-stage" role="button" tabindex="0" aria-label="遊戲畫面。進行中點擊或按空白鍵，讓女孩跳上移動的豆腐。">
+            <canvas id="gameCanvas" aria-hidden="true"></canvas>
+            <div class="stage-top-chip" aria-hidden="true"><span id="stageLevel">LEVEL 01</span><span id="stageCombo">♡ 動作準備</span></div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <div id="screenOverlay" class="screen-overlay">
+              <div class="overlay-illustration" aria-hidden="true"><span>✿</span><span>▢</span><span>▢</span><span>▢</span></div>
+              <h2 id="overlayTitle">準備好疊豆腐了嗎？</h2>
+              <p id="overlayText">豆腐滑到中間時，點一下讓女孩跳上去。越靠近正中央，分數就越高！</p>
+              <button id="overlayAction" class="btn btn-primary btn-large" type="button">▶ 開始遊戲</button>
+              <div id="overlayExtra" class="overlay-extra">手機點畫面・電腦按 Space 空白鍵</div>
+            </div>
+          </div>
+          <div class="play-controls">
+            <button id="jumpButton" class="btn jump-button" type="button" disabled><span class="jump-symbol" aria-hidden="true">↑</span> 跳！<span class="button-hint">點擊這裡或遊戲畫面</span></button>
+            <div class="sub-controls"><button id="pauseButton" class="btn btn-quiet" type="button" disabled>⏸ 暫停</button><button id="restartButton" class="btn btn-quiet" type="button">↻ 重來</button></div>
+          </div>
+        </div>
+        <p class="game-footnote">💡 豆腐疊歪可能使重心偏離支撐位置，豆腐塔會<strong>搖晃、傾倒</strong>。可選擇穩定模式或調整倒塌難度；本遊戲練習時機判斷與手眼協調，不是純粹的刺激反應時間測驗。</p>
+      </section>
+
+      <aside class="side-column" aria-label="訓練設定與成果">
+        <div class="panel score-panel">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>這次的表現</h2></div><span class="coin-pill">🟡 <span id="coinCount">0</span></span></div>
+          <div class="stat-grid">
+            <div class="stat-card"><span class="stat-icon">🎯</span><strong id="statAccuracy">—</strong><span>精準成功率</span></div>
+            <div class="stat-card"><span class="stat-icon">🌟</span><strong id="statPerfect">0</strong><span>完美次數</span></div>
+            <div class="stat-card"><span class="stat-icon">🧱</span><strong id="statHits">0</strong><span>成功堆疊</span></div>
+            <div class="stat-card"><span class="stat-icon">🌱</span><strong id="statMisses">0</strong><span>需要再試</span></div>
+          </div>
+          <div class="accuracy-track"><div id="accuracyFill" class="accuracy-fill" style="width:0%"></div></div>
+          <div class="mini-detail"><span>平均點擊偏差</span><strong id="statTiming">—</strong></div><div class="mini-detail"><span>豆腐塔倒塌次數</span><strong id="statCollapses">0 次</strong></div><div class="mini-detail"><span>本次最高堆疊</span><strong id="statMaxHeight">0 層</strong></div>
+          <p class="tiny-note">精準成功率＝Perfect 次數 ÷ 總嘗試次數。偏差是相對最佳點擊時機的估計值，並非生理反應時間。</p>
+        </div>
+
+        <div class="panel options-panel">
+          <div class="section-tabs" role="tablist" aria-label="設定與商店"><button type="button" id="settingsTab" class="tab active" role="tab" aria-selected="true" aria-controls="settingsPanel">⚙ 訓練設定</button><button type="button" id="shopTab" class="tab" role="tab" aria-selected="false" aria-controls="shopPanel">🎁 造型商店</button></div>
+          <div id="settingsPanel" class="tab-panel" role="tabpanel" aria-labelledby="settingsTab">
+            <label class="field-label" for="modeSelect">遊戲模式 <span>選擇失誤後的處理方式</span></label>
+            <select id="modeSelect" class="select-field"><option value="practice">🌱 安心練習｜可重試</option><option value="challenge">🏆 闖關挑戰｜失誤結束</option></select>
+            <label class="field-label" for="speedSelect">豆腐移動速度</label>
+            <select id="speedSelect" class="select-field"><option value="slow">🐢 緩慢｜適合初學</option><option value="normal" selected>🌼 標準｜適度挑戰</option><option value="fast">🐇 快速｜進階挑戰</option></select>
+            <label class="field-label" for="precisionSelect">Perfect 判定範圍</label>
+            <select id="precisionSelect" class="select-field"><option value="wide">寬鬆｜容易獲得成功</option><option value="normal" selected>適中｜一般練習</option><option value="tight">精準｜高手挑戰</option></select>
+            <label class="field-label" for="balanceSelect">倒塌難度 <span>豆腐偏心時可能失去平衡</span></label>
+            <select id="balanceSelect" class="select-field"><option value="off">🧸 穩定不倒｜建立信心</option><option value="gentle">🌱 輕微搖晃｜不容易倒</option><option value="normal" selected>⚖ 一般平衡｜會搖晃、可能倒塌</option><option value="hard">🌪 容易倒塌｜高階挑戰</option></select>
+            <label class="field-label" for="durationSelect">訓練時間</label>
+            <select id="durationSelect" class="select-field"><option value="180">3 分鐘</option><option value="300" selected>5 分鐘</option><option value="600">10 分鐘</option><option value="0">不限時間</option></select>
+            <div class="switch-row"><label for="soundToggle">🔊 音效提示</label><input id="soundToggle" type="checkbox" checked></div>
+            <div class="switch-row"><label for="motionToggle">🌿 減少動態特效</label><input id="motionToggle" type="checkbox"></div>
+            <p class="setting-note">設定會在<strong>下一局</strong>開始時套用。安心練習：倒塌後從底層重新堆疊、保留本局分數；闖關挑戰：倒塌後結束。初學可選「穩定不倒」。</p>
+          </div>
+          <div id="shopPanel" class="tab-panel" role="tabpanel" aria-labelledby="shopTab" hidden>
+            <p class="shop-intro">成功跳躍就能累積豆腐幣！購買的造型與背景會儲存在這台裝置。</p>
+            <h3 class="shop-category">女孩造型</h3><div id="skinShop" class="shop-list"></div>
+            <h3 class="shop-category">背景主題</h3><div id="themeShop" class="shop-list"></div>
+          </div>
+        </div>
+        <div class="coach-note"><span aria-hidden="true">🌻</span><div><strong>給帶領者的小提醒</strong><p>建議先練習 3 分鐘，必要時提供口語提示；每回合觀察成功率與持續參與情形，比一味追求高分更重要。</p></div></div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">原創網頁小遊戲・支援手機、平板與電腦・遊戲紀錄僅保存在本機瀏覽器，不會上傳伺服器</footer>
+  </div>
+
+  <dialog id="helpDialog" class="modal"><div class="modal-body"><button type="button" class="modal-close" id="closeHelp" aria-label="關閉玩法說明">×</button><span class="eyebrow">HOW TO PLAY</span><h2>玩法說明</h2><ol class="rules"><li><strong>看準位置：</strong>豆腐會從左右滑向塔頂。</li><li><strong>點擊跳躍：</strong>接近塔頂正中央時，點擊畫面、下方「跳！」按鈕或按空白鍵。</li><li><strong>挑戰 Perfect：</strong>越正中越容易得高分、維持豆腐寬度；偏移太多則會變窄。</li><li><strong>注意豆腐塔平衡：</strong>偏歪的豆腐會突出支撐面；重心偏離時會先搖晃，過於傾斜就會倒塌。可在設定中關閉或調整難度。</li><li><strong>收集豆腐幣：</strong>成功堆疊即可獲得豆腐幣，解鎖造型和背景。</li><li><strong>循序漸進：</strong>安心練習失誤可再試、倒塌後可重建；闖關挑戰失誤或倒塌就結束。</li></ol><p class="help-tip">每次嘗試由玩家主動決定何時按下，統計的「點擊偏差」不是醫學上的反應時間。可用來觀察同一設定下的時機控制表現。</p><button type="button" class="btn btn-primary modal-done" id="doneHelp">知道了</button></div></dialog>
+
+  <dialog id="resultDialog" class="modal"><div class="modal-body result-body"><div class="result-medal">🏅</div><span class="eyebrow">TRAINING SUMMARY</span><h2 id="resultTitle">練習完成！</h2><p id="resultSubtitle">這次也成功疊了不少豆腐！</p><div class="result-grid"><div><strong id="resultHeight">0</strong><span>最高層數</span></div><div><strong id="resultScore">0</strong><span>總分</span></div><div><strong id="resultAccuracy">0%</strong><span>精準成功率</span></div><div><strong id="resultPerfect">0</strong><span>Perfect 次數</span></div></div><p id="resultInsight" class="result-insight"></p><p id="resultCollapses" class="result-collapses"></p><div class="result-actions"><button type="button" id="downloadResult" class="btn btn-secondary">↓ 匯出 CSV 紀錄</button><button type="button" id="resultPlayAgain" class="btn btn-primary">再玩一次</button></div><button type="button" id="resultClose" class="btn btn-quiet modal-done">返回遊戲畫面</button></div></dialog>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

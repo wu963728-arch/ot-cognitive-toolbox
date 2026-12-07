@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ed">
+  <meta name="description" content="萬聖節視知覺搜尋訓練：依數量或種類分級，找出指定的南瓜、木乃伊、蜘蛛等物品。">
+  <title>萬聖節 I SPY 大搜索｜視知覺訓練遊戲</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brandmark" aria-hidden="true">✦</div>
+      <div class="brandtext">
+        <p class="eyebrow">HALLOWEEN · VISUAL SEARCH</p>
+        <h1>萬聖節 <span>I SPY 大搜索</span></h1>
+        <p class="brand-subtitle">在熱鬧的萬聖節場景中尋找藏起來的圖案</p>
+      </div>
+      <button class="help-link" id="helpBtn" type="button"><span aria-hidden="true">ⓘ</span> 使用說明</button>
+    </header>
+
+    <main class="main-layout">
+      <aside class="settings-panel" aria-label="治療師設定">
+        <div class="panel-heading">
+          <div class="heading-icon" aria-hidden="true">⚙</div>
+          <div><p class="eyebrow">FOR FACILITATORS</p><h2>活動設定</h2></div>
+        </div>
+        <section class="setting-section" aria-labelledby="modeHeading">
+          <div class="section-heading"><span class="step-number">01</span><h3 id="modeHeading">選擇訓練模式</h3></div>
+          <div class="mode-tabs" id="modeTabs" role="group" aria-label="訓練模式">
+            <button type="button" class="mode-tab is-selected" data-mode="quantity" aria-pressed="true"><strong>數量分級</strong><small>增加搜尋目標</small></button>
+            <button type="button" class="mode-tab" data-mode="variety" aria-pressed="false"><strong>種類分級</strong><small>增加辨識種類</small></button>
+          </div>
+        </section>
+
+        <section class="setting-section" aria-labelledby="levelHeading">
+          <div class="section-heading"><span class="step-number">02</span><h3 id="levelHeading">選擇活動分級</h3></div>
+          <div class="level-list" id="levelList" role="group" aria-label="難易度">
+          </div>
+          <p class="setting-caption" id="levelDescription"></p>
+        </section>
+
+        <section class="setting-section" aria-labelledby="sceneHeading">
+          <div class="section-heading"><span class="step-number">03</span><h3 id="sceneHeading">選擇尋找場景</h3></div>
+          <div class="scene-picker" id="scenePicker" role="group" aria-label="遊戲場景"></div>
+          <p class="setting-caption">每個情境都會重新隨機安排物品，讓搜尋不只記住位置。</p>
+          <div class="form-field full-field" style="margin-top:12px"><label for="drawingSelect">圖像風格</label><select id="drawingSelect"><option value="ink">黑白線稿｜像尋寶學習單</option><option value="color">柔和彩色｜豐富色彩辨識</option></select></div>
+        </section>
+
+        <section class="setting-section" aria-labelledby="detailHeading">
+          <div class="section-heading"><span class="step-number">04</span><h3 id="detailHeading">微調本局題目</h3></div>
+          <div class="form-grid">
+            <div class="form-field"><label for="typesSelect">尋找幾種物品</label><select id="typesSelect"></select></div>
+            <div class="form-field"><label for="countSelect">總共要找幾個</label><select id="countSelect"></select></div>
+          </div>
+          <div class="form-field full-field"><label for="distractorsSelect">畫面干擾量</label>
+            <select id="distractorsSelect">
+              <option value="low">少量干擾｜較易專注</option>
+              <option value="standard">標準干擾｜一般練習</option>
+              <option value="high">較多干擾｜提高挑戰</option>
+            </select>
+          </div>
+          <div class="form-field full-field">
+            <label>本局要找的物品</label>
+            <div class="choice-tabs" role="group" aria-label="題目物品的選擇方式">
+              <button type="button" id="randomBtn" class="choice-tab is-selected" aria-pressed="true">隨機出題</button>
+              <button type="button" id="manualBtn" class="choice-tab" aria-pressed="false">自行指定</button>
+            </div>
+            <div class="manual-box" id="manualBox" hidden>
+              <p id="manualInstruction" class="manual-instruction"></p>
+              <div class="icon-picker" id="iconPicker" role="group" aria-label="選擇要找的萬聖節物品"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="setting-section setting-section-last" aria-labelledby="aidHeading">
+          <div class="section-heading"><span class="step-number">05</span><h3 id="aidHeading">輔助選項</h3></div>
+          <label class="toggle-line"><input type="checkbox" id="showNamesCheck"><span>圖案旁顯示物品名稱</span></label>
+          <label class="toggle-line"><input type="checkbox" id="showTimerCheck"><span>顯示正向計時（不倒數）</span></label>
+          <label class="toggle-line"><input type="checkbox" id="soundCheck"><span>輕柔答題音效</span></label>
+        </section>
+        <button class="primary-button" id="startBtn" type="button"><span aria-hidden="true">✦</span><span id="startBtnText">開始遊戲</span><span aria-hidden="true">→</span></button>
+        <p class="below-start" id="startHint">不計分排名、沒有時間限制，可以依個案步調完成。</p>
+      </aside>
+
+      <section class="game-panel" aria-label="萬聖節尋找遊戲">
+        <div class="game-title-row">
+          <div><p class="eyebrow">LET'S FIND IT!</p><h2 id="gameTitle">準備好尋找萬聖節物品了嗎？</h2><p class="game-subline" id="gameSubline">先選擇活動設定，再按「開始遊戲」。</p></div>
+          <div class="level-indicator" id="levelIndicator">準備中</div>
+        </div>
+
+        <div class="targets-area" id="targetsArea" hidden>
+          <div class="targets-heading"><span>🎯 這一局要找</span><span class="targets-tip">可以對照圖片慢慢尋找</span></div>
+          <div class="target-list" id="targetList"></div>
+        </div>
+
+        <div class="stats-row" id="statsRow" hidden>
+          <div class="progress-block"><div class="progress-label"><strong>找到的物品</strong><strong id="progressText">0 / 6</strong></div><div class="progress-track" role="progressbar" id="progressBar" aria-label="物品搜尋進度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div></div>
+          <div class="tiny-stat" id="mistakesStat"><span>誤按次數</span><strong id="mistakesText">0</strong></div>
+          <div class="tiny-stat" id="timerStat" hidden><span>經過時間</span><strong id="timerText">00:00</strong></div>
+        </div>
+
+        <div class="board-tools" id="boardTools" hidden><span class="board-tool-help" id="boardToolHelp">在圖畫中尋找、點選指定物品</span><div class="zoom-tools" role="group" aria-label="畫面縮放"><button type="button" class="secondary-button" id="zoomOutBtn" aria-label="縮小畫面">−</button><span id="zoomText">100%</span><button type="button" class="secondary-button" id="zoomInBtn" aria-label="放大畫面">＋</button></div></div>
+        <div class="board-frame" id="boardFrame">
+          <div class="board-sparkle s1" aria-hidden="true">✧</div><div class="board-sparkle s2" aria-hidden="true">✦</div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-art" id="emptyArt" aria-hidden="true"></div>
+            <h3>小小偵探，準備找找看！</h3>
+            <p>六種搜尋場景可自由切換。<br>試著從熱鬧的畫面中，找到指定的萬聖節物品！</p>
+            <div class="empty-tip">👀 仔細看　·　慢慢找　·　點一下</div>
+          </div>
+          <div class="game-viewport" id="gameViewport" hidden><div class="game-board" id="gameBoard" aria-label="萬聖節場景搜尋畫面"></div></div>
+          <div class="pause-layer" id="pauseLayer" hidden><div class="pause-card"><span aria-hidden="true">⏸</span><h3>活動暫停中</h3><p>準備好後按下「繼續」。</p><button type="button" id="resumeBtn" class="secondary-button">繼續遊戲</button></div></div>
+        </div>
+        <div class="game-actions" id="gameActions" hidden>
+          <button type="button" class="secondary-button" id="hintBtn">💡 提示一個</button>
+          <button type="button" class="secondary-button" id="pauseBtn">⏸ 暫停</button>
+          <button type="button" class="secondary-button" id="replayBtn">↻ 重新出題</button>
+        </div>
+        <p class="feedback-line" role="status" aria-live="polite" id="feedbackText">溫馨提醒：這裡沒有失敗懲罰，每個人都可以依自己的速度尋找。</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>🎃 Halloween Visual Search</span><span>獨立網頁 · 支援電腦／平板／手機 · 不需外部圖片或網路</span></footer>
+  </div>
+
+  <dialog id="helpDialog" class="popup-dialog" aria-labelledby="helpTitle">
+    <div class="dialog-inner"><div class="dialog-heading"><span class="dialog-emoji" aria-hidden="true">🕯️</span><h2 id="helpTitle">怎麼玩？</h2><button id="closeHelpBtn" class="close-button" type="button" aria-label="關閉說明">×</button></div>
+      <ol class="help-steps"><li>選擇「數量分級」或「種類分級」，再選擇 1～3 級。</li><li>調整要找的物品種類、個數，必要時可自行指定目標。</li><li>選擇整齊圖卡或五款情境背景，並設定黑白線稿／彩色及背景干擾量。</li><li>按下「開始遊戲」，對照畫面上方目標卡，在整張尋寶圖中點選指定物品；可使用 ＋／− 縮放，手機可在放大後左右滑動。</li><li>找到的物品會出現勾選標記；全部找齊就完成活動。</li></ol>
+      <div class="info-note"><strong>職能治療帶領建議</strong><p>可先從「整齊圖卡」和「少量干擾」開始，進一步切換到混亂背景，訓練圖形／背景區辨、視覺掃描與選擇性注意。必要時使用提示、放大、顯示名稱；活動不倒數、不扣分。</p></div>
+      <button class="primary-button dialog-button" id="okayHelpBtn" type="button">我知道了</button>
+    </div>
+  </dialog>
+
+  <dialog id="resultDialog" class="popup-dialog result-dialog" aria-labelledby="resultTitle">
+    <div class="dialog-inner"><div class="confetti-symbols" aria-hidden="true">✦ 🎃 ✧</div><p class="eyebrow">MISSION COMPLETED</p><h2 id="resultTitle">太棒了，全部找到了！</h2><p class="result-description">這一局的視覺搜尋任務已完成。</p>
+      <div class="result-metrics" id="resultMetrics"></div>
+      <div class="result-details" id="resultDetails"></div>
+      <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+      <button class="primary-button dialog-button" id="againBtn" type="button">再玩一局 →</button>
+      <button class="secondary-button dialog-button" id="copyBtn" type="button">複製本局活動紀錄</button>
+      <button class="text-button" id="closeResultBtn" type="button">回到畫面</button>
+    </div>
+  </dialog>
+  <div class="sr-only" id="screenReaderAnnounce" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

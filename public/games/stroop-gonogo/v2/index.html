@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101d2c">
+  <meta name="description" content="適合團體帶領的 Stroop 與 Go/No-Go 認知訓練網頁；不收集個案個資。">
+  <title>認知反應力訓練室｜Stroop × Go / No-Go</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="brand"><strong>認知反應力訓練室</strong><small>急性病房團體活動 · 專業帶領者版</small></div>
+      <div class="header-actions"><button id="fullscreenBtn" class="btn btn-subtle btn-small" type="button">⛶ 全螢幕</button></div>
+    </header>
+
+    <main>
+      <section id="setupPage" class="page" aria-labelledby="mainTitle">
+        <div class="hero">
+          <div class="eyebrow">COGNITIVE GROUP PLAY</div>
+          <h1 id="mainTitle">看清楚、想一下，<em>再反應。</em></h1>
+          <p>兩種認知活動，適合投影、觸控或單人輪流操作。採單一步驟指令、清楚視覺提示與可調節速度。</p>
+          <div class="hero-chips"><span>建議每段 5–7 分鐘</span><span>20 人可分 A／B 隊</span><span>不需要登入</span></div>
+        </div>
+
+        <h2 class="section-title">01 <span>選擇訓練活動</span></h2>
+        <div class="mode-grid" role="group" aria-label="選擇遊戲">
+          <button id="modeStroop" class="mode-card active" type="button" aria-pressed="true">
+            <span class="mode-icon stroop-icon"><b>紅</b></span>
+            <span class="mode-copy"><strong>Stroop 顏色干擾</strong><small>說國字，或說字體顏色</small><span class="mode-keywords">選擇性注意｜反應抑制</span></span>
+            <span class="mode-check" aria-hidden="true">✓</span>
+          </button>
+          <button id="modeGo" class="mode-card" type="button" aria-pressed="false">
+            <span class="mode-icon go-icon"><b>3</b><i>✓</i></span>
+            <span class="mode-copy"><strong>Go / No-Go 衝動控制</strong><small>看到指定目標才按下按鈕</small><span class="mode-keywords">衝動控制｜持續注意</span></span>
+            <span class="mode-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <div class="setting-panel">
+          <div class="setting-heading"><h2 class="section-title">02 <span>調整遊戲難度</span></h2><span class="setting-caption">依當下能力調整，不等於 Allen 評分</span></div>
+          <div class="preset-row" role="group" aria-label="難度預設">
+            <button class="preset-btn" data-preset="0" type="button" aria-pressed="false">入門 <small>20 秒</small></button>
+            <button class="preset-btn" data-preset="1" type="button" aria-pressed="false">基礎 <small>15 秒</small></button>
+            <button class="preset-btn active" data-preset="2" type="button" aria-pressed="true">一般 <small>10 秒</small></button>
+            <button class="preset-btn" data-preset="3" type="button" aria-pressed="false">進階 <small>8 秒</small></button>
+            <button class="preset-btn" data-preset="4" type="button" aria-pressed="false">挑戰 <small>5 秒</small></button>
+          </div>
+          <div class="form-grid">
+            <label class="field"><span>帶領方式</span><select id="groupMode"><option value="whole">全體合作／輪流回答</option><option value="teams">A／B 兩隊交替</option></select></label>
+            <label class="field"><span>總題數</span><select id="roundCount"><option value="6">6 題（短版）</option><option value="10">10 題</option><option value="12">12 題</option><option value="16">16 題</option><option value="20">20 題</option></select></label><label class="field"><span>每題倒數計時（兩種遊戲皆適用）</span><select id="timeLimitSec"><option value="20">20 秒｜入門</option><option value="15">15 秒｜基礎</option><option value="10" selected>10 秒｜一般（預設）</option><option value="8">8 秒｜進階</option><option value="5">5 秒｜挑戰</option></select></label>
+          </div>
+          <div id="stroopSettings" class="extra-settings">
+            <div class="form-grid">
+              <label class="field"><span>作答規則</span><select id="stroopRule"><option value="ink">說字體顏色（抑制閱讀）</option><option value="word">唸出國字</option><option value="switch">交替：說字／說顏色</option></select></label>
+              <label class="field"><span>顏色種類</span><select id="colorCount"><option value="2">2 色：紅、藍</option><option value="3">3 色：紅、藍、綠</option><option value="4">4 色：紅、藍、綠、黃</option></select></label>
+              <label class="field"><span>字色一致機率</span><select id="congruentRatio"><option value="0.75">75%（較容易）</option><option value="0.5">50%（一般）</option><option value="0.25">25%（較困難）</option><option value="0">0%（全部干擾）</option></select></label>
+            </div>
+            <p class="tip">帶領者於倒數結束前按「正確／錯誤／跳過」，即完成記錄；畫面仍保留到時間到才自動換題。未記錄會標記「逾時」，不會算成答錯。沒有麥克風語音辨識。</p>
+          </div>
+          <div id="goSettings" class="extra-settings hidden">
+            <div class="form-grid">
+              <label class="field"><span>刺激類型</span><select id="stimulusKind"><option value="numbers">數字 1–4</option><option value="shapes">圖形：圓／三角／方／星</option><option value="objects">生活圖案：蘋果／汽車／貓／杯子</option></select></label>
+              <label class="field"><span>只有看到這個才能按</span><select id="goTarget"></select></label>
+              
+              <label class="field"><span>目標出現比例</span><select id="goRatio"><option value="0.5">50%（均衡）</option><option value="0.7">70%（較常按，練習煞車）</option><option value="0.3">30%（較少按，練習等待）</option></select></label>
+            </div>
+            <p class="tip">遊戲開始後立即顯示第一題，每題倒數結束就自動切換；只有目標才按，非目標不按，若按下後會停用按鈕直到下一題。單一裝置只記錄一個按鍵反應，不代表 20 人的個別成績。</p>
+          </div>
+          <div class="panel-footer"><div class="starter-note"><strong>活動節奏建議</strong><span>先示範 → 10 秒／題自動換題 → 視需要暫停及休息</span></div><button id="startBtn" class="btn btn-primary btn-large" type="button">開始活動 <span aria-hidden="true">→</span></button></div>
+        </div>
+        <details class="guide"><summary>帶領者小提醒與臨床使用界線</summary><div><p>對 Allen 3 的參與者，先示範單一步驟，以具體刺激、緩慢節奏及即時口頭提示為主；若無法閱讀國字或辨色，優先選擇圖案版 Go / No-Go。避免強制所有人都必須完成或持續坐在原位。</p><p>本程式為非標準化活動工具，不提供診斷、常模、個別能力推論或醫療決策依據。可使用活動觀察紀錄輔助團體回顧。</p></div></details>
+      </section>
+
+      <section id="playPage" class="page hidden" aria-label="活動進行中">
+        <div class="playbar">
+          <div><span id="playModeLabel" class="eyebrow">STROOP</span><h2 id="playTitle">請說字體顏色</h2></div>
+          <div class="play-actions"><span id="teamLabel" class="team-chip">全體合作</span><button id="endBtn" class="btn btn-outline btn-small" type="button">結束並看結果</button></div>
+        </div>
+        <div class="progress-meta"><span id="progressText">第 1 題／共 6 題</span><span id="runningCorrect">已作答 0 題</span></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="timer-panel" role="group" aria-label="每題倒數計時">
+          <div class="timer-figure"><span>本題剩餘時間</span><strong id="timerValue" aria-label="剩餘秒數">10</strong><span>秒</span></div>
+          <div class="timer-right"><span id="timerHelp">時間到自動換下一題</span><div class="timer-track"><div id="timerFill" class="timer-fill"></div></div><span id="pauseNotice" class="pause-notice hidden" role="status">目前已暫停；按繼續即可接著倒數</span></div>
+          <button id="pauseBtn" class="btn btn-outline btn-small" type="button" aria-pressed="false">⏸ 暫停</button>
+        </div>
+        <div id="instructionBanner" class="instruction-banner">請說出字體的顏色，不是念國字</div>
+        <div id="stimulusPanel" class="stimulus-panel" aria-live="polite" aria-atomic="true"><div id="stimulusValue" class="stimulus-value">紅</div><div id="stimulusHint" class="stimulus-hint">請大聲回答</div></div>
+        <div id="stroopControls" class="play-controls">
+          <p class="operator-caption">請於倒數結束前判定答案；記錄後會等待時間到自動換題</p>
+          <div class="answer-grid"><button id="correctBtn" class="btn btn-success" type="button">✓ 正確 <small>鍵盤 1</small></button><button id="wrongBtn" class="btn btn-error" type="button">✕ 錯誤 <small>鍵盤 2</small></button><button id="skipBtn" class="btn btn-outline" type="button">－ 跳過 <small>鍵盤 3</small></button></div>
+        </div>
+        <div id="goControls" class="play-controls hidden"><p class="operator-caption" id="goCaption">只有看到目標才按；倒數時間到自動換圖。</p><button id="goPressBtn" class="btn btn-go" type="button" disabled>看到目標就按這裡 <small>或按空白鍵</small></button></div>
+<p id="roundStatus" class="round-status" role="status" aria-live="polite">時間到會自動顯示下一題。</p>
+        <p class="keyboard-note">快捷鍵：Stroop 1 正確／2 錯誤／3 跳過；Go / No-Go 空白鍵反應；P 暫停／繼續。時間到自動換題。</p>
+      </section>
+
+      <section id="resultPage" class="page hidden" aria-labelledby="resultTitle">
+        <div class="results-hero"><span class="eyebrow">SESSION SUMMARY</span><h1 id="resultTitle">本次活動完成</h1><p id="resultSubtitle">以下是本次裝置上的活動結果。</p></div>
+        <div id="statsGrid" class="stats-grid"></div>
+        <div id="teamResults" class="team-results hidden"></div>
+        <div class="result-info"><h2>如何解讀這份紀錄？</h2><p id="interpretation">活動分數只描述本次操作情境，不等同標準化測驗結果。</p></div>
+        <div class="result-buttons"><button id="exportBtn" class="btn btn-primary btn-large" type="button">↓ 匯出匿名 CSV</button><button id="againBtn" class="btn btn-outline btn-large" type="button">使用相同設定再玩</button><button id="backBtn" class="btn btn-subtle btn-large" type="button">返回設定</button></div>
+      </section>
+    </main>
+    <footer><span>活動輔助工具 · 無個案姓名欄位 · 成績僅留在此頁面記憶體，重新整理即清除</span><span>© 認知反應力訓練室</span></footer>
+  </div>
+</body>
+</html>

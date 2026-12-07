@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e9">
+  <meta name="description" content="適合精神科急性病房的低刺激萬聖節視知覺認知遊戲。免安裝、無倒數、可調整數量與種類分級。">
+  <title>萬聖節找找樂｜職能治療認知遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-symbol" aria-hidden="true">✦</span>
+        <div>
+          <div class="brand-name">萬聖節找找樂</div>
+          <div class="brand-subtitle">職能治療・視覺搜尋與注意力</div>
+        </div>
+      </div>
+      <span class="ward-badge">溫和模式 · 無計時</span>
+    </header>
+
+    <main>
+      <section id="setup-screen" class="screen" aria-labelledby="setup-heading">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">HALLOWEEN FIND & FOCUS</span>
+            <h1 id="setup-heading">一起找找看，<br><span>萬聖節朋友在哪裡？</span></h1>
+            <p class="hero-desc">觀察圖案、辨認目標，再輕輕點一下。從簡單的視覺搜尋開始，依個案狀況調整挑戰。</p>
+            <div class="hero-features" aria-label="遊戲特色">
+              <span>✓ 無倒數壓力</span>
+              <span>✓ 不扣分</span>
+              <span>✓ 支援觸控</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit hero-orbit-one"></div>
+            <div class="hero-orbit hero-orbit-two"></div>
+            <div id="hero-sample" class="sample-art"></div>
+          </div>
+        </div>
+
+        <div class="setup-layout">
+          <section class="setup-card" aria-labelledby="setup-title">
+            <div class="card-head">
+              <div><span class="mini-tag">活動設定</span><h2 id="setup-title">選擇今天的練習方式</h2></div>
+              <span class="card-step">01 / 02</span>
+            </div>
+            <div class="setting-group">
+              <h3>1. 訓練向度</h3>
+              <p class="group-description">兩種模式都要找圖案，但目標種類的變化方式不同。</p>
+              <div class="mode-grid" role="group" aria-label="訓練向度">
+                <button type="button" class="mode-button selected" data-mode="quantity" aria-pressed="true">
+                  <span class="mode-emoji" aria-hidden="true">🔎</span>
+                  <span class="mode-title">數量分級</span>
+                  <span class="mode-caption">循序增加要找的數量</span>
+                </button>
+                <button type="button" class="mode-button" data-mode="variety" aria-pressed="false">
+                  <span class="mode-emoji" aria-hidden="true">🧩</span>
+                  <span class="mode-title">種類分級</span>
+                  <span class="mode-caption">練習辨認更多不同圖案</span>
+                </button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <h3>2. 難度等級</h3>
+              <div class="level-grid" role="group" aria-label="難度等級">
+                <button type="button" class="level-button selected" data-level="1" aria-pressed="true"><span class="level-number">01</span><strong>初階</strong><small>先熟悉規則</small></button>
+                <button type="button" class="level-button" data-level="2" aria-pressed="false"><span class="level-number">02</span><strong>中階</strong><small>增加搜尋量</small></button>
+                <button type="button" class="level-button" data-level="3" aria-pressed="false"><span class="level-number">03</span><strong>進階</strong><small>提升挑戰</small></button>
+              </div>
+            </div>
+            <div class="setting-group compact-group">
+              <h3>3. 目標數量</h3>
+              <div id="count-options" class="count-options" role="group" aria-label="需尋找的目標總數"></div>
+              <p id="level-explanation" class="level-explanation" aria-live="polite"></p>
+            </div>
+            <div class="setting-group compact-group">
+              <h3>4. 畫面干擾量</h3>
+              <div class="noise-grid" role="group" aria-label="畫面干擾量">
+                <button type="button" class="noise-button selected" data-noise="low" aria-pressed="true"><strong>較少圖案</strong><span>建議初次參與者</span></button>
+                <button type="button" class="noise-button" data-noise="normal" aria-pressed="false"><strong>標準圖案</strong><span>適合熟悉活動者</span></button>
+              </div>
+            </div>
+            <button type="button" id="start-button" class="primary-button">開始找圖案 <span aria-hidden="true">→</span></button>
+            <p class="privacy-note">所有遊戲內容於裝置上執行，不需要登入，也不會記錄個案資料。</p>
+          </section>
+
+          <aside class="aside-card" aria-labelledby="preview-title">
+            <div class="aside-top"><span class="mini-tag">玩法預覽</span><span class="tiny-stars" aria-hidden="true">✧ ✦ ✧</span></div>
+            <h2 id="preview-title">看看會遇到誰</h2>
+            <div id="preview-icons" class="preview-icons" aria-label="萬聖節圖案範例"></div>
+            <div class="preview-divider"></div>
+            <h3>帶領者小提醒</h3>
+            <ol class="tips-list">
+              <li>先請個案<strong>看目標、說名稱</strong>，再開始點選。</li>
+              <li>注意力下降時，可使用提示或暫停，不需要催促。</li>
+              <li>視個案狀況，每回合約 <strong>3–8 分鐘</strong>；可彈性縮短。</li>
+            </ol>
+            <div class="calm-note"><span aria-hidden="true">♡</span><p>圖案採溫和可愛風格，沒有恐怖音效、閃爍或失敗處罰。</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen is-hidden" aria-labelledby="game-heading">
+        <div class="game-toolbar">
+          <button type="button" id="back-button" class="text-button"><span aria-hidden="true">←</span> 返回設定</button>
+          <div class="toolbar-actions">
+            <button type="button" id="hint-button" class="soft-button">提示一個 <span aria-hidden="true">✧</span></button>
+            <button type="button" id="pause-button" class="soft-button">暫停</button>
+            <button type="button" id="new-button" class="soft-button">新的一回合</button>
+          </div>
+        </div>
+
+        <div class="game-heading-row">
+          <div>
+            <span id="game-mode-label" class="mini-tag">數量分級・初階</span>
+            <h1 id="game-heading">請找出下面的圖案</h1>
+            <p class="game-description">先看清楚目標，再從下方圖案中找出它們。</p>
+          </div>
+          <div class="progress-panel" aria-live="polite">
+            <span class="progress-label">已找到</span>
+            <strong id="progress-numbers">0 / 6</strong>
+            <div class="progress-track" role="progressbar" id="progress-bar" aria-label="尋找進度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <section class="targets-panel" aria-labelledby="targets-heading">
+          <div class="targets-heading-row"><h2 id="targets-heading">本回合要找這些</h2><span id="remaining-label" class="remaining-label">還有 6 個</span></div>
+          <div id="target-chips" class="target-chips"></div>
+        </section>
+
+        <div class="board-shell">
+          <div class="board-header"><span>請點選符合上方提示的圖案</span><span id="board-size-label" class="board-size-label">圖案已打散排列</span></div>
+          <div class="board-container">
+            <div id="game-board" class="game-board" role="group" aria-label="尋找萬聖節物品遊戲區"></div>
+            <div id="pause-overlay" class="board-overlay is-hidden" role="status"><div class="overlay-inner"><span class="overlay-symbol" aria-hidden="true">Ⅱ</span><h2>活動暫停中</h2><p>想繼續時，再按一次開始。</p><button type="button" id="resume-button" class="primary-button">繼續活動</button></div></div>
+            <div id="complete-overlay" class="board-overlay is-hidden" role="status"><div class="overlay-inner"><div class="finish-symbol" aria-hidden="true">✦</div><h2>這一回合完成了！</h2><p id="complete-text">你找到全部目標圖案。</p><div class="finish-actions"><button type="button" id="again-button" class="primary-button">再玩一回合</button><button type="button" id="complete-back-button" class="outline-button">調整難度</button></div></div></div>
+          </div>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">每找到一個，圖案就會留下小勾勾。可以依自己的速度進行。</p>
+        <footer class="game-footer"><span>安靜、沒有倒數，照自己的節奏就好。</span><span>給治療師：可口語提示「先看上方，再找相同的圖案」。</span></footer>
+      </section>
+    </main>
+    <footer class="site-footer">HALLOWEEN FIND & FOCUS <span aria-hidden="true">·</span> 無廣告、無外部資料傳送</footer>
+  </div>
+  <script src="game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eff5f0">
+<meta name="description" content="適合團體帶領的三合一認知遊戲：找共同圖案、記憶翻翻牌與積木堆疊記憶。無須連網。">
+<title>一起玩記憶｜三合一認知遊戲樂園</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app-shell" id="app">
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦<span>✦</span></div>
+      <div><div class="eyebrow">團體活動・認知遊戲樂園</div><h1>一起玩記憶 <span class="heading-suffix">三合一</span></h1></div>
+    </div>
+    <div class="header-tools">
+      <span class="soft-pill desktop-only">約 20 人 · 4 組合作</span>
+      <button type="button" class="btn btn-soft" id="guideOpen">☰　帶領說明</button>
+      <button type="button" class="btn btn-soft" id="projectorBtn" aria-pressed="false">⛶　投影模式</button>
+    </div>
+  </header>
+  <section class="welcome-bar">
+    <div><strong>三種活動，一起完成任務。</strong><span> 找相同 → 記位置 → 看積木變化；不淘汰、不扣分，由主持人掌握節奏。</span></div>
+    <div class="session-clock" aria-label="團體計時"><span>團體時間</span><strong id="timerDisplay">00:00</strong><button type="button" id="timerToggle" class="mini-btn">▶ 開始</button><button type="button" id="timerReset" class="mini-btn quiet" title="計時歸零">↺</button></div>
+  </section>
+  <nav class="stage-nav" aria-label="切換遊戲關卡">
+    <button type="button" class="stage-tab is-active" id="tab-spot" data-game="spot" aria-current="step"><span class="stage-numeral">01</span><span class="stage-icon">🔎</span><span class="tab-label">找共同圖案<small>嗒寶概念・視覺搜尋</small></span><span class="stage-progress" id="tab-progress-spot">第 1 關</span></button>
+    <button type="button" class="stage-tab" id="tab-memory" data-game="memory"><span class="stage-numeral">02</span><span class="stage-icon">🃏</span><span class="tab-label">記憶翻翻牌<small>圖卡位置・短期記憶</small></span><span class="stage-progress" id="tab-progress-memory">第 2 關</span></button>
+    <button type="button" class="stage-tab" id="tab-block" data-game="block"><span class="stage-numeral">03</span><span class="stage-icon">🧱</span><span class="tab-label">堆疊積木記憶<small>顏色位置・找出改變</small></span><span class="stage-progress" id="tab-progress-block">第 3 關</span></button>
+  </nav>
+  <div class="main-layout">
+    <main class="game-surface panel" id="gameSurface">
+      <div class="game-heading">
+        <div><div class="section-eyebrow" id="gameEyebrow">第一關 · 看一看</div><h2 id="gameTitle">兩張卡，找出一樣的圖案！</h2><p class="game-instruction" id="gameInstruction">請觀察兩張圖卡，再點選相同圖案。</p></div>
+        <div class="stage-counter"><span id="progressName">已完成</span><strong id="progressValue">0 / 5</strong></div>
+      </div>
+      <div class="status-banner" id="status" role="status" aria-live="polite"><span aria-hidden="true">✦</span><span id="statusText">先從兩張圖卡開始，請大家一起找相同的物品。</span></div>
+      <div class="game-stage" id="gameStage" aria-label="遊戲畫面"></div>
+      <div class="stage-actions" id="stageActions"></div>
+      <div class="helper-line" id="helperLine">主持人可念出物品名稱，邀請病友指認圖案。</div>
+      <div class="bottom-switch"><button class="btn btn-soft" type="button" id="restartGame">↺　重新出本關題目</button><button class="btn btn-primary" type="button" id="nextGame">下一關：記憶翻翻牌　→</button></div>
+    </main>
+    <aside class="sidebar" id="sidebar">
+      <section class="panel sidebar-panel">
+        <div class="panel-head"><h2>👥　團體控制</h2><span class="side-tag">主持人</span></div>
+        <label class="form-label" for="teamMode">參與方式</label>
+        <select id="teamMode"><option value="teams">4 組輪流（每組約 5 人）</option><option value="together">全體合作（不分組）</option></select>
+        <div class="current-team" id="currentTeam">現在輪到　<strong>第 1 組</strong></div>
+        <div class="team-grid" id="teams"></div>
+        <button type="button" class="btn btn-outline full" id="nextTeam">↪　主持人手動換下一組</button>
+        <div class="gentle-note">每次答題後可換組，也可以先請其他組給線索。錯誤不扣分。</div>
+      </section>
+      <section class="panel sidebar-panel">
+        <div class="panel-head"><h2>⚙️　分級與設定</h2><span class="side-tag">可隨時調整</span></div>
+        <label class="form-label" for="levelPreset">認知負荷建議</label>
+        <select id="levelPreset"><option value="guided">引導型・容易辨識（建議先使用）</option><option value="standard">標準型・少量記憶</option><option value="advanced">挑戰型・團體合作</option></select>
+        <p class="form-caption">分級只是活動負荷建議，不等於正式 Allen 層級評估。</p>
+        <div id="spotSettings" class="game-settings">
+          <label class="form-label" for="spotSize">每張卡的圖案數量</label>
+          <select id="spotSize"><option value="2">3 個圖案・入門</option><option value="3">4 個圖案・標準</option><option value="5">6 個圖案・挑戰</option></select>
+          <label class="form-label" for="spotRounds">要完成幾題</label>
+          <select id="spotRounds"><option value="3">3 題</option><option value="5" selected>5 題</option><option value="8">8 題</option></select>
+        </div>
+        <div id="memorySettings" class="game-settings hidden">
+          <label class="form-label" for="memorySize">翻牌盤面</label>
+          <select id="memorySize"><option value="2x2">2 × 2（2 對）</option><option value="2x3" selected>2 × 3（3 對）</option><option value="3x4">3 × 4（6 對）</option><option value="4x4">4 × 4（8 對）</option><option value="5x5">5 × 5（12 對＋自由格）</option><option value="6x6">6 × 6（18 對）</option></select>
+          <label class="form-label" for="memorySupport">協助方式</label>
+          <select id="memorySupport"><option value="covered" selected>翻牌記憶（蓋牌）</option><option value="visible">看圖配對（所有牌可見）</option></select>
+          <label class="form-label" for="memoryPreview">開始前觀察</label>
+          <select id="memoryPreview"><option value="0">不預覽</option><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="15">15 秒</option></select>
+          <label class="form-label" for="memoryMismatch">翻錯後蓋牌</label>
+          <select id="memoryMismatch"><option value="manual" selected>手動蓋牌</option><option value="3">3 秒後</option><option value="5">5 秒後</option></select>
+          <label class="check-line"><input id="memoryLabels" type="checkbox" checked> 顯示圖案中文名稱</label>
+          <label class="form-label" for="memoryTheme">圖卡主題</label>
+          <select id="memoryTheme"><option value="daily">生活用品</option><option value="food">食物水果</option><option value="nature">自然動物</option><option value="mixed">綜合圖案</option></select>
+        </div>
+        <div id="blockSettings" class="game-settings hidden">
+          <label class="form-label" for="blockCount">積木柱數量</label>
+          <select id="blockCount"><option value="3">3 柱・容易</option><option value="4" selected>4 柱・標準</option><option value="5">5 柱・挑戰</option></select>
+          <label class="form-label" for="blockMode">比對方式</label>
+          <select id="blockMode"><option value="compare">同時對照前後（簡單）</option><option value="recall">先記住，再遮住找變化</option></select>
+          <label class="form-label" for="blockRounds">要完成幾題</label>
+          <select id="blockRounds"><option value="3">3 題</option><option value="4" selected>4 題</option><option value="6">6 題</option></select>
+          <label class="form-label" for="blockObserve">觀察倒數</label>
+          <select id="blockObserve"><option value="0">不限時間，手動遮蔽</option><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="15">15 秒</option></select>
+        </div>
+        <button type="button" class="btn btn-secondary full" id="applySettings">✓　套用設定並重出本關</button>
+        <p class="form-caption">切換遊戲會保留各關進度；套用設定只重新產生當前關卡。</p>
+      </section>
+      <section class="panel sidebar-panel quick-tips">
+        <h2>💡　帶領提醒</h2>
+        <p id="facilitatorTip">一次說一個指令；先示範「兩張都有的圖案」，再請病友指出答案。</p>
+        <p>投影操作建議使用電腦，由主持人點選病友所說的答案；不要求每人搶答。</p>
+      </section>
+    </aside>
+  </div>
+  <section class="panel session-plan" id="sessionPlan">
+    <div class="plan-head"><div><div class="section-eyebrow">建議帶領流程</div><h2>60 分鐘團體節奏</h2></div><span id="currentSegment">開始計時後，顯示目前階段</span></div>
+    <div class="plan-grid" id="planGrid"></div>
+  </section>
+  <footer>為急性病房團體設計的活動工具｜採用原創符號配對玩法與簡化積木視覺模型｜不蒐集病友資料，可離線操作</footer>
+</div>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-inner"><div class="dialog-heading"><h2 id="guideTitle">主持人快速帶領說明</h2><button class="close-icon" id="guideClose" aria-label="關閉說明" type="button">×</button></div><div class="guide-content"><h3>活動定位</h3><p>本網站整合「兩卡找共同圖案」「記憶翻翻牌」「堆疊積木找變化」，供約 20 人分四組使用；可單獨玩任何一關，不需要全部完成。</p><h3>關卡操作</h3><ol><li><strong>找共同圖案：</strong>兩張圖卡必定恰好有一個共同圖案。由主持人點選相同圖案，答對後按下一題。</li><li><strong>記憶翻翻牌：</strong>先觀察（可選），翻開兩張相同即配對成功。錯誤時可手動或自動蓋牌。5×5 中央自由格不參與配對。</li><li><strong>堆疊積木：</strong>比較前後畫面或先看原圖、遮住、再看變化後的畫面。請點選改變的「第幾柱」。頂部積木會遮住部分下層積木。</li></ol><h3>建議分級</h3><p>引導型：較少圖案、2×2 翻牌、三柱積木＋同時對照；標準型：4 圖、2×3、四柱＋短暫記憶；挑戰型：6 圖、3×4、五柱。5×5、6×6 建議留給能共同合作的團體。</p><h3>帶領重點</h3><p>每段活動建議約 10–15 分鐘，穿插休息。降低速度、減少語言量、給示範或提示；不使用倒數施壓或淘汰機制。病友情緒不穩或過度疲憊時可暫停、退出或改做觀察角色。請依個別病友當日臨床狀態與病房安全規範調整。</p><h3>其他</h3><p>畫面及遊戲計分只用於團體互動，不等於認知評估結果；本工具不儲存任何病友姓名或病歷。可直接部署到 Netlify，也可離線開啟 index.html。</p></div><button class="btn btn-primary full" id="guideOkay" type="button">了解，開始帶領</button></div></dialog>
+</body>
+</html>

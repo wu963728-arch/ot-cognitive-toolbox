@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8f4">
+  <meta name="description" content="生活接接樂：適合團體操作的物品辨識與視動協調練習遊戲。">
+  <title>生活接接樂｜認知團體互動遊戲</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand"><div class="brand-icon" aria-hidden="true">🧺</div><div><div class="brand-title">生活接接樂 <span class="brand-star">✦</span></div><div class="brand-subtitle">職能治療團體 · 視動協調 × 選擇性注意力</div></div></div>
+      <div class="header-actions"><span class="offline-pill"><span class="green-dot"></span> 免安裝 · 無須登入</span><button id="helpButton" class="header-button" type="button">玩法說明</button></div>
+    </header>
+
+    <main class="layout">
+      <section class="play-area" aria-label="遊戲區">
+        <div class="game-head"><div><div class="eyebrow">CATCH &amp; LEARN</div><h1>把喜歡的東西接起來！</h1><p>左右移動小幫手，接住生活用品、食物、點心和水果。</p></div><span id="gameStatus" class="status-label">準備開始</span></div>
+        <div class="hud" aria-live="polite"><div class="hud-box"><span>剩餘時間</span><strong id="timeText">85<small> 秒</small></strong></div><div class="hud-box"><span>目前分數</span><strong id="scoreText">0<small> 分</small></strong></div><div class="hud-box"><span>成功接住</span><strong id="caughtText">0<small> 個</small></strong></div><div class="hud-box"><span>炸彈投放</span><strong id="bombText">0 / 0</strong></div></div>
+        <div id="stageWrap" class="stage-wrap">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="移動下方人物接住從上方落下的物品；炸彈會扣分。請使用左右方向鍵、下方按鈕或滑鼠觸控。" tabindex="0"></canvas>
+          <div id="stageOverlay" class="stage-overlay"><div class="stage-overlay-card"><div class="overlay-art">🧺 ✨ 🍎</div><h2>準備好接東西了嗎？</h2><p>移動角色，接住掉下來的物品！<br>看見 💣 就記得避開它。</p><button type="button" class="primary-button overlay-start" id="overlayStart">開始遊戲 <span>→</span></button><div class="overlay-foot">可以按 ← → 或 A / D，也可以用滑鼠或手指移動</div></div></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
+        <div class="controls-bar"><div class="move-controls"><button type="button" id="leftButton" class="move-button" aria-label="向左移動">← <span>向左</span></button><button type="button" id="rightButton" class="move-button" aria-label="向右移動"><span>向右</span> →</button></div><div class="action-controls"><button id="pauseButton" class="utility-button" type="button" disabled>⏸ 暫停</button><button id="restartButton" class="utility-button" type="button">↻ 重新開始</button><button id="fullScreenButton" class="utility-button" type="button">⛶ 全螢幕</button></div></div>
+        <div class="under-stage"><span><span class="dot dot-blue"></span> 一般物品 ＋10 分</span><span><span class="dot dot-orange"></span> 炸彈 💣 −20 分（最低 0 分）</span><span><span class="dot dot-purple"></span> 漏接一般物品不扣分</span></div>
+      </section>
+
+      <aside class="sidebar" aria-label="帶領者設定區">
+        <div class="panel top-panel"><div class="section-heading"><div><div class="eyebrow">FACILITATOR SETTINGS</div><h2>帶領者設定</h2></div><span class="tiny-icon">⚙️</span></div><p class="panel-hint">先選擇難度，再按「開始遊戲」。遊戲中變更設定需重新開始。</p>
+          <div class="field-title">01　選擇遊戲難度</div>
+          <div class="level-grid" id="levels" role="group" aria-label="五級難度">
+            <button type="button" class="level-card selected" data-level="0" aria-pressed="true"><span class="level-icon">🌱</span><strong>入門</strong><small>85 秒</small></button>
+            <button type="button" class="level-card" data-level="1" aria-pressed="false"><span class="level-icon">🌼</span><strong>基礎</strong><small>70 秒</small></button>
+            <button type="button" class="level-card" data-level="2" aria-pressed="false"><span class="level-icon">🌻</span><strong>初階</strong><small>60 秒</small></button>
+            <button type="button" class="level-card" data-level="3" aria-pressed="false"><span class="level-icon">⭐</span><strong>進階</strong><small>50 秒</small></button>
+            <button type="button" class="level-card" data-level="4" aria-pressed="false"><span class="level-icon">🚀</span><strong>高階</strong><small>35 秒</small></button>
+          </div>
+          <div class="preset-summary"><div><span>落下速度</span><strong id="speedLabel">慢速 · 115 px/秒</strong></div><div><span>遊戲時間</span><strong id="durationLabel">85 秒</strong></div><div><span>炸彈數量</span><strong id="bombLabel">0 顆</strong></div></div>
+          <div class="field-title divider-title">02　掉落物品種類</div>
+          <label class="form-field"><span class="sr-only">選擇物品種類</span><select id="categorySelect"><option value="all">🌈 全部混合（生活用品、食物、點心、球類、水果）</option><option value="daily">🧸 生活用品</option><option value="food">🍱 食物</option><option value="snack">🍪 點心</option><option value="ball">⚽ 球類</option><option value="fruit">🍎 水果</option></select></label>
+          <div class="field-title divider-title">03　個別化輔助</div>
+          <label class="toggle-row"><span class="toggle-copy"><strong>大接物籃</strong><small>增加接物範圍，適合先建立成功經驗</small></span><input id="wideBasket" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle-row"><span class="toggle-copy"><strong>落點提示</strong><small>物品下方顯示淡色虛線引導</small></span><input id="guideLines" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle-row"><span class="toggle-copy"><strong>音效</strong><small>預設關閉，可依環境需要開啟</small></span><input id="soundToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+          <div class="field-title divider-title">04　活動紀錄方式</div>
+          <label class="form-field"><span>遊戲組別（不輸入個案姓名）</span><select id="teamSelect"><option value="全體合作">全體合作</option><option value="A組">A 組</option><option value="B組">B 組</option><option value="個別練習">個別練習</option></select></label>
+          <button type="button" id="startButton" class="primary-button start-main">▶ 開始遊戲</button>
+        </div>
+        <div class="panel coach-panel"><div class="coach-title">💡 臨床帶領小提醒</div><p id="coachNote">先示範「左、右、接住」三個步驟。可先讓個案練習按左右鍵，接物成功就立即口頭鼓勵。</p></div>
+      </aside>
+    </main>
+
+    <section class="bottom-layout" aria-label="成績與團體引導"><div class="panel summary-panel"><div class="section-heading compact"><div><div class="eyebrow">SESSION SUMMARY</div><h2>這局的練習成果</h2></div><button type="button" id="exportButton" class="outline-button" disabled>↓ 匯出 CSV</button></div><div class="summary-stats"><div><span>接住物品</span><strong id="statCaught">—</strong></div><div><span>漏接物品</span><strong id="statMissed">—</strong></div><div><span>接到炸彈</span><strong id="statBombs">—</strong></div><div><span>接物成功率</span><strong id="statAccuracy">—</strong></div></div><p class="summary-note" id="summaryNote">完成一局後，這裡會顯示摘要。僅保留當前頁面紀錄，不上傳到網路。</p></div><div class="panel tips-panel"><div class="eyebrow">GROUP ACTIVITY</div><h2>10–15 分鐘團體帶領</h2><div class="mini-steps"><div><span>1</span><p><b>2 分鐘</b>　教師示範與全體口頭練習</p></div><div><span>2</span><p><b>6–9 分鐘</b>　分組輪流接物，其他人提示方向</p></div><div><span>3</span><p><b>2–3 分鐘</b>　分享日常情境與策略</p></div></div></div></section>
+    <footer class="site-footer">生活接接樂 · 原創、免安裝的單機網頁遊戲　|　遊戲成績不等於標準化認知評估　|　個案資料請匿名處理</footer>
+  </div>
+
+  <dialog id="resultsDialog" class="results-dialog"><div class="result-content"><div class="result-emoji" aria-hidden="true">🎉</div><div class="eyebrow">ROUND COMPLETE</div><h2>這一局完成了！</h2><p id="resultDescription">每一次嘗試都是練習。</p><div class="result-number"><strong id="resultScore">0</strong><span>分</span></div><div class="result-grid"><div>接住 <strong id="resultCaught">0</strong> 個</div><div>漏接 <strong id="resultMissed">0</strong> 個</div><div>炸彈 <strong id="resultBombs">0</strong> 顆</div></div><div class="result-actions"><button type="button" id="resultAgain" class="primary-button">再玩一次</button><button type="button" id="resultExport" class="outline-button">↓ 匯出 CSV</button><button type="button" id="resultClose" class="outline-button">回到設定</button></div></div></dialog>
+  <dialog id="helpDialog" class="help-dialog"><div class="help-content"><button type="button" id="closeHelp" class="dialog-close" aria-label="關閉說明">✕</button><div class="eyebrow">HOW TO PLAY</div><h2>玩法說明</h2><div class="help-row"><span class="help-emoji">↔️</span><div><strong>左右移動角色</strong><p>長按左右按鈕、使用鍵盤 ← → 或 A / D；也能在遊戲畫面用手指或滑鼠移動。</p></div></div><div class="help-row"><span class="help-emoji">🍎</span><div><strong>接住生活物品</strong><p>生活用品、食物、點心、球類、水果每接一個得 10 分，漏接不扣分。</p></div></div><div class="help-row"><span class="help-emoji">💣</span><div><strong>看到炸彈就避開</strong><p>接到炸彈扣 20 分，分數不低於 0。入門、基礎完全沒有炸彈。</p></div></div><div class="help-row"><span class="help-emoji">⏱️</span><div><strong>時間結束自動結算</strong><p>五級時間為 85、70、60、50、35 秒；較高難度增加落下速度與炸彈投放數量。</p></div></div><p class="help-bottom">若個案尚不理解「避開」，建議先使用入門或基礎，並開啟大接物籃與落點提示。帶領者可隨時暫停。</p></div></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

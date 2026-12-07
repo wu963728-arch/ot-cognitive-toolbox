@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10263c">
+  <meta name="description" content="專為職能治療團體設計的紅綠燈 Go／No-Go 反應遊戲，提供團體觀察與輪流按鍵模式。">
+  <title>紅綠燈快反應 V1｜16 種動作團體遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-green"></span></div>
+      <div class="brand-name"><span class="eyebrow">認知團體 · 反應力訓練</span><h1>紅綠燈快反應 <span class="version">V1 · 動作擴充</span></h1></div>
+      <div class="header-pill"><span class="sparkle" aria-hidden="true">✦</span> 看見燈號，做對動作</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="settings card" aria-label="遊戲設定">
+        <div class="settings-heading"><div><span class="eyebrow">STEP 01</span><h2>治療師設定</h2></div><span class="settings-icon" aria-hidden="true">⚙</span></div>
+        <div class="field-group">
+          <div class="field-title">玩法模式</div>
+          <div class="mode-grid" role="group" aria-label="玩法模式">
+            <button type="button" class="mode-option active" data-mode="group" aria-pressed="true"><span class="mode-emoji" aria-hidden="true">🙌</span><strong>全體動作</strong><small>治療師觀察計分</small></button>
+            <button type="button" class="mode-option" data-mode="solo" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">👆</span><strong>輪流按鍵</strong><small>按空白鍵反應</small></button>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-title">燈號難度</div>
+          <div class="segmented" role="group" aria-label="燈號難度">
+            <button type="button" data-colors="2" class="selected" aria-pressed="true">基礎 · 紅綠</button>
+            <button type="button" data-colors="3" aria-pressed="false">進階 · 紅黃綠</button>
+          </div>
+        </div>
+        <div class="field-group motion-settings" id="motionSettings">
+          <label class="field-title" for="actionSetSelect">綠燈動作主題</label>
+          <select id="actionSetSelect">
+            <option value="basic" selected>基本手部動作（5 種）</option>
+            <option value="direction">左右辨識（6 種）</option>
+            <option value="daily">生活動作模仿（5 種）</option>
+            <option value="mixed">全部混合（16 種）</option>
+          </select>
+          <div class="motion-space"></div>
+          <div class="field-title">綠燈時如何指定動作？</div>
+          <div class="segmented" role="group" aria-label="動作變化方式">
+            <button type="button" data-motion="fixed" class="selected" aria-pressed="true">整局固定</button>
+            <button type="button" data-motion="random" aria-pressed="false">每次綠燈換動作</button>
+          </div>
+          <div class="motion-space"></div>
+          <label class="field-title" for="fixedActionSelect">固定使用的動作</label>
+          <select id="fixedActionSelect"></select>
+          <p class="motion-small-note" id="motionNote">建議先使用同一動作，熟悉後再切換。</p>
+          <div class="action-palette" id="actionPalette" aria-label="本組動作預覽"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-title" for="speedSelect">每題顯示時間</label>
+          <select id="speedSelect"><option value="5000">慢速 · 5 秒</option><option value="4000" selected>標準 · 4 秒</option><option value="3000">快速 · 3 秒</option><option value="2000">挑戰 · 2 秒</option></select>
+        </div>
+        <div class="field-group">
+          <label class="field-title" for="roundSelect">訓練回合數</label>
+          <select id="roundSelect"><option value="10" selected>10 回合 · 體驗版</option><option value="15">15 回合</option><option value="20">20 回合</option></select>
+        </div>
+        <div class="toggle-stack">
+          <label class="toggle-row"><span><strong>文字與動作提示</strong><small>顯示綠燈指令（隨機動作模式必顯示）</small></span><input id="hintToggle" type="checkbox" checked role="switch"><span class="toggle-ui" aria-hidden="true"></span></label>
+          <label class="toggle-row"><span><strong>柔和提示音</strong><small>預設關閉，適合安靜病房</small></span><input id="soundToggle" type="checkbox" role="switch"><span class="toggle-ui" aria-hidden="true"></span></label>
+        </div>
+        <div class="setup-note"><span aria-hidden="true">💡</span><p><strong>團體帶領建議</strong><span id="modeDescription">全體坐姿參與：綠燈拍手一次；紅燈不動。治療師觀察後按「全體做到」或「需要提示」。</span></p></div>
+      </aside>
+
+      <section class="play-column" aria-label="遊戲主畫面">
+        <div class="scorebar card">
+          <div class="score-item"><span>進度</span><strong id="roundDisplay">0 <i>/ 10</i></strong></div>
+          <div class="score-separator"></div>
+          <div class="score-item"><span id="scoreLabel">團體得分</span><strong id="scoreDisplay">0 <i>分</i></strong></div>
+          <div class="score-separator"></div>
+          <div class="score-item"><span id="outcomeLabel">成功 / 提示</span><strong id="outcomeDisplay">0 <i>/ 0</i></strong></div>
+          <div class="score-separator"></div>
+          <div class="score-item"><span>連續成功</span><strong id="streakDisplay">0 <i>次</i></strong></div>
+        </div>
+
+        <div class="game-stage card" id="gameStage" aria-label="紅綠燈遊戲區">
+          <div class="stage-texture" aria-hidden="true"></div>
+          <div class="stage-topline"><span class="stage-step"><span class="live-dot"></span><span id="stageStatus">READY · 準備開始</span></span><span class="stage-mode" id="stageMode">🙌 全體動作</span></div>
+          <div class="stage-center">
+            <div class="traffic-scene" aria-label="紅綠燈">
+              <div class="lamp-housing" id="lampHousing" role="img" aria-label="未亮燈">
+                <div class="lamp red" data-lamp="red"><span class="lamp-shine"></span></div>
+                <div class="lamp yellow" data-lamp="yellow"><span class="lamp-shine"></span></div>
+                <div class="lamp green" data-lamp="green"><span class="lamp-shine"></span></div>
+              </div>
+              <div class="pole" aria-hidden="true"></div>
+              <div class="pole-foot" aria-hidden="true"></div>
+            </div>
+            <div class="signal-copy" id="signalCopy" aria-live="polite" aria-atomic="true">
+              <div class="cue-kicker" id="cueKicker">準備好，一起來！</div>
+              <div class="cue-title" id="cueTitle">看燈號<br>做動作</div>
+              <div class="cue-sub" id="cueSub">綠燈做指定動作，紅燈保持不動</div>
+              <div class="cue-symbol" id="cueSymbol" aria-hidden="true">✦</div>
+            </div>
+          </div>
+          <div class="timer-wrap"><div class="timer-head"><span id="timerLabel">選好設定即可開始</span><strong id="timerValue">—</strong></div><div class="timer-track" role="progressbar" id="timerTrack" aria-label="本題剩餘時間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="timer-fill" id="timerFill"></div></div></div>
+          <div class="crosswalk" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="pause-overlay" id="pauseOverlay" hidden><span aria-hidden="true">⏸</span><strong>遊戲已暫停</strong><small>按「繼續」恢復目前回合</small></div>
+          <div class="finish-overlay" id="finishOverlay" hidden>
+            <span class="finish-star" aria-hidden="true">🏆</span>
+            <h2>本次挑戰完成！</h2>
+            <p id="finishSubtitle">很棒的團體合作！</p>
+            <div class="finish-stats"><div><strong id="finishScore">0</strong><small>總得分</small></div><div><strong id="finishAccuracy">0%</strong><small>正確率</small></div><div><strong id="finishCorrect">0 / 0</strong><small>成功 / 提示</small></div></div>
+            <p class="finish-details" id="finishDetails"></p>
+          </div>
+        </div>
+
+        <div class="interaction card" aria-label="遊戲操作">
+          <div class="game-actions"><button id="startBtn" type="button" class="primary-btn"><span aria-hidden="true">▶</span><span id="startBtnLabel">開始挑戰</span></button><button id="pauseBtn" type="button" class="secondary-btn" disabled>⏸ 暫停</button><button id="endBtn" type="button" class="secondary-btn" disabled>■ 結束</button></div>
+          <div class="response-area" id="responseArea">
+            <div class="response-heading"><span class="eyebrow">STEP 02</span><strong id="responseTitle">請選擇模式並開始</strong></div>
+            <p id="responseHelp">團體模式：綠燈做指定動作；紅燈／黃燈不動，治療師紀錄結果。</p>
+            <div class="group-buttons" id="groupButtons"><button class="judge-btn judge-good" id="correctBtn" type="button" disabled><span aria-hidden="true">✓</span> 全體做到 <kbd>1</kbd></button><button class="judge-btn judge-help" id="promptBtn" type="button" disabled><span aria-hidden="true">○</span> 需要提示 <kbd>2</kbd></button></div>
+            <div class="solo-buttons" id="soloButtons" hidden><button type="button" class="reaction-btn" id="reactBtn" disabled>我按到了！<small>按空白鍵 SPACE</small></button></div>
+          </div>
+          <div class="control-footer"><span>快捷鍵：<kbd>1</kbd> 成功　<kbd>2</kbd> 提示　<kbd>空白鍵</kbd> 反應　<kbd>P</kbd> 暫停</span><div><button type="button" class="text-btn" id="skipBtn" hidden>下一題 ↗</button><button type="button" class="text-btn export-btn" id="exportBtn" disabled>↓ 匯出 CSV</button></div></div>
+        </div>
+        <div class="disclaimer">團體模式由帶領者觀察計分，網頁不會自動偵測參與者的動作。此遊戲不是標準化反應時間或認知測驗。動作以坐姿、安全、舒適且可替代為原則。</div>
+      </section>
+    </main>
+    <footer class="site-footer">RED LIGHT · GREEN LIGHT <span>16 種坐姿動作 · 五種控制與計分方式</span></footer>
+  </div>
+</body>
+</html>

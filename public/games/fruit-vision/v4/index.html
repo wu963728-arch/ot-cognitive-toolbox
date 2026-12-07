@@ -1,0 +1,93 @@
+<!doctype html>
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#101d2b" name="theme-color"/>
+<meta content="職能治療視覺搜尋與反應訓練：可調整患側方向、遊戲速度、視覺提示與操作方式的切水果遊戲。" name="description"/>
+<title>水果視野掃描｜職能治療互動訓練（Netlify 線上修正版 v4）</title>
+
+<link href="./styles-v4.css?v=4.1" rel="stylesheet"/></head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<div aria-hidden="true" class="brand-mark">✳</div>
+<div class="brand-copy"><span class="eyebrow">OT · REHAB PLAY LAB</span><strong>水果視野掃描 v4</strong></div>
+<span class="topbar-note">部署修正版 v4 · 視覺搜尋 × 空間注意 × 手眼協調</span>
+</header>
+<main class="app-layout">
+<aside aria-label="訓練設定" class="settings-panel">
+<div class="panel-heading"><div><span class="eyebrow accent">01 / TRAINING SETUP</span><h2>訓練設定</h2></div><span class="pill">治療師端</span></div>
+<p class="panel-lead">五級飛行速度精準分級。新手與基礎不出現障礙；初階以上可混入炸彈或禁切水果。</p>
+<div class="form-group"><label for="focus">刺激出現區域</label>
+<select id="focus"><option value="all">全畫面（左右均衡）</option><option value="left">偏向螢幕左側（70%）</option><option value="right">偏向螢幕右側（70%）</option><option value="alternate">左右交替（輪流搜尋）</option></select>
+<small>左／右是「病人所看到的螢幕」方向。</small>
+</div>
+<div class="form-group"><label for="difficulty">難度</label>
+<select id="difficulty">
+<option value="novice">1｜新手 — 4.5 秒</option>
+<option value="basic">2｜基礎 — 3.8 秒</option>
+<option value="beginner">3｜初階 — 3.3 秒</option>
+<option value="advanced">4｜進階 — 2.5 秒</option>
+<option value="expert">5｜高階 — 2.0 秒</option>
+</select>
+<small id="flightCaption">每顆水果從飛入到飛出畫面的時間：4.5 秒。</small>
+</div>
+<div class="form-row">
+<div class="form-group"><label for="duration">回合時間</label><select id="duration"><option value="30">30 秒</option><option selected="" value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
+<div class="form-group"><label for="inputMode">操作方式</label><select id="inputMode"><option value="swipe">滑動切水果</option><option value="tap">點擊水果</option></select></div>
+</div>
+<div class="form-group"><label for="cue">視覺引導</label><select id="cue"><option value="none">無提示（自主搜尋）</option><option selected="" value="edge">側邊定位線（輕提示）</option><option value="arrow">方向箭頭＋側邊線（強提示）</option></select></div>
+<div class="form-row">
+<label class="check-row"><input disabled="" id="bombs" type="checkbox"/><span>炸彈（初階以上）</span></label>
+<label class="check-row"><input disabled="" id="forbidden" type="checkbox"/><span>禁切水果（初階以上）</span></label>
+<label class="check-row"><input checked="" id="combo" type="checkbox"/><span>啟用連擊加分</span></label>
+<label class="check-row"><input id="sound" type="checkbox"/><span>柔和音效</span></label>
+<label class="check-row"><input checked="" id="contrast" type="checkbox"/><span>高對比目標外框</span></label>
+</div>
+<div class="hint-card"><span aria-hidden="true" class="hint-icon">◎</span><div><strong>臨床小提醒</strong><p>視野缺損與單側忽略不同；遊戲適合作為「搜尋／補償策略」練習，不能以分數診斷或證明視野恢復。</p></div></div>
+<div class="setting-footer">所有難度時間指單顆物件從畫面下緣進入、再離開畫面的完整飛行週期。調整設定後，按「開始新回合」才套用。</div>
+</aside>
+<section aria-label="切水果訓練遊戲" class="main-panel">
+<div class="main-heading"><div><span class="eyebrow accent">02 / INTERACTIVE EXERCISE</span><h1>找到水果，滑動切開！</h1><p>先看見目標，再移動手指或滑鼠。可依患側方向與操作能力分級，強化視覺搜尋與空間注意。</p></div>
+<button aria-label="切換遊戲全螢幕" class="ghost-btn" id="fullscreen" type="button">⛶ <span>投影 / 全螢幕</span></button></div>
+<div class="game-box" id="gameBox">
+<div aria-label="遊戲狀態" class="hud"><div class="hud-stat"><span>得分 SCORE</span><strong id="score">0</strong></div><div class="hud-stat"><span>剩餘時間</span><strong><span id="timer">60</span><em>秒</em></strong></div><div class="hud-stat"><span>連擊 COMBO</span><strong id="comboValue">0</strong></div></div>
+<div class="game-canvas-wrap" id="gameCanvasWrap">
+<canvas aria-label="水果會從下方飛起，滑動或點擊切中水果。" id="gameCanvas"></canvas>
+<div class="game-overlay" id="overlay">
+<div aria-hidden="true" class="overlay-symbol" id="overlaySymbol">🍊</div>
+<span class="overlay-kicker" id="overlayKicker">READY TO PLAY</span>
+<h2 id="overlayTitle">準備好，找水果！</h2>
+<p id="overlayDescription">水果會從下方飛起再落下。滑動或點擊切中水果；看到「炸彈」或「禁切」要避開。</p>
+<button class="primary-btn" id="overlayAction" type="button">開始遊戲 <span aria-hidden="true">→</span></button>
+<div class="result-summary" hidden="" id="resultSummary"></div>
+</div>
+</div>
+<div class="game-bottom"><span aria-live="polite" id="gameMessage">正在載入 v4 遊戲程式…若無法開始，畫面會顯示錯誤提示。</span><span class="game-bottom-status"><i id="statusDot"></i><span id="statusText">尚未開始</span></span></div>
+</div>
+<div class="action-bar"><button class="primary-btn start-control" id="startBtn" type="button">▶ 開始新回合</button><button class="secondary-btn" disabled="" id="pauseBtn" type="button">Ⅱ 暫停</button><button class="secondary-btn" disabled="" id="exportBtn" type="button">⇩ 匯出本局 CSV</button></div>
+<div class="instructions"><div><strong>滑動／Combo</strong><span>用滑鼠或手指劃過水果；同一刀或 0.9 秒內連切可加分。</span></div><div><strong>點擊／單側訓練</strong><span>點擊即切中；可用左側、右側、左右交替與提示，降低動作門檻。</span></div><div><strong>安全／操作</strong><span>避免快速大幅度上肢動作；可按空白鍵暫停。設定與結果不傳送至伺服器。</span></div></div>
+</section>
+<aside aria-label="訓練表現" class="stats-panel">
+<div class="panel-heading"><div><span class="eyebrow accent">03 / SESSION INSIGHTS</span><h2>本局表現</h2></div></div>
+<p class="panel-lead">依水果「出現位置」記錄，觀察左右空間的搜尋差異。</p>
+<div class="quick-stats"><div><span>切中水果</span><strong id="hitCount">0</strong></div><div><span>未切中</span><strong id="missCount">0</strong></div></div>
+<div class="metric-heading"><strong>分區命中率</strong><span>已切中 / 已結算</span></div>
+<div class="zone-stat" data-zone="left"><div class="zone-stat-top"><strong><span class="zone-symbol">←</span> 螢幕左側</strong><span id="leftRatio">—</span></div><div class="progress"><div id="leftProgress"></div></div><small id="leftDetail">0 / 0 顆</small></div>
+<div class="zone-stat" data-zone="center"><div class="zone-stat-top"><strong><span class="zone-symbol">•</span> 螢幕中央</strong><span id="centerRatio">—</span></div><div class="progress"><div id="centerProgress"></div></div><small id="centerDetail">0 / 0 顆</small></div>
+<div class="zone-stat" data-zone="right"><div class="zone-stat-top"><strong><span class="zone-symbol">→</span> 螢幕右側</strong><span id="rightRatio">—</span></div><div class="progress"><div id="rightProgress"></div></div><small id="rightDetail">0 / 0 顆</small></div>
+<div class="detail-stats"><div><span>整體命中率</span><strong id="accuracy">—</strong></div><div><span>平均出現至切中</span><strong id="latency">—</strong></div><div><span>誤切炸彈</span><strong id="bombCount">0</strong></div><div><span>誤切禁切水果</span><strong id="forbiddenCount">0</strong></div><div><span>最高連擊</span><strong id="bestCombo">0</strong></div></div>
+<div class="clinical-footnote"><strong>如何解讀？</strong><p>命中率以已切中與已消失的普通水果計算，未結算的水果不納入；「出現到切中」不是標準化反應時間。操作方式、視覺狀態及動作能力都會影響結果。請勿以遊戲分數診斷或推論視野恢復。</p></div>
+</aside>
+</main>
+<footer class="app-footer">OT Rehab Play Lab · 離線可玩、不需登入、不收集姓名或醫療資料 · 非標準化診斷工具 <span>建議由治療師陪同，依疲勞與安全狀態調整。</span></footer>
+</div>
+
+
+<noscript><div style="margin:10px;padding:14px;border:2px solid #b33;background:#fff2f0">此遊戲需要 JavaScript，請在瀏覽器開啟 JavaScript 功能。</div></noscript>
+<script defer="" src="./boot-v4.js?v=4.1"></script><script data-fruit-app="v4" defer="" src="./game-v4.js?v=4.1"></script></body>
+</html>
+

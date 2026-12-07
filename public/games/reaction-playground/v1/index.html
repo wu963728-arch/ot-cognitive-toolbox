@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8ff">
+  <meta name="description" content="反應力遊樂園：適合治療師引導的三種原創視動與注意力練習網頁遊戲。">
+  <title>反應力遊樂園｜OT 團體遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-bubble" aria-hidden="true">🎈</span><div><div class="eyebrow">OT REACTION PLAYGROUND</div><h1>反應力遊樂園</h1></div></div>
+      <div class="topbar-note">一鍵開始・即時回饋・五級難度</div>
+    </header>
+    <main class="layout">
+      <aside class="settings card" aria-label="治療師遊戲設定">
+        <div class="section-caption">選擇遊戲</div>
+        <div class="mode-picker" role="group" aria-label="遊戲種類">
+          <button class="mode-btn active" data-mode="balloon" aria-pressed="true"><span>🎈</span><b>氣球拍拍樂</b><small>找目標・點氣球</small></button>
+          <button class="mode-btn" data-mode="traffic" aria-pressed="false"><span>🚦</span><b>紅綠燈快反應</b><small>綠燈按・紅燈停</small></button>
+          <button class="mode-btn" data-mode="penguin" aria-pressed="false"><span>🐧</span><b>企鵝跳冰塊</b><small>抓時機・跳冰塊</small></button>
+        </div>
+        <div class="setting-block">
+          <label class="setting-title" for="levelSelect">活動難度 <span class="help">入門 → 高階</span></label>
+          <select id="levelSelect">
+            <option value="1">🌱 入門</option>
+            <option value="2">🌼 基礎</option>
+            <option value="3">🌻 初階</option>
+            <option value="4">⭐ 進階</option>
+            <option value="5">🚀 高階</option>
+          </select>
+          <div id="levelHint" class="hint">慢速、目標大、減少干擾</div>
+        </div>
+        <div class="setting-block">
+          <label class="setting-title" for="durationSelect">單局練習時間</label>
+          <select id="durationSelect">
+            <option value="60">1 分鐘（試玩）</option>
+            <option value="120" selected>2 分鐘</option>
+            <option value="180">3 分鐘</option>
+            <option value="0">不限時間</option>
+          </select>
+        </div>
+        <div class="setting-block settings-switches">
+          <label class="checkline"><input id="gentleToggle" type="checkbox" checked> <span>安心練習：失誤不扣分</span></label>
+          <label class="checkline"><input id="largeToggle" type="checkbox" checked> <span>大型目標：方便觸控</span></label>
+          <label class="checkline"><input id="soundToggle" type="checkbox"> <span>柔和提示音（預設關閉）</span></label>
+        </div>
+        <div class="primary-actions">
+          <button id="startBtn" class="btn primary">▶ 開始遊戲</button>
+          <div class="side-actions"><button id="pauseBtn" class="btn secondary" disabled>Ⅱ 暫停</button><button id="resetBtn" class="btn secondary">↺ 重新開始</button></div>
+          <button id="exportBtn" class="btn outline">↓ 匯出匿名成績 CSV</button>
+        </div>
+        <div class="privacy-note">🔒 不需登入、無資料上傳；成績僅留在目前頁面，重新整理即清空。</div>
+      </aside>
+
+      <section class="play-column" aria-label="遊戲區域">
+        <div class="scorebar card">
+          <div class="stat"><span>本局得分</span><strong id="scoreStat">0</strong></div>
+          <div class="stat"><span>成功</span><strong id="successStat">0</strong></div>
+          <div class="stat"><span>失誤</span><strong id="missStat">0</strong></div>
+          <div class="stat"><span>剩餘時間</span><strong id="timeStat">02:00</strong></div>
+        </div>
+        <div class="game-card card">
+          <div class="game-heading"><div><p id="gameKicker" class="game-kicker">VISUAL ATTENTION</p><h2 id="gameTitle">氣球拍拍樂</h2></div><div id="gameStatus" class="status-pill">準備開始</div></div>
+          <p id="taskLine" class="task-line">看見氣球就點擊，成功拍到即可得分！</p>
+          <div id="stage" class="stage" data-mode="balloon" aria-label="遊戲畫面">
+            <div class="stage-deco deco-1"></div><div class="stage-deco deco-2"></div>
+            <div id="balloonScene" class="scene balloon-scene"><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div id="balloonLayer" class="balloon-layer"></div><div class="grass">🌷 <span>🌱　 🌿　 🌼　 🌱</span> 🌷</div></div>
+            <div id="trafficScene" class="scene traffic-scene" hidden>
+              <div class="traffic-sign" id="trafficSign"><div class="bulb bulb-red"></div><div class="bulb bulb-yellow"></div><div class="bulb bulb-green"></div></div>
+              <div id="trafficWord" class="traffic-word">準備好了嗎？</div><div id="trafficHelp" class="traffic-help">看到綠燈才按「我看到了」</div>
+            </div>
+            <div id="penguinScene" class="scene penguin-scene" hidden>
+              <div class="mountains">❄️　　☁️　　❄️</div>
+              <div id="iceZone" class="ice-zone"><span>最佳時機</span></div>
+              <div id="iceMover" class="ice-mover"><span>🧊</span></div>
+              <div class="penguin-home"><span id="penguinBody">🐧</span><span class="penguin-base">🧊 🧊 🧊</span></div>
+              <div class="wave wave-a"></div><div class="wave wave-b"></div>
+            </div>
+            <div id="stageToast" class="stage-toast" aria-live="polite"></div>
+            <div id="overlay" class="overlay"><div class="overlay-panel"><span id="overlayIcon" class="overlay-icon">🎈</span><h3 id="overlayTitle">開始一場有趣的反應練習</h3><p id="overlayText">按下「開始遊戲」後，氣球會慢慢出現。</p><span class="overlay-tip">治療師可隨時暫停或切換難度</span></div></div>
+          </div>
+          <div class="bottom-controls"><div class="shortcut" id="shortcut">🖱️ 直接點擊氣球即可</div><button id="actionBtn" class="btn action-btn" hidden>按一下！</button><div id="feedback" class="feedback" aria-live="polite">每一次成功，都值得鼓勵 ✨</div></div>
+        </div>
+        <div class="bottom-grid">
+          <div class="card tip-card"><div class="tip-heading">🧠 本遊戲練習什麼？</div><p id="skillLine">視覺追視、視覺掃描、選擇性注意力與觸控反應。</p></div>
+          <div class="card tip-card"><div class="tip-heading">👩‍⚕️ 帶領提示</div><p id="therapistLine">先示範點 1 顆氣球，讓大家輪流說出氣球位置，再開始共同計分。</p></div>
+        </div>
+      </section>
+    </main>
+    <footer>反應力遊樂園｜原創臨床練習工具・非標準化認知或反應時間測驗・使用時請依個案狀態調整</footer>
+  </div>
+</body>
+</html>

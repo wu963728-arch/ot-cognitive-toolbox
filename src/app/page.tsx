@@ -1,69 +1,88 @@
-import Image from "next/image";
+import GameExplorer from "@/components/GameExplorer";
+import { DOMAINS, GAMES, VERSION_COUNT } from "@/data/games";
+
+const NOTES = [
+  {
+    title: "活動輔助，不是評估工具",
+    text: "這些遊戲是非標準化的團體活動輔助工具，分數不能用於診斷、推論認知層級或判定療效。",
+  },
+  {
+    title: "不輸入個案資料",
+    text: "請勿在任何遊戲中輸入姓名、病歷號等可識別個案的資料。除了 Firebase 雲端紀錄版，成績都只存在目前使用的瀏覽器。",
+  },
+  {
+    title: "投影小技巧",
+    text: "遊戲會在新分頁開啟，按 F11 進入全螢幕。正式帶團前，建議先在現場投影機上試玩一次。",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <div className="flex flex-1 flex-col">
+      {/* 頂部 */}
+      <header className="border-b border-ink/10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+          <a href="#top" className="flex items-center gap-2.5 font-bold">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-sage text-lg text-white">◎</span>
+            認知治療活動工具箱
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav className="hidden gap-6 text-sm text-ink/70 sm:flex">
+            <a href="#games" className="hover:text-ink">
+              所有活動
+            </a>
+            <a href="#notes" className="hover:text-ink">
+              使用提醒
+            </a>
+          </nav>
         </div>
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="mx-auto w-full max-w-7xl px-5 pb-14 pt-16 sm:px-8 md:pt-24">
+        <p className="text-sm font-semibold tracking-[0.2em] text-sage">職能治療・認知團體</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
+          打開就能帶的
+          <br />
+          認知團體活動。
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
+          把帶團時用的網頁遊戲整理在一起：依認知功能分類、可調難度、適合投影給整個團體一起玩。不用登入，不用安裝。
+        </p>
+
+        <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-4">
+          {[
+            [GAMES.length, "款活動"],
+            [DOMAINS.length, "大認知領域"],
+            [VERSION_COUNT, "個可用版本"],
+          ].map(([n, label]) => (
+            <div key={label} className="rounded-2xl bg-white p-5 ring-1 ring-ink/10">
+              <dt className="text-sm text-ink/60">{label}</dt>
+              <dd className="mt-1 text-3xl font-black tabular-nums">{n}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* 活動列表 */}
+      <main id="games" className="mx-auto w-full max-w-7xl scroll-mt-4 px-5 pb-20 sm:px-8">
+        <GameExplorer />
       </main>
+
+      {/* 使用提醒 */}
+      <section id="notes" className="scroll-mt-4 bg-ink text-paper">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+          <h2 className="text-2xl font-black">使用提醒</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {NOTES.map((n) => (
+              <div key={n.title} className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+                <h3 className="font-bold">{n.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-paper/70">{n.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-12 text-xs text-paper/50">認知治療活動工具箱</p>
+        </div>
+      </section>
     </div>
   );
 }
