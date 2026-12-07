@@ -42,3 +42,6 @@ next-env.d.ts
 
 # original game zip files (already unpacked into public/games)
 /cognitive-games-collection/
+
+.vercel
+.env*
