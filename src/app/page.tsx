@@ -80,9 +80,33 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-12 text-xs text-paper/50">認知治療活動工具箱</p>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="border-t border-ink/10">
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-sage text-sm text-white">◎</span>
+              <span className="font-bold text-sm">認知治療活動工具箱</span>
+            </div>
+            <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/50">
+              <a href="#games" className="hover:text-ink">所有活動</a>
+              <a href="#notes" className="hover:text-ink">使用提醒</a>
+              <a
+                href="https://github.com/wu963728-arch/ot-cognitive-toolbox"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-ink"
+              >
+                GitHub
+              </a>
+              <span>© {new Date().getFullYear()} 認知治療活動工具箱</span>
+            </nav>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

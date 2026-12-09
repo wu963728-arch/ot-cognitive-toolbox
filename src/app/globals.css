@@ -31,3 +31,12 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* 隱藏捲軸但保留捲動功能（用於手機橫滑篩選列） */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

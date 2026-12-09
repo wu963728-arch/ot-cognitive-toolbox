@@ -20,7 +20,8 @@ export default function GameExplorer() {
     <>
       <div className="sticky top-0 z-20 -mx-5 mb-8 border-b border-ink/10 bg-paper/90 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="依認知領域篩選">
+          <div className="scrollbar-hide -mx-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0">
+          <div className="flex w-max gap-2 lg:w-auto lg:flex-wrap" role="group" aria-label="依認知領域篩選">
             <FilterChip active={domain === "all"} onClick={() => setDomain("all")} label="全部" count={GAMES.length} />
             {DOMAINS.map((d) => (
               <FilterChip
@@ -32,6 +33,7 @@ export default function GameExplorer() {
                 color={d.color}
               />
             ))}
+          </div>
           </div>
           <input
             type="search"
