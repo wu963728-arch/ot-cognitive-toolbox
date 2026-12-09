@@ -97,9 +97,12 @@ export const GAMES: Game[] = [
     domain: "reaction",
     summary: "綠燈做動作、紅燈停止的 Go／No-Go 團體遊戲，可全體動作或輪流按鍵。",
     skills: ["Go／No-Go", "抑制控制", "坐姿動作"],
+    recommended: "v3",
     versions: [
       { label: "V0", dir: "v0" },
       { label: "V1 16 種坐姿動作", dir: "v1", note: "擴充 16 種坐姿動作，可固定或隨機切換" },
+      { label: "V2 每輪換動作", dir: "v2", note: "黃燈與綠燈分別對應不同動作，每輪重新配對" },
+      { label: "V3 只亮燈挑戰", dir: "v3", note: "新增純燈號模式：正式亮燈時不顯示任何動作提示，提升記憶難度" },
     ],
   },
   {
