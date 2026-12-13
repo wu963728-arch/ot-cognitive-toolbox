@@ -170,6 +170,17 @@ export const GAMES: Game[] = [
       { label: "三級難度＋平衡倒塌", dir: "v3" },
     ],
   },
+  {
+    id: "supermarket-sort",
+    name: "超市閃電分類員",
+    emoji: "🛒",
+    domain: "reaction",
+    summary: "看中央商品依規則舉左手或右手快速分類，可投影出題、五級難度並隨機轉換分類規則。",
+    skills: ["分類判斷", "選擇性注意", "規則轉換"],
+    versions: [
+      { label: "V0", dir: "v0", note: "五級難度、可投影獨立出題畫面、支援規則自動交換與匿名 CSV 匯出" },
+    ],
+  },
 
   // ───────── 視知覺與視覺搜尋 ─────────
   {
