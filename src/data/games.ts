@@ -406,6 +406,17 @@ export const GAMES: Game[] = [
     skills: ["空間推理", "彈性思考", "雙隊計分"],
     versions: [{ label: "V1", dir: "v1" }],
   },
+  {
+    id: "tower-of-hanoi",
+    name: "河內塔",
+    emoji: "🗼",
+    domain: "planning",
+    summary: "點柱子把整疊圓盤從左搬到右，不能大疊小；3／4／5 片難度、可提示最佳下一步與回上一步。",
+    skills: ["規劃", "前瞻思考", "問題解決"],
+    versions: [
+      { label: "V1", dir: "v1", note: "不計時、可投影討論，提供最佳下一步提示與上一步，附最少步數對照" },
+    ],
+  },
 
   // ───────── 數字與生活應用 ─────────
   {
