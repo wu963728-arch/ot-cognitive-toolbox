@@ -420,6 +420,17 @@ export const GAMES: Game[] = [
 
   // ───────── 數字與生活應用 ─────────
   {
+    id: "shopping-cashier",
+    name: "購物收銀・找零達人",
+    emoji: "🧾",
+    domain: "numbers",
+    summary: "看購物清單算總價或找零，四選一作答並顯示算式；三種題型、三級難度、台幣情境、可投影與匿名 CSV。",
+    skills: ["心算", "金錢運算", "生活應用"],
+    versions: [
+      { label: "V1", dir: "v1", note: "算總價／找零／綜合三種題型，入門至進階三級難度，公布答案時顯示算式" },
+    ],
+  },
+  {
     id: "four-color",
     name: "四色排排隊",
     emoji: "🎲",

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f6ef" />
+<title>購物收銀・找零達人 · 認知團體生活應用遊戲</title>
+<style>
+:root{--cream:#f8f6ef;--paper:#fffefb;--ink:#263339;--muted:#647176;--edge:#d9ddd6;--gold:#a16207;--goldSoft:#fef3c7;--green:#2f7d5b;--coral:#d4542f;--shadow:0 14px 36px rgba(29,52,44,.08)}
+*{box-sizing:border-box}
+html{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+body{margin:0;background:var(--cream);min-height:100vh;min-height:100dvh}
+button,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #2d85bd;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.5}
+.app{max-width:1120px;margin:0 auto;padding:22px 24px 30px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:13px}
+.logoMark{width:48px;height:48px;border-radius:14px;background:var(--goldSoft);display:grid;place-items:center;font-size:27px}
+.logo h1{font-size:25px;letter-spacing:-.03em;margin:0;font-weight:850}
+.logo p{margin:2px 0 0;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:transparent;padding:10px 14px;font-weight:800;color:var(--muted)}
+.seg button.on{background:var(--gold);color:#fff}
+.btn{border:1px solid var(--edge);background:var(--paper);border-radius:12px;padding:10px 15px;font-weight:750;color:var(--ink);transition:transform .1s,background .15s}
+.btn:hover:not(:disabled){background:#f0f2ec}
+.btn:active:not(:disabled){transform:scale(.97)}
+.statsBar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.stat{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:9px 20px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat small{color:var(--muted);font-size:12px}
+.stage{flex:1;display:flex;flex-direction:column;gap:16px}
+.receipt{background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);max-width:620px;width:100%;margin:0 auto}
+.receiptHead{display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--edge);padding-bottom:12px;margin-bottom:6px}
+.receiptHead b{font-size:17px}
+.receiptHead span{font-size:13px;color:var(--muted)}
+.lineItem{display:flex;align-items:center;gap:12px;padding:10px 2px;font-size:clamp(17px,2.4vw,22px);border-bottom:1px solid #eef0ea}
+.lineItem .emoji{font-size:clamp(26px,4vw,38px);width:1.3em;text-align:center}
+.lineItem .nm{flex:1;font-weight:700}
+.lineItem .pr{font-weight:850;font-variant-numeric:tabular-nums}
+.payRow{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:clamp(17px,2.6vw,23px);font-weight:800}
+.payRow.total{color:var(--gold)}
+.payRow .big{font-size:clamp(22px,3.4vw,30px);font-variant-numeric:tabular-nums}
+.question{text-align:center;font-size:clamp(20px,3.2vw,30px);font-weight:900;color:var(--ink);margin:2px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,16px);max-width:620px;width:100%;margin:0 auto}
+.choice{position:relative;border:2px solid var(--edge);background:var(--paper);border-radius:16px;padding:clamp(16px,2.6vw,24px);font-size:clamp(24px,4vw,34px);font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);transition:transform .1s,background .15s,border-color .15s}
+.choice .key{position:absolute;top:8px;left:12px;font-size:13px;color:var(--muted);font-weight:800}
+.choice:hover:not(:disabled){background:#faf7ee;border-color:var(--gold)}
+.choice:active:not(:disabled){transform:scale(.98)}
+.choice.correct{background:#e4f3ea;border-color:var(--green);color:var(--green)}
+.choice.wrong{background:#fbe6de;border-color:var(--coral);color:var(--coral)}
+.reveal{max-width:620px;width:100%;margin:0 auto;text-align:center;min-height:62px}
+.reveal .verdict{font-size:clamp(20px,3vw,26px);font-weight:900}
+.reveal .verdict.ok{color:var(--green)}
+.reveal .verdict.no{color:var(--coral)}
+.reveal .calc{margin-top:4px;font-size:clamp(16px,2.4vw,20px);color:var(--muted);font-weight:750;font-variant-numeric:tabular-nums}
+.reveal .btn{margin-top:10px}
+.hidden{display:none!important}
+.note{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){.app{padding:14px}.logo h1{font-size:20px}.controls{width:100%}.choices{gap:10px}}
+:fullscreen .app,:-webkit-full-screen .app{max-width:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="masthead">
+  <div class="logo"><div class="logoMark" aria-hidden="true">🧾</div><div><h1>購物收銀・找零達人</h1><p>SHOPPING &amp; CHANGE · 數字與生活應用</p></div></div>
+  <div class="controls">
+    <span class="seg" id="levelSeg" role="group" aria-label="難度">
+      <button type="button" data-lv="0">入門</button>
+      <button type="button" data-lv="1">基礎</button>
+      <button type="button" data-lv="2">進階</button>
+    </span>
+    <span class="seg" id="modeSeg" role="group" aria-label="題型">
+      <button type="button" data-mode="sum">算總價</button>
+      <button type="button" data-mode="change">找零</button>
+      <button type="button" data-mode="mix">綜合</button>
+    </span>
+    <button type="button" class="btn" id="csvBtn" disabled>⬇ CSV</button>
+    <button type="button" class="btn" id="resetBtn">↺ 重新計分</button>
+    <button type="button" class="btn" id="fsBtn">⛶ 全螢幕</button>
+  </div>
+</header>
+
+<div class="statsBar">
+  <div class="stat"><b id="answered">0</b><small>已作答</small></div>
+  <div class="stat"><b id="correct">0</b><small>答對</small></div>
+  <div class="stat"><b id="rate">—</b><small>正確率</small></div>
+</div>
+
+<main class="stage">
+  <div class="receipt" id="receipt" aria-live="polite"></div>
+  <p class="question" id="question"></p>
+  <div class="choices" id="choices"></div>
+  <div class="reveal" id="reveal"></div>
+</main>
+
+<p class="note">情境為新台幣購物。這是團體生活應用的練習輔助工具，分數不作為標準化認知或計算能力測驗。可按鍵盤 1–4 作答、Enter 下一題。每題只記錄匿名團體作答結果，不收集個案姓名。</p>
+</div>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const LEVELS=[
+  {name:'入門', items:[1,2], round:10, spread:[10,20,30]},
+  {name:'基礎', items:[2,3], round:5,  spread:[5,10,15,20]},
+  {name:'進階', items:[3,4], round:1,  spread:[1,2,3,5,8,12]}
+];
+const MODE_NAME={sum:'算總價',change:'找零',mix:'綜合'};
+const ITEMS=[
+ {e:'🍎',n:'蘋果',p:18},{e:'🍌',n:'香蕉',p:12},{e:'🥤',n:'飲料',p:25},{e:'🍞',n:'麵包',p:30},
+ {e:'🥛',n:'牛奶',p:55},{e:'🍫',n:'巧克力',p:40},{e:'🧃',n:'果汁',p:35},{e:'🍜',n:'泡麵',p:22},
+ {e:'🧻',n:'衛生紙',p:89},{e:'🪥',n:'牙刷',p:45},{e:'🧼',n:'肥皂',p:28},{e:'☕',n:'咖啡',p:50},
+ {e:'🍪',n:'餅乾',p:33},{e:'🥚',n:'雞蛋',p:65},{e:'🍚',n:'白米',p:120},{e:'🧴',n:'洗髮精',p:99},
+ {e:'🍊',n:'橘子',p:15},{e:'🧀',n:'起司',p:75},{e:'🍵',n:'茶',p:20},{e:'🍬',n:'糖果',p:10}
+];
+const PAY_DENOMS=[50,100,200,500,1000];
+
+let level=0, mode='sum', answered=0, correctCount=0, locked=false, current=null, history=[];
+
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const roundTo=(v,step)=>Math.max(step,Math.round(v/step)*step);
+function sample(arr,k){const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c.slice(0,k);}
+function shuffle(arr){const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
+
+function nextPayment(total){
+  const cands=PAY_DENOMS.filter(d=>d>total);
+  if(!cands.length) return Math.ceil((total+1)/1000)*1000;
+  const pickFrom=cands.slice(0,2);
+  return pickFrom[Math.floor(Math.random()*pickFrom.length)];
+}
+
+function makeOptions(correct,spread,maxVal){
+  const opts=new Set([correct]);
+  let guard=0;
+  while(opts.size<4 && guard<200){
+    guard++;
+    const mag=spread[rand(0,spread.length-1)];
+    const v=correct+(Math.random()<0.5?-mag:mag);
+    if(v<=0) continue;
+    if(maxVal!=null && v>maxVal) continue;
+    opts.add(v);
+  }
+  let pad=1;
+  while(opts.size<4){
+    const v=correct+pad;
+    if(v>0 && !(maxVal!=null && v>maxVal)) opts.add(v);
+    pad++;
+    if(pad>500) break;
+  }
+  return shuffle([...opts]);
+}
+
+function genQuestion(){
+  const lv=LEVELS[level];
+  const qmode = mode==='mix' ? (Math.random()<0.5?'sum':'change') : mode;
+  const count=rand(lv.items[0],lv.items[1]);
+  const items=sample(ITEMS,count).map(it=>({e:it.e,n:it.n,p:roundTo(it.p,lv.round)}));
+  const total=items.reduce((a,b)=>a+b.p,0);
+  let payment=null,change=null,correct,maxVal=null;
+  if(qmode==='change'){ payment=nextPayment(total); change=payment-total; correct=change; maxVal=payment; }
+  else { correct=total; }
+  const options=makeOptions(correct,lv.spread,maxVal);
+  current={qmode,items,total,payment,change,correct,options,picked:null};
+}
+
+function renderReceipt(){
+  const c=current;
+  const rows=c.items.map(it=>`<div class="lineItem"><span class="emoji">${it.e}</span><span class="nm">${it.n}</span><span class="pr">$${it.p}</span></div>`).join('');
+  let pay='';
+  if(c.qmode==='change'){
+    pay=`<div class="payRow total"><span>商品總價</span><span class="big">$${c.total}</span></div>`+
+        `<div class="payRow"><span>顧客付了</span><span class="big">$${c.payment}</span></div>`;
+  }
+  $('receipt').innerHTML=`<div class="receiptHead"><b>🛒 購物清單</b><span>${LEVELS[level].name} · ${MODE_NAME[c.qmode]}</span></div>${rows}${pay}`;
+  $('question').textContent = c.qmode==='change' ? '要找給顧客多少錢？' : '這些商品一共多少錢？';
+}
+
+function renderChoices(){
+  const c=current;
+  $('choices').innerHTML=c.options.map((v,i)=>
+    `<button type="button" class="choice" data-val="${v}" data-i="${i}"><span class="key">${i+1}</span>$${v}</button>`
+  ).join('');
+  for(const b of $('choices').children) b.addEventListener('click',()=>choose(Number(b.dataset.val),b));
+}
+
+function choose(val,btn){
+  if(locked) return;
+  locked=true;
+  const c=current; c.picked=val;
+  const isOk=val===c.correct;
+  answered++; if(isOk) correctCount++;
+  for(const b of $('choices').children){
+    const bv=Number(b.dataset.val);
+    b.disabled=true;
+    if(bv===c.correct) b.classList.add('correct');
+    else if(bv===val) b.classList.add('wrong');
+  }
+  const calc = c.qmode==='change'
+    ? `$${c.payment} − $${c.total} = $${c.change}`
+    : `${c.items.map(i=>'$'+i.p).join(' + ')} = $${c.total}`;
+  $('reveal').innerHTML=`<div class="verdict ${isOk?'ok':'no'}">${isOk?'✓ 答對了！':'再想想～ 正確答案是 $'+c.correct}</div>`+
+    `<div class="calc">${calc}</div>`+
+    `<button type="button" class="btn" id="nextBtn">下一題 →</button>`;
+  $('nextBtn').addEventListener('click',nextQuestion);
+  history.push({time:new Date().toISOString(),level:LEVELS[level].name,mode:MODE_NAME[c.qmode],
+    items:c.items.map(i=>i.n+'$'+i.p).join('、'),total:c.total,payment:c.payment==null?'':c.payment,
+    correct:c.correct,picked:val,ok:isOk});
+  updateStats();
+}
+
+function nextQuestion(){
+  locked=false;
+  genQuestion();
+  $('reveal').innerHTML='';
+  renderReceipt();
+  renderChoices();
+}
+
+function updateStats(){
+  $('answered').textContent=answered;
+  $('correct').textContent=correctCount;
+  $('rate').textContent = answered? Math.round(100*correctCount/answered)+'%' : '—';
+  $('csvBtn').disabled=history.length===0;
+}
+
+function resetScore(){ answered=0; correctCount=0; history=[]; updateStats(); nextQuestion(); }
+
+function downloadCSV(){
+  if(!history.length) return;
+  const headers=['時間','難度','題型','商品與價格','總價','顧客付款','正確答案','選擇答案','是否答對'];
+  const rows=history.map(r=>[r.time,r.level,r.mode,r.items,r.total,r.payment,r.correct,r.picked,r.ok?'是':'否']);
+  const csv=String.fromCharCode(0xfeff)+[headers,...rows].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download='購物收銀找零_團體紀錄_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+
+function toggleFs(){ if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});}else document.exitFullscreen?.(); }
+
+function syncSegs(){
+  for(const b of $('levelSeg').children) b.classList.toggle('on',Number(b.dataset.lv)===level);
+  for(const b of $('modeSeg').children) b.classList.toggle('on',b.dataset.mode===mode);
+}
+
+$('levelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=Number(b.dataset.lv);syncSegs();nextQuestion();});
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.mode;syncSegs();nextQuestion();});
+$('csvBtn').addEventListener('click',downloadCSV);
+$('resetBtn').addEventListener('click',resetScore);
+$('fsBtn').addEventListener('click',toggleFs);
+document.addEventListener('keydown',e=>{
+  if(['1','2','3','4'].includes(e.key)){
+    if(locked) return;
+    const b=$('choices').children[Number(e.key)-1];
+    if(b) b.click();
+  } else if(e.key==='Enter'){
+    if(locked){ const n=$('nextBtn'); if(n) n.click(); }
+  }
+});
+
+syncSegs();
+genQuestion();
+renderReceipt();
+renderChoices();
+updateStats();
+})();
+</script>
+</body>
+</html>
