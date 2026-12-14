@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大家來找碴 V1</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8f6f1;--card:#fff;--text:#1e293b;--sub:#64748b;--accent:#2563eb;--correct:#16a34a;--wrong:#dc2626;--border:#e2e8f0;--radius:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font-size:clamp(1.3rem,4vw,1.8rem);text-align:center;margin-bottom:4px}
+.badge{display:inline-block;font-size:.75rem;background:var(--accent);color:#fff;padding:2px 10px;border-radius:99px;margin-bottom:12px}
+.setup{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;max-width:500px;width:100%;text-align:center}
+.setup h2{font-size:1.1rem;margin-bottom:16px}
+.opt-grid{display:grid;gap:10px;margin-bottom:16px}
+.opt-btn{padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);font-size:1rem;cursor:pointer;transition:all .15s;text-align:left}
+.opt-btn:hover{border-color:var(--accent);background:#eff6ff}
+.opt-btn.sel{border-color:var(--accent);background:#dbeafe}
+.opt-btn .olabel{font-weight:700}
+.opt-btn .odesc{font-size:.85rem;color:var(--sub)}
+.start-btn{margin-top:8px;padding:14px 32px;font-size:1.15rem;font-weight:700;border:none;border-radius:var(--radius);background:var(--accent);color:#fff;cursor:pointer;transition:transform .1s}
+.start-btn:hover{transform:scale(1.03)}
+.game{display:none;flex-direction:column;align-items:center;width:100%;max-width:1200px}
+.top-bar{display:flex;justify-content:center;align-items:center;width:100%;margin-bottom:12px;font-size:.95rem;flex-wrap:wrap;gap:6px}
+.stat{background:var(--card);padding:6px 14px;border-radius:99px;box-shadow:var(--shadow);font-weight:600}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;margin-bottom:12px}
+@media(max-width:680px){.panels{grid-template-columns:1fr}}
+.panel{display:flex;flex-direction:column;align-items:center}
+.panel-label{font-size:.85rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+.panel svg{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);cursor:crosshair;display:block}
+.actions{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;justify-content:center}
+.act-btn{padding:10px 20px;font-size:1rem;font-weight:700;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:all .15s}
+.act-btn:hover:not(:disabled){border-color:var(--accent);background:#eff6ff}
+.act-btn:disabled{opacity:.45;cursor:default}
+.act-btn.primary{border-color:var(--accent);background:var(--accent);color:#fff}
+.act-btn.primary:hover{opacity:.9;background:var(--accent)}
+.score-bar{font-size:.95rem;color:var(--sub);margin-bottom:10px;font-weight:600}
+.bottom-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.bottom-bar button{padding:8px 16px;font-size:.9rem;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:all .15s}
+.bottom-bar button:hover{border-color:var(--accent)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal h2{margin-bottom:12px}
+.modal p{margin-bottom:8px;font-size:1.05rem;line-height:1.6}
+.modal button{margin-top:16px;padding:12px 28px;font-size:1rem;font-weight:700;border:none;border-radius:var(--radius);background:var(--accent);color:#fff;cursor:pointer}
+.disclaimer{margin-top:24px;font-size:.75rem;color:var(--sub);text-align:center;max-width:500px}
+</style>
+</head>
+<body>
+
+<h1>🔍 大家來找碴</h1>
+<div class="badge">團體投影 · 免登入</div>
+
+<div class="setup" id="setup">
+  <h2>選擇難度</h2>
+  <div class="opt-grid" id="levelGrid"></div>
+  <button class="start-btn" id="startBtn">開始活動</button>
+</div>
+
+<div class="game" id="game">
+  <div class="top-bar">
+    <span class="stat" id="levelLabel"></span>
+    <span class="stat" id="roundLabel">第 1 題</span>
+    <span class="stat" id="foundLabel">找到 0 / 3</span>
+    <span class="stat" id="timerLabel">0:00</span>
+  </div>
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-label">左圖</div>
+      <svg id="leftSvg" viewBox="0 0 400 300"></svg>
+    </div>
+    <div class="panel">
+      <div class="panel-label">右圖（找不同）</div>
+      <svg id="rightSvg" viewBox="0 0 400 300"></svg>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="act-btn" id="hintBtn">💡 提示 (H)</button>
+    <button class="act-btn" id="showBtn">👁 顯示答案 (S)</button>
+    <button class="act-btn primary" id="nextBtn" style="display:none">下一題 (Enter)</button>
+  </div>
+  <div class="score-bar" id="totalLabel">累計找到 0 處</div>
+  <div class="bottom-bar">
+    <button id="fsBtn">⛶ 全螢幕</button>
+    <button id="csvBtn">📥 匯出 CSV</button>
+    <button id="endBtn">🏁 結束活動</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>🎉 活動結束</h2>
+    <p id="endSummary"></p>
+    <button onclick="location.reload()">再玩一次</button>
+  </div>
+</div>
+
+<p class="disclaimer">本活動為非標準化認知活動輔助工具，不作為診斷或正式評估使用。</p>
+
+<script>
+(function(){
+"use strict";
+
+var SW=400,SH=300,NS="http://www.w3.org/2000/svg",CR=28;
+var SHAPES=["circle","square","triangle","star","diamond","hexagon"];
+var PALETTE=["#ef4444","#f97316","#eab308","#22c55e","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#a855f7","#0ea5e9"];
+var BGS=["#fef3c7","#dbeafe","#fce7f3","#d1fae5","#ede9fe","#ffedd5","#e0f2fe","#fef9c3"];
+
+var LEVELS=[
+  {id:1,name:"入門",desc:"3 處不同，物件大、差異明顯",count:10,diffs:3,minSz:30,maxSz:40,types:["color","shape","missing"]},
+  {id:2,name:"基礎",desc:"4 處不同，中等複雜度",count:14,diffs:4,minSz:26,maxSz:34,types:["color","shape","missing"]},
+  {id:3,name:"中級",desc:"5 處不同，含細微差異",count:18,diffs:5,minSz:22,maxSz:30,types:["color","shape","missing","size"]},
+  {id:4,name:"進階",desc:"6 處不同，物件密集",count:22,diffs:6,minSz:20,maxSz:28,types:["color","shape","missing","size","position"]},
+  {id:5,name:"挑戰",desc:"7 處不同，極細微差異",count:26,diffs:7,minSz:18,maxSz:26,types:["color","shape","missing","size","position"]}
+];
+
+var level,roundNum,foundCount,hintsUsed,wrongClicks,currentDiffs,roundDone;
+var timerInt,roundStart,totalFound=0,log=[];
+
+var setupEl=document.getElementById("setup"),gameEl=document.getElementById("game");
+var leftSvg=document.getElementById("leftSvg"),rightSvg=document.getElementById("rightSvg");
+
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function mk(tag,attrs){var el=document.createElementNS(NS,tag);for(var k in attrs)el.setAttribute(k,String(attrs[k]));return el;}
+
+function starPts(cx,cy,R,r,n){var p=[];for(var i=0;i<n*2;i++){var rad=i%2===0?R:r;var a=i*Math.PI/n-Math.PI/2;p.push((cx+rad*Math.cos(a))+","+(cy+rad*Math.sin(a)));}return p.join(" ");}
+function hexPts(cx,cy,r){var p=[];for(var i=0;i<6;i++){var a=i*Math.PI/3-Math.PI/6;p.push((cx+r*Math.cos(a))+","+(cy+r*Math.sin(a)));}return p.join(" ");}
+
+function drawShape(parent,type,x,y,sz,color){
+  var h=sz/2,el;
+  switch(type){
+    case"circle":el=mk("circle",{cx:x,cy:y,r:h});break;
+    case"square":el=mk("rect",{x:x-h,y:y-h,width:sz,height:sz,rx:3});break;
+    case"triangle":el=mk("polygon",{points:x+","+(y-h)+" "+(x+h)+","+(y+h)+" "+(x-h)+","+(y+h)});break;
+    case"star":el=mk("polygon",{points:starPts(x,y,h,h*.4,5)});break;
+    case"diamond":el=mk("polygon",{points:x+","+(y-h)+" "+(x+h)+","+y+" "+x+","+(y+h)+" "+(x-h)+","+y});break;
+    case"hexagon":el=mk("polygon",{points:hexPts(x,y,h)});break;
+  }
+  el.setAttribute("fill",color);
+  el.setAttribute("stroke","#fff");
+  el.setAttribute("stroke-width","1.5");
+  parent.appendChild(el);
+}
+
+function genObjects(count,minSz,maxSz){
+  var objs=[],margin=maxSz/2+8;
+  for(var att=0;objs.length<count&&att<2500;att++){
+    var sz=minSz+Math.random()*(maxSz-minSz);
+    var x=margin+Math.random()*(SW-2*margin);
+    var y=margin+Math.random()*(SH-2*margin);
+    var ok=true;
+    for(var i=0;i<objs.length;i++){
+      if(Math.hypot(x-objs[i].x,y-objs[i].y)<(sz+objs[i].size)/2+6){ok=false;break;}
+    }
+    if(ok)objs.push({x:x,y:y,size:sz,shape:SHAPES[ri(0,SHAPES.length-1)],color:PALETTE[ri(0,PALETTE.length-1)]});
+  }
+  return objs;
+}
+
+function makeDiffs(objects,lv){
+  var left=objects.map(function(o){return{x:o.x,y:o.y,size:o.size,shape:o.shape,color:o.color};});
+  var right=objects.map(function(o){return{x:o.x,y:o.y,size:o.size,shape:o.shape,color:o.color};});
+  var pool=shuffle(objects.map(function(_,i){return i;})).slice(0,lv.diffs);
+  var diffs=[];
+
+  for(var di=0;di<pool.length;di++){
+    var idx=pool[di],o=objects[idx];
+    var type=lv.types[ri(0,lv.types.length-1)];
+    var d={lx:o.x,ly:o.y,rx:o.x,ry:o.y,type:type,found:false,revealed:false};
+
+    switch(type){
+      case"color":{
+        var c;do{c=PALETTE[ri(0,PALETTE.length-1)];}while(c===o.color);
+        right[idx]=Object.assign({},right[idx],{color:c});
+        break;}
+      case"shape":{
+        var s;do{s=SHAPES[ri(0,SHAPES.length-1)];}while(s===o.shape);
+        right[idx]=Object.assign({},right[idx],{shape:s});
+        break;}
+      case"missing":{
+        right[idx]=null;
+        break;}
+      case"size":{
+        var f=Math.random()>.5?(lv.id>=5?1.4:1.55):(lv.id>=5?.65:.5);
+        right[idx]=Object.assign({},right[idx],{size:Math.round(o.size*f)});
+        break;}
+      case"position":{
+        var shift=lv.id>=5?ri(12,18):ri(16,24);
+        var ang=Math.random()*Math.PI*2;
+        var mg=o.size/2+8;
+        var nx=Math.max(mg,Math.min(SW-mg,o.x+shift*Math.cos(ang)));
+        var ny=Math.max(mg,Math.min(SH-mg,o.y+shift*Math.sin(ang)));
+        right[idx]=Object.assign({},right[idx],{x:nx,y:ny});
+        d.rx=nx;d.ry=ny;
+        break;}
+    }
+    diffs.push(d);
+  }
+  return{left:left,right:right,diffs:diffs};
+}
+
+function renderScene(svg,objects,bg){
+  svg.innerHTML="";
+  svg.appendChild(mk("rect",{x:0,y:0,width:SW,height:SH,fill:bg,rx:12}));
+  for(var i=0;i<objects.length;i++){
+    var obj=objects[i];
+    if(!obj)continue;
+    drawShape(svg,obj.shape,obj.x,obj.y,obj.size,obj.color);
+  }
+}
+
+function getCoords(e,svg){
+  var r=svg.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width*SW,y:(e.clientY-r.top)/r.height*SH};
+}
+
+function onSvgClick(e,side){
+  if(roundDone)return;
+  var svg=side==="left"?leftSvg:rightSvg;
+  var p=getCoords(e,svg);
+  for(var i=0;i<currentDiffs.length;i++){
+    var d=currentDiffs[i];
+    if(d.found)continue;
+    var cx=side==="left"?d.lx:d.rx;
+    var cy=side==="left"?d.ly:d.ry;
+    if(Math.hypot(p.x-cx,p.y-cy)<=CR){
+      markFound(d,false);
+      return;
+    }
+  }
+  showMiss(svg,p.x,p.y);
+}
+
+function markFound(d,isReveal){
+  d.found=true;
+  d.revealed=isReveal;
+  foundCount++;
+  if(!isReveal)totalFound++;
+  var stroke=isReveal?"#f97316":"#16a34a";
+  var fill=isReveal?"rgba(249,115,22,.15)":"rgba(34,197,94,.15)";
+  drawHL(leftSvg,d.lx,d.ly,stroke,fill);
+  drawHL(rightSvg,d.rx,d.ry,stroke,fill);
+  updateUI();
+  if(foundCount===currentDiffs.length)endRound();
+}
+
+function drawHL(svg,x,y,stroke,fill){
+  svg.appendChild(mk("circle",{cx:x,cy:y,r:24,fill:fill,stroke:stroke,"stroke-width":3}));
+}
+
+function showMiss(svg,x,y){
+  wrongClicks++;
+  var s=8;
+  var g=document.createElementNS(NS,"g");
+  g.appendChild(mk("line",{x1:x-s,y1:y-s,x2:x+s,y2:y+s,stroke:"#ef4444","stroke-width":2.5,"stroke-linecap":"round"}));
+  g.appendChild(mk("line",{x1:x+s,y1:y-s,x2:x-s,y2:y+s,stroke:"#ef4444","stroke-width":2.5,"stroke-linecap":"round"}));
+  svg.appendChild(g);
+  setTimeout(function(){if(g.parentNode)g.remove();},500);
+}
+
+function showHint(){
+  var unfound=currentDiffs.filter(function(d){return!d.found;});
+  if(!unfound.length||roundDone)return;
+  hintsUsed++;
+  var d=unfound[ri(0,unfound.length-1)];
+  [leftSvg,rightSvg].forEach(function(svg,i){
+    var cx=i===0?d.lx:d.rx,cy=i===0?d.ly:d.ry;
+    var c=mk("circle",{cx:cx,cy:cy,r:26,fill:"rgba(234,179,8,.25)",stroke:"#eab308","stroke-width":3});
+    svg.appendChild(c);
+    setTimeout(function(){if(c.parentNode)c.remove();},1800);
+  });
+}
+
+function showAll(){
+  if(roundDone)return;
+  for(var i=0;i<currentDiffs.length;i++){
+    if(!currentDiffs[i].found)markFound(currentDiffs[i],true);
+  }
+}
+
+function newRound(){
+  roundNum++;foundCount=0;hintsUsed=0;wrongClicks=0;roundDone=false;
+  var objects=genObjects(level.count,level.minSz,level.maxSz);
+  var bg=BGS[ri(0,BGS.length-1)];
+  var res=makeDiffs(objects,level);
+  currentDiffs=res.diffs;
+  renderScene(leftSvg,res.left,bg);
+  renderScene(rightSvg,res.right,bg);
+  updateUI();
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("hintBtn").disabled=false;
+  document.getElementById("showBtn").disabled=false;
+  startTimer();
+}
+
+function endRound(){
+  roundDone=true;clearInterval(timerInt);
+  var elapsed=Math.floor((Date.now()-roundStart)/1000);
+  log.push({round:roundNum,level:level.id,totalDiffs:currentDiffs.length,
+    playerFound:currentDiffs.filter(function(d){return d.found&&!d.revealed;}).length,
+    revealed:currentDiffs.filter(function(d){return d.revealed;}).length,
+    hints:hintsUsed,wrong:wrongClicks,time:elapsed});
+  document.getElementById("foundLabel").textContent="✅ 全部找到！";
+  document.getElementById("nextBtn").style.display="";
+  document.getElementById("hintBtn").disabled=true;
+  document.getElementById("showBtn").disabled=true;
+}
+
+function updateUI(){
+  document.getElementById("roundLabel").textContent="第 "+roundNum+" 題";
+  if(!roundDone)document.getElementById("foundLabel").textContent="找到 "+foundCount+" / "+currentDiffs.length;
+  document.getElementById("totalLabel").textContent="累計找到 "+totalFound+" 處";
+}
+
+function startTimer(){
+  clearInterval(timerInt);roundStart=Date.now();
+  timerInt=setInterval(function(){
+    var s=Math.floor((Date.now()-roundStart)/1000);
+    document.getElementById("timerLabel").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  },500);
+}
+
+leftSvg.addEventListener("click",function(e){onSvgClick(e,"left");});
+rightSvg.addEventListener("click",function(e){onSvgClick(e,"right");});
+document.getElementById("hintBtn").onclick=showHint;
+document.getElementById("showBtn").onclick=showAll;
+document.getElementById("nextBtn").onclick=newRound;
+
+document.getElementById("fsBtn").onclick=function(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});
+  else document.exitFullscreen();
+};
+
+document.getElementById("csvBtn").onclick=function(){
+  if(!log.length){alert("尚無作答紀錄");return;}
+  var BOM="﻿";
+  var hdr="題號,難度,不同處數,自行找到,顯示答案,提示次數,錯誤點擊,耗時(秒)\n";
+  var rows=log.map(function(r){return r.round+",Level "+r.level+","+r.totalDiffs+","+r.playerFound+","+r.revealed+","+r.hints+","+r.wrong+","+r.time;}).join("\n");
+  var blob=new Blob([BOM+hdr+rows],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  var d=new Date();
+  a.download="大家來找碴_"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".csv";
+  a.click();URL.revokeObjectURL(a.href);
+};
+
+document.getElementById("endBtn").onclick=function(){
+  clearInterval(timerInt);
+  var el=document.getElementById("endSummary");
+  var html="共完成 "+log.length+" 題<br>累計自行找到 "+totalFound+" 處不同";
+  if(log.length){
+    var avg=Math.round(log.reduce(function(s,r){return s+r.time;},0)/log.length);
+    html+="<br>平均每題耗時 "+avg+" 秒";
+  }
+  el.innerHTML=html;
+  document.getElementById("endOverlay").classList.add("show");
+};
+
+document.addEventListener("keydown",function(e){
+  if(gameEl.style.display!=="flex")return;
+  if(e.key==="Enter"&&roundDone)newRound();
+  if((e.key==="h"||e.key==="H")&&!roundDone)showHint();
+  if((e.key==="s"||e.key==="S")&&!roundDone)showAll();
+});
+
+var grid=document.getElementById("levelGrid");
+LEVELS.forEach(function(lv){
+  var b=document.createElement("button");
+  b.className="opt-btn";
+  b.innerHTML='<span class="olabel">'+lv.name+"（Level "+lv.id+'）</span><br><span class="odesc">'+lv.desc+"</span>";
+  b.onclick=function(){
+    grid.querySelectorAll(".opt-btn").forEach(function(x){x.classList.remove("sel");});
+    b.classList.add("sel");level=lv;
+  };
+  grid.appendChild(b);
+});
+grid.children[0].click();
+
+document.getElementById("startBtn").onclick=function(){
+  if(!level)return;
+  setupEl.style.display="none";gameEl.style.display="flex";
+  document.getElementById("levelLabel").textContent=level.name+"（Level "+level.id+"）";
+  roundNum=0;totalFound=0;log=[];
+  newRound();
+};
+
+})();
+</script>
+</body>
+</html>

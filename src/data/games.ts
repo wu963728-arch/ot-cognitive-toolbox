@@ -261,6 +261,17 @@ export const GAMES: Game[] = [
     ],
   },
   {
+    id: "spot-the-diff",
+    name: "大家來找碴",
+    emoji: "🔍",
+    domain: "visual",
+    summary: "兩張圖並排，點擊找出不同處；五級難度控制物件數、差異類型與細微程度，可投影與匿名 CSV。",
+    skills: ["視覺辨識", "比對注意", "圖形背景區辨"],
+    versions: [
+      { label: "V1", dir: "v1", note: "五級難度（3–7 處不同），含顏色、形狀、缺少、大小、位置五種差異類型，提示與顯示答案" },
+    ],
+  },
+  {
     id: "grid-challenge",
     name: "格子大挑戰",
     emoji: "🔲",
