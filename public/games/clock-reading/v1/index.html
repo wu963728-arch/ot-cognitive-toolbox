@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>時鐘讀讀看 V1</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8f6f1;--card:#fff;--text:#1e293b;--sub:#64748b;--accent:#2563eb;--correct:#16a34a;--wrong:#dc2626;--border:#e2e8f0;--radius:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font-size:clamp(1.3rem,4vw,1.8rem);text-align:center;margin-bottom:4px}
+.badge{display:inline-block;font-size:.75rem;background:var(--accent);color:#fff;padding:2px 10px;border-radius:99px;margin-bottom:12px}
+.setup{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;max-width:500px;width:100%;text-align:center}
+.setup h2{font-size:1.1rem;margin-bottom:16px}
+.opt-grid{display:grid;gap:10px;margin-bottom:16px}
+.opt-btn{padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);font-size:1rem;cursor:pointer;transition:all .15s;text-align:left}
+.opt-btn:hover{border-color:var(--accent);background:#eff6ff}
+.opt-btn.sel{border-color:var(--accent);background:#dbeafe}
+.opt-btn .olabel{font-weight:700}
+.opt-btn .odesc{font-size:.85rem;color:var(--sub)}
+.start-btn{margin-top:8px;padding:14px 32px;font-size:1.15rem;font-weight:700;border:none;border-radius:var(--radius);background:var(--accent);color:#fff;cursor:pointer;transition:transform .1s}
+.start-btn:hover{transform:scale(1.03)}
+.start-btn:disabled{opacity:.5;cursor:default;transform:none}
+.game{display:none;flex-direction:column;align-items:center;width:100%;max-width:600px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:12px;font-size:.95rem;flex-wrap:wrap;gap:6px}
+.stat{background:var(--card);padding:6px 14px;border-radius:99px;box-shadow:var(--shadow);font-weight:600}
+.clock-wrap{background:var(--card);border-radius:50%;box-shadow:0 4px 20px rgba(0,0,0,.12);padding:20px;margin-bottom:20px;display:flex;align-items:center;justify-content:center}
+svg.clock{width:min(70vw,320px);height:min(70vw,320px)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-bottom:16px}
+.ch-btn{position:relative;padding:16px;font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;border:3px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:all .15s;min-height:60px}
+.ch-btn:hover:not(:disabled){border-color:var(--accent);background:#eff6ff}
+.ch-btn .kbd{position:absolute;top:4px;left:8px;font-size:.7rem;color:var(--sub);font-weight:400}
+.ch-btn:disabled{cursor:default}
+.ch-btn.correct{border-color:var(--correct);background:#dcfce7;color:var(--correct)}
+.ch-btn.wrong{border-color:var(--wrong);background:#fee2e2;color:var(--wrong)}
+.reveal{text-align:center;margin-bottom:16px;font-size:1.05rem;min-height:2em;font-weight:600}
+.reveal .ok{color:var(--correct)}
+.reveal .ng{color:var(--wrong)}
+.next-btn{padding:12px 28px;font-size:1.05rem;font-weight:700;border:none;border-radius:var(--radius);background:var(--accent);color:#fff;cursor:pointer;display:none}
+.next-btn:hover{opacity:.9}
+.bottom-bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.bottom-bar button{padding:8px 16px;font-size:.9rem;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:all .15s}
+.bottom-bar button:hover{border-color:var(--accent)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal h2{margin-bottom:12px}
+.modal p{margin-bottom:8px;font-size:1.05rem}
+.modal button{margin-top:16px;padding:12px 28px;font-size:1rem;font-weight:700;border:none;border-radius:var(--radius);background:var(--accent);color:#fff;cursor:pointer}
+.disclaimer{margin-top:24px;font-size:.75rem;color:var(--sub);text-align:center;max-width:500px}
+</style>
+</head>
+<body>
+
+<h1>🕐 時鐘讀讀看</h1>
+<div class="badge">團體投影 · 免登入</div>
+
+<!-- Setup -->
+<div class="setup" id="setup">
+  <h2>選擇難度</h2>
+  <div class="opt-grid" id="levelGrid"></div>
+  <button class="start-btn" id="startBtn">開始活動</button>
+</div>
+
+<!-- Game -->
+<div class="game" id="game">
+  <div class="top-bar">
+    <span class="stat" id="levelLabel"></span>
+    <span class="stat" id="scoreLabel">答對 0 / 0</span>
+    <span class="stat" id="accLabel">正確率 —</span>
+  </div>
+  <div class="clock-wrap">
+    <svg class="clock" viewBox="0 0 200 200" id="clockSvg"></svg>
+  </div>
+  <div class="reveal" id="reveal">&nbsp;</div>
+  <div class="choices" id="choices"></div>
+  <button class="next-btn" id="nextBtn">下一題 (Enter)</button>
+  <div class="bottom-bar">
+    <button id="fsBtn">⛶ 全螢幕</button>
+    <button id="csvBtn">📥 匯出 CSV</button>
+    <button id="endBtn">🏁 結束活動</button>
+  </div>
+</div>
+
+<!-- End overlay -->
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>🎉 活動結束</h2>
+    <p id="endTotal"></p>
+    <p id="endAcc"></p>
+    <button onclick="location.reload()">再玩一次</button>
+  </div>
+</div>
+
+<p class="disclaimer">本活動為非標準化認知活動輔助工具，不作為診斷或正式評估使用。</p>
+
+<script>
+(function(){
+"use strict";
+
+const LEVELS = [
+  { id:1, name:"入門", desc:"整點（3:00、7:00）", step:60 },
+  { id:2, name:"基礎", desc:"半點（3:00、3:30）", step:30 },
+  { id:3, name:"中級", desc:"刻鐘（3:00、3:15、3:30、3:45）", step:15 },
+  { id:4, name:"進階", desc:"五分鐘（3:05、3:10…）", step:5 },
+  { id:5, name:"挑戰", desc:"任意分鐘（3:01、3:37…）", step:1 },
+];
+
+let level = null;
+let total = 0, correct = 0;
+let answered = false;
+let currentAnswer = null;
+let log = [];
+
+const grid = document.getElementById("levelGrid");
+const startBtn = document.getElementById("startBtn");
+const setupEl = document.getElementById("setup");
+const gameEl = document.getElementById("game");
+
+LEVELS.forEach(lv => {
+  const b = document.createElement("button");
+  b.className = "opt-btn";
+  b.innerHTML = `<span class="olabel">${lv.name}（Level ${lv.id}）</span><br><span class="odesc">${lv.desc}</span>`;
+  b.onclick = () => {
+    grid.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    level = lv;
+  };
+  grid.appendChild(b);
+});
+
+grid.children[0].click();
+
+startBtn.onclick = () => {
+  if (!level) return;
+  setupEl.style.display = "none";
+  gameEl.style.display = "flex";
+  document.getElementById("levelLabel").textContent = level.name + "（Level " + level.id + "）";
+  nextQuestion();
+};
+
+function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
+
+function genTime() {
+  const h = randInt(1, 12);
+  const step = level.step;
+  const slots = 60 / step;
+  const m = randInt(0, slots - 1) * step;
+  return { h, m };
+}
+
+function fmtTime(h, m) {
+  return h + ":" + String(m).padStart(2, "0");
+}
+
+function timeToMin(h, m) { return h * 60 + m; }
+
+function minToHM(total) {
+  let h = Math.floor(((total % 720) + 720) % 720 / 60);
+  if (h === 0) h = 12;
+  const m = ((total % 60) + 60) % 60;
+  return { h, m };
+}
+
+function makeOptions(correctH, correctM) {
+  const step = level.step;
+  const cTotal = timeToMin(correctH, correctM);
+  const opts = new Set();
+  opts.add(fmtTime(correctH, correctM));
+
+  const offsets = step >= 30
+    ? [60, -60, 120, -120, 180, step, -step]
+    : [step, -step, step*2, -step*2, 60, -60, step*3, -step*3, 30, -30];
+
+  let tries = 0;
+  while (opts.size < 4 && tries < 50) {
+    tries++;
+    const off = offsets[randInt(0, offsets.length - 1)];
+    const t = cTotal + off;
+    const { h, m } = minToHM(t);
+    if (h < 1 || h > 12 || m < 0 || m >= 60) continue;
+    if (m % step !== 0) continue;
+    const s = fmtTime(h, m);
+    if (!opts.has(s)) opts.add(s);
+  }
+
+  while (opts.size < 4) {
+    const t = genTime();
+    const s = fmtTime(t.h, t.m);
+    if (!opts.has(s)) opts.add(s);
+  }
+
+  const arr = [...opts];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function drawClock(h, m) {
+  const svg = document.getElementById("clockSvg");
+  const cx = 100, cy = 100, r = 90;
+
+  let html = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#334155" stroke-width="3"/>`;
+
+  for (let i = 0; i < 60; i++) {
+    const ang = (i * 6 - 90) * Math.PI / 180;
+    const isMajor = i % 5 === 0;
+    const r1 = isMajor ? 74 : 80;
+    const r2 = 85;
+    const sw = isMajor ? 2.5 : 1;
+    html += `<line x1="${cx + r1 * Math.cos(ang)}" y1="${cy + r1 * Math.sin(ang)}" x2="${cx + r2 * Math.cos(ang)}" y2="${cy + r2 * Math.sin(ang)}" stroke="#334155" stroke-width="${sw}" stroke-linecap="round"/>`;
+  }
+
+  for (let i = 1; i <= 12; i++) {
+    const ang = (i * 30 - 90) * Math.PI / 180;
+    const nr = 63;
+    html += `<text x="${cx + nr * Math.cos(ang)}" y="${cy + nr * Math.sin(ang)}" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#1e293b">${i}</text>`;
+  }
+
+  const mAng = (m * 6 - 90) * Math.PI / 180;
+  const mLen = 55;
+  html += `<line x1="${cx}" y1="${cy}" x2="${cx + mLen * Math.cos(mAng)}" y2="${cy + mLen * Math.sin(mAng)}" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>`;
+
+  const hVal = (h % 12) + m / 60;
+  const hAng = (hVal * 30 - 90) * Math.PI / 180;
+  const hLen = 38;
+  html += `<line x1="${cx}" y1="${cy}" x2="${cx + hLen * Math.cos(hAng)}" y2="${cy + hLen * Math.sin(hAng)}" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>`;
+
+  html += `<circle cx="${cx}" cy="${cy}" r="5" fill="#1e293b"/>`;
+
+  svg.innerHTML = html;
+}
+
+function nextQuestion() {
+  answered = false;
+  const t = genTime();
+  currentAnswer = fmtTime(t.h, t.m);
+  drawClock(t.h, t.m);
+
+  const opts = makeOptions(t.h, t.m);
+  const choicesEl = document.getElementById("choices");
+  choicesEl.innerHTML = "";
+  opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "ch-btn";
+    b.innerHTML = `<span class="kbd">${i + 1}</span>${o}`;
+    b.onclick = () => answer(b, o);
+    choicesEl.appendChild(b);
+  });
+
+  document.getElementById("reveal").innerHTML = "&nbsp;";
+  document.getElementById("nextBtn").style.display = "none";
+}
+
+function answer(btn, chosen) {
+  if (answered) return;
+  answered = true;
+  total++;
+  const isCorrect = chosen === currentAnswer;
+  if (isCorrect) correct++;
+
+  const revealEl = document.getElementById("reveal");
+  const btns = document.querySelectorAll(".ch-btn");
+  btns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.includes(currentAnswer)) b.classList.add("correct");
+  });
+
+  if (isCorrect) {
+    btn.classList.add("correct");
+    revealEl.innerHTML = `<span class="ok">✅ 正確！答案是 ${currentAnswer}</span>`;
+  } else {
+    btn.classList.add("wrong");
+    revealEl.innerHTML = `<span class="ng">❌ 答案是 ${currentAnswer}（你選了 ${chosen}）</span>`;
+  }
+
+  log.push({ question: total, time: currentAnswer, chosen, correct: isCorrect, level: level.id });
+
+  document.getElementById("scoreLabel").textContent = `答對 ${correct} / ${total}`;
+  document.getElementById("accLabel").textContent = total > 0 ? `正確率 ${Math.round(correct / total * 100)}%` : "正確率 —";
+  document.getElementById("nextBtn").style.display = "";
+}
+
+document.getElementById("nextBtn").onclick = nextQuestion;
+
+document.addEventListener("keydown", e => {
+  if (gameEl.style.display !== "flex") return;
+  if (!answered && e.key >= "1" && e.key <= "4") {
+    const idx = +e.key - 1;
+    const btns = document.querySelectorAll(".ch-btn");
+    if (btns[idx]) btns[idx].click();
+  }
+  if (answered && e.key === "Enter") {
+    nextQuestion();
+  }
+});
+
+document.getElementById("fsBtn").onclick = () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen();
+};
+
+document.getElementById("csvBtn").onclick = () => {
+  if (log.length === 0) { alert("尚無作答紀錄"); return; }
+  const BOM = "﻿";
+  const header = "題號,正確時間,選擇,是否答對,難度等級\n";
+  const rows = log.map(r => `${r.question},${r.time},${r.chosen},${r.correct ? "O" : "X"},Level ${r.level}`).join("\n");
+  const blob = new Blob([BOM + header + rows], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const d = new Date();
+  a.download = `時鐘讀讀看_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}_${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+document.getElementById("endBtn").onclick = () => {
+  document.getElementById("endTotal").textContent = `共作答 ${total} 題，答對 ${correct} 題`;
+  document.getElementById("endAcc").textContent = total > 0 ? `正確率 ${Math.round(correct / total * 100)}%` : "";
+  document.getElementById("endOverlay").classList.add("show");
+};
+
+})();
+</script>
+</body>
+</html>

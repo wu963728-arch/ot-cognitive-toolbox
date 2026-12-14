@@ -420,6 +420,17 @@ export const GAMES: Game[] = [
 
   // ───────── 數字與生活應用 ─────────
   {
+    id: "clock-reading",
+    name: "時鐘讀讀看",
+    emoji: "🕐",
+    domain: "numbers",
+    summary: "看類比時鐘讀出時間，四選一作答；五級難度從整點到任意分鐘，可投影與匿名 CSV。",
+    skills: ["時間概念", "數字辨識", "生活應用"],
+    versions: [
+      { label: "V1", dir: "v1", note: "五級難度（整點→任意分鐘），四選一選擇題，公布答案並即時計分" },
+    ],
+  },
+  {
     id: "shopping-cashier",
     name: "購物收銀・找零達人",
     emoji: "🧾",
