@@ -183,6 +183,18 @@ export const GAMES: Game[] = [
     ],
   },
 
+  {
+    id: "signal-monitor",
+    name: "城市訊號監控員",
+    emoji: "🚨",
+    domain: "reaction",
+    summary: "持續監控城市訊號燈，發現變色、停止閃爍或出現異常符號就點選確認；五級難度，分析左右側與前後半段察覺率。",
+    skills: ["持續性注意", "分配性注意", "反應速度"],
+    versions: [
+      { label: "V1", dir: "v1", note: "4–16 盞燈，三種異常、可同時 2 個，提示標示排、色弱友善形狀，可投影與匯出 CSV／JSON" },
+    ],
+  },
+
   // ───────── 視知覺與視覺搜尋 ─────────
   {
     id: "fruit-vision",
@@ -437,6 +449,18 @@ export const GAMES: Game[] = [
     skills: ["規劃", "前瞻思考", "問題解決"],
     versions: [
       { label: "V1", dir: "v1", note: "不計時、可投影討論，提供最佳下一步提示與上一步，附最少步數對照" },
+    ],
+  },
+
+  {
+    id: "laundry-station",
+    name: "洗衣工作站",
+    emoji: "🧺",
+    domain: "planning",
+    summary: "依清潔狀態、顏色與洗滌標示分類衣物，安排先洗哪一籃、依前後順序完成洗衣步驟，再收進衣櫃抽屜。",
+    skills: ["日常生活功能", "順序組織", "計畫與問題解決"],
+    versions: [
+      { label: "V1", dir: "v1", note: "分類→洗衣順序與步驟→收納三階段，五級難度（柔洗、不可烘乾、不可漂白、優先順序），規則卡與提示" },
     ],
   },
 

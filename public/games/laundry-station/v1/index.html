@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#155e75"><title>洗衣工作站 V1.0</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧺%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css"></head>
+<body><header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">🧺</span><div><h1>洗衣工作站 <small>V1.0</small></h1><p>日常生活功能・順序組織・計畫能力・問題解決</p></div></div><div class="top-actions"><button id="projector" class="ghost operator">獨立投影</button><button id="full" class="ghost">全螢幕</button></div></header>
+<main class="layout"><aside class="sidebar operator" aria-label="遊戲設定">
+<section class="panel settings"><h2>活動設定</h2>
+<div class="field"><label for="mode">活動模式</label><select id="mode"><option value="solo">個人挑戰</option><option value="group">團體討論／教師代按</option></select></div>
+<div id="groupSetup" class="field"><label for="people">參與人數（紀錄用）</label><input id="people" type="number" min="1" max="40" value="8" inputmode="numeric"></div>
+<div class="field"><label for="level">難度</label><select id="level"><option value="0">1 級 · 入門</option><option value="1" selected>2 級 · 基礎</option><option value="2">3 級 · 初階</option><option value="3">4 級 · 進階</option><option value="4">5 級 · 挑戰</option></select><p id="levelInfo" class="muted"></p></div>
+<div class="field split"><div><label for="rules">規則卡</label><select id="rules"><option value="show">一直顯示</option><option value="hide">需要時再看</option></select></div><div><label for="timer">計時</label><select id="timer"><option value="show">顯示用時</option><option value="hide">隱藏</option></select></div></div>
+<button id="start" class="primary wide">開始任務</button><p class="small muted">每局隨機產生一籃待處理衣物。</p></section>
+<section class="panel help"><h2>任務流程</h2><p>① <b>分類</b>：依乾淨與否、洗滌標示、顏色放到正確位置</p><p>② <b>洗衣</b>：決定先洗哪一籃，再依正確順序完成每個步驟</p><p>③ <b>收納</b>：把摺好的衣物放進衣櫃或抽屜</p><p><kbd>H</kbd> 提示　<kbd>P</kbd> 暫停／繼續</p></section></aside>
+<div class="workspace"><section class="game" id="game">
+<div class="stats"><div><span>階段</span><strong id="stageDisplay">—</strong></div><div><span>得分</span><strong id="scoreDisplay">0</strong></div><div><span>需修正</span><strong id="errorDisplay">0</strong></div><div><span>用時</span><strong id="clock">—</strong></div></div>
+<div class="stage-head"><div class="stage-crumb" id="steps"><span>分類</span><span>洗衣</span><span>收納</span><span>完成</span></div><h2 id="stageTitle">洗衣工作站</h2><p id="stageInstruction">完成分類、洗衣與收納三個步驟。</p></div>
+<div id="area" class="area"></div>
+<div id="feedback" class="feedback" aria-live="polite" hidden></div>
+<details id="rulesBox" class="rules"><summary>📋 洗衣規則卡</summary><div id="rulesBody"></div></details>
+<div id="pauseScreen" class="pause-screen" hidden><strong>暫停中</strong><p>休息一下，準備好再繼續。</p><button id="resume" class="primary operator">繼續任務</button></div></section>
+<section class="panel action-panel operator"><div class="action-title"><div><h2>活動控制</h2><p class="small muted" id="controlHelp">設定完成後開始任務。</p></div></div><div class="controls"><button id="hint" disabled>給予提示</button><button id="pause" disabled>暫停</button><button id="end" class="danger" disabled>結束任務</button><button id="restart" disabled>再來一籃</button></div></section>
+<section class="panel records operator"><div class="action-title"><div><h2>活動紀錄</h2><p id="recordInfo" class="small muted">尚無紀錄。資料只存在此頁，不會上傳。</p></div><div class="button-row"><button id="csv" disabled>匯出 CSV</button><button id="json" disabled>匯出 JSON</button></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>階段</th><th>對象</th><th>選擇</th><th>結果</th></tr></thead><tbody id="recordsBody"><tr><td colspan="5">尚未開始</td></tr></tbody></table></div></section>
+</div></main><footer>本遊戲為認知活動工具，非標準化評估。請勿輸入姓名、病歷或其他可識別資訊。</footer><div id="toast" role="status" hidden></div>
+<script src="shared.js"></script><script src="app.js"></script></body></html>
