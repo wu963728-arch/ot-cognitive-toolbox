@@ -342,6 +342,17 @@ export const GAMES: Game[] = [
     versions: [{ label: "三大主題・雙隊計分", dir: "v1" }],
   },
   {
+    id: "missing-showcase",
+    name: "消失的展示櫃",
+    emoji: "🗄️",
+    domain: "memory",
+    summary: "先記住展示櫃裡的物品與位置，遮蔽後找出消失、移位或被替換的物品；五級難度，可獨立投影與匯出 CSV／JSON。",
+    skills: ["視覺記憶", "空間記憶", "變化辨識"],
+    versions: [
+      { label: "V1.0", dir: "v1", note: "消失／移位／替換／混合四種題型，三大主題 60 項物品，團體教師評分與個人模式" },
+    ],
+  },
+  {
     id: "block-changes",
     name: "積木變變變",
     emoji: "🟦",
