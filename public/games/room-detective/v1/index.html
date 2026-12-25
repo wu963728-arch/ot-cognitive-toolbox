@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>認知遊戲｜房間記憶偵探</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#16202b;--card:#fff;--edge:#16202b;--sun:#ffc93c;--ok:#0f6b3a;--okbg:#dff5e4;--think:#8a4300;--thinkbg:#ffe7c2;--k:1}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:calc(clamp(14px,min(1.55vw,2.6vh),40px)*var(--k))}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;gap:.6rem;padding:.7rem max(1.2rem,16px) .8rem;background:var(--bg);color:#fff;font:1.1rem/1.4 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:700;min-height:44px;padding:.35rem 1rem;border:.13rem solid var(--edge);border-radius:.7rem;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:.25rem solid var(--sun);outline-offset:.15rem}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+header,#acts,.tools,.seg{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+h1{margin:0 .6rem 0 0;font-size:1.7rem;line-height:1.1}
+.seg button{background:transparent;color:#fff;border-color:#ffffff90}.seg .on{background:#fff;color:var(--ink);border-color:#fff}
+.tools{margin-left:auto}.tools button{background:var(--deep);color:#fff;border-color:#ffffff90;padding:.35rem .7rem}
+#stage{flex:1;display:flex;flex-direction:column}
+#msg{display:flex;align-items:center;gap:.7rem;min-height:3.1rem;padding:.4rem 1rem;border-radius:.7rem;background:var(--deep);font-size:1.35rem;font-weight:700;line-height:1.3}
+#msg::before{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:#ffffff30;content:"›"}
+#msg.ok{background:var(--okbg);color:var(--ok)}#msg.ok::before{content:"✓";background:var(--ok);color:#fff}
+#msg.think{background:var(--thinkbg);color:var(--think)}#msg.think::before{content:"？";background:var(--think);color:#fff}
+#acts button{font-size:1.2rem}#acts .go,#start{background:var(--sun);border-color:var(--sun);color:#16202b}
+#acts .far{margin-left:auto}
+#prog{display:flex;align-items:center;gap:.35rem;font-weight:700}#prog i{width:1.1rem;height:1.1rem;border:.16rem solid #fff;border-radius:50%}#prog i.f{background:var(--sun);border-color:var(--sun)}
+.no{position:absolute;top:-.1rem;left:-.1rem;min-width:2.1rem;height:2.1rem;padding:0 .3rem;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:.6rem 0 .6rem 0;font-size:1.25rem;font-weight:700;line-height:1}
+.nonum .no{display:none}
+#intro{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:1.3rem;padding:1.2rem max(1.2rem,16px)}
+#intro h2{margin:0;font-size:3rem;line-height:1.05;text-align:center}#intro p{margin:0;font-size:1.3rem;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%;max-width:60rem}
+.steps div{background:#fff;color:var(--ink);border-radius:1rem;padding:1rem;text-align:center;font-size:1.35rem;font-weight:700;line-height:1.35}
+.steps span{display:grid;place-items:center;height:6.5rem;margin-bottom:.8rem;border-radius:.7rem;background:var(--tint);font-size:3.4rem;line-height:1;white-space:nowrap}
+#start{font-size:1.7rem;padding:.6rem 3.5rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.steps div{display:flex;gap:1rem;align-items:center;text-align:left}.steps span{flex:none;width:7rem;height:4rem;margin:0;font-size:2rem}.tools{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#8f3f2a;--deep:#602616;--tint:#fbe3d2}
+#stage{flex-direction:row;gap:1rem}
+#grid{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:.7rem;padding:.8rem;border-radius:1rem;background:#5b3517;box-shadow:inset 0 0 0 .35rem #7d4d25}
+.cell{position:relative;min-height:7.4rem;padding:.3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff6e6;border:0;border-bottom:.45rem solid #c08a4f;border-radius:.7rem}
+.cell i{font-style:normal;font-size:min(4.2rem,11vh);line-height:1.15;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}.cell b{font-size:1.5rem;line-height:1.2}
+.cover{background:#a9703a;color:#fff}.ask{background:var(--sun);color:var(--ink)}
+.pick{box-shadow:0 0 0 .4rem var(--sun)}.pick::after,.hit::after{position:absolute;top:.3rem;right:.4rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;content:"●";background:var(--sun)}
+.hit{background:var(--okbg);box-shadow:0 0 0 .4rem #3fa76a}.hit::after{content:"✓";background:var(--ok);color:#fff}
+.hint{outline:.35rem dashed #fff;outline-offset:.05rem}
+aside{width:17rem;display:flex;flex-direction:column;gap:.6rem}
+aside ol{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+aside li{padding:.5rem .8rem;border-radius:.7rem;background:var(--deep);font-size:1.25rem;font-weight:700}aside li.on{background:#fff;color:var(--ink)}
+.note{flex:1;background:#fff6e6;color:var(--ink);border-radius:.7rem;padding:.8rem;font-size:1.2rem;line-height:1.45}.note b{display:block;margin-bottom:.3rem}.note ul{margin:0;padding-left:1.2rem}
+@media(max-width:820px){#stage{flex-direction:column}aside{width:100%}aside ol{grid-template-columns:repeat(3,1fr)}#grid{flex:none;gap:.4rem;padding:.5rem}.cell{min-height:6.4rem}.cell i{font-size:2.6rem}}
+</style><style id="ai-ui">
+:root {
+  --bg: #f3f2ec;
+  --deep: #1d3a40;
+  --ink: #1d3a40;
+  --edge: #d8ddd7;
+  --card: #fffefa;
+  --tint: #e4eee9;
+  --main: #3f7a72;
+  --sun: #c18a3d;
+  --ok: #245943;
+  --okbg: #e3f1e9;
+  --think: #704216;
+  --thinkbg: #fbf1e2;
+  --gutter: max(.9rem, 16px);
+  --top: .45rem;
+  --radius: 14px;
+  --rail: #718783;
+  --tie: #a9b5ad;
+  --control-edge: #849894;
+  --ochre: #99641f;
+  --door: #315a53;
+  --hit-edge: #54836c;
+}
+body {
+  gap: .5rem;
+  padding: var(--top) var(--gutter) .55rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+header, #acts, .seg, .tools { gap: .5rem; }
+header {
+  margin: calc(-1 * var(--top)) calc(-1 * var(--gutter)) 0;
+  padding: .4rem var(--gutter);
+  background: var(--deep);
+  color: #fffefa;
+}
+h1 { margin: 0; color: var(--ink); }
+header h1 { color: #fffefa; }
+button {
+  min-height: 44px;
+  padding: .24rem .65rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  line-height: 1.2;
+}
+header button, #acts button { white-space: nowrap; }
+.seg button, .tools button {
+  padding: .24rem .62rem;
+  background: transparent;
+  color: #fffefa;
+  border-color: #a0b8b6;
+}
+.seg .on, .tools button[aria-pressed='true'] {
+  background: #fffefa;
+  color: var(--deep);
+  border-color: #fffefa;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#prog {
+  gap: .2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+header #prog { color: #fffefa; }
+#prog i {
+  flex: none;
+  width: .92rem;
+  height: .92rem;
+  border: 2px solid #d3e1dc;
+}
+#prog i.f {
+  background: var(--sun);
+  border-color: #f3cf93;
+  box-shadow: inset 0 0 0 2px var(--deep);
+}
+button:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fffefa;
+}
+header button:focus-visible {
+  outline-color: #fffefa;
+  box-shadow: 0 0 0 2px var(--deep);
+}
+.no {
+  top: -1px;
+  left: -1px;
+  min-width: 1.8rem;
+  height: 1.75rem;
+  background: var(--deep);
+  border-radius: 10px 0 9px 0;
+  color: #fffefa;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+#msg {
+  gap: .55rem;
+  min-height: 2.45rem;
+  padding: .23rem .6rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: #eef2ee;
+  color: var(--ink);
+  line-height: 1.2;
+}
+#msg::before {
+  width: 1.65rem;
+  height: 1.65rem;
+  background: #d9e7df;
+  color: var(--deep);
+}
+#msg.ok { border-color: #7ca992; background: var(--okbg); color: var(--ok); }
+#msg.think { border: 1px dashed #a77237; background: var(--thinkbg); color: var(--think); }
+#msg.ok::before { background: var(--ok); color: #fff; }
+#msg.think::before { background: var(--think); color: #fff; }
+#acts .go, #start {
+  background: var(--main);
+  border-color: var(--main);
+  color: #fff;
+}
+button:disabled, #acts .go:disabled {
+  opacity: 1;
+  border: 1px dashed #71847e;
+  background: #e9ece7;
+  color: #475954;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#intro {
+  align-content: safe center;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+  background: var(--bg);
+  color: var(--ink);
+}
+#intro h2 { color: var(--ink); line-height: 1.1; }
+#intro p { color: #3e5756; }
+.steps { counter-reset: step; gap: .75rem; max-width: 55rem; }
+.steps div {
+  counter-increment: step;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: .5rem;
+  align-content: start;
+  padding: .7rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 2px 0 #dfe5dc;
+  text-align: center;
+}
+.steps div::before {
+  content: counter(step, decimal-leading-zero);
+  justify-self: start;
+  padding: .12rem .4rem;
+  border-radius: 7px 0 7px 0;
+  background: var(--deep);
+  color: #fffefa;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.steps span {
+  width: 100%;
+  height: auto;
+  min-height: 5.25rem;
+  margin: 0;
+  padding: .35rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--deep);
+  font-size: 3.4rem;
+  white-space: normal;
+}
+.steps div:nth-child(2) span { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+#start { padding: .45rem 3rem; }
+#stage { flex: 1; gap: .5rem; min-height: min-content; }
+#grid {
+  grid-auto-rows: minmax(min-content, 1fr);
+  gap: max(7px, .45rem);
+  padding: max(6px, .42rem);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: #e9ede7;
+  box-shadow: inset 0 1px 0 #fffefa;
+}
+.cell {
+  --cell-frame: inset 0 0 0 0 transparent;
+  --shelf: var(--tie);
+  --cell-shadow: var(--cell-frame), inset 0 -2px 0 #e3eae4, 0 2px 0 var(--shelf);
+  min-height: 44px;
+  gap: 0;
+  padding: 2px .2rem;
+  border: 1px solid #9caea7;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--cell-shadow);
+}
+.cell i { line-height: 1.08; }
+.cell b { max-width: 100%; overflow-wrap: anywhere; }
+.cell.cover {
+  --shelf: var(--rail);
+  background: var(--door);
+  border-color: var(--deep);
+  color: #fffefa;
+}
+.cover .no { box-shadow: 1px 1px 0 #a0b8b6; }
+.cover::before, .hint::before {
+  content: '';
+  position: absolute;
+  border-radius: 7px;
+  pointer-events: none;
+}
+.cover::before { inset: 4px; border: 1px solid #87aaa0; }
+.cover::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: .65rem;
+  width: .28rem;
+  height: 1.3rem;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: #cfdfd7;
+  pointer-events: none;
+}
+.cell.ask, .cell.pick {
+  --cell-frame: inset 0 0 0 2px var(--ochre);
+  border-color: var(--ochre);
+}
+.cell.ask { background: #fbf1dc; color: var(--think); }
+.cell.hit {
+  --cell-frame: inset 0 0 0 2px var(--hit-edge);
+  --shelf: #7ca992;
+  border-color: var(--hit-edge);
+  background: var(--okbg);
+  color: var(--ok);
+}
+.pick::after, .hit::after {
+  top: 3px;
+  right: 3px;
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.pick::after { background: var(--ochre); color: #fffefa; }
+.hit::after { background: var(--ok); color: #fff; }
+.cell.hint:not(:focus-visible) { outline: none; }
+.cell.hint::before { inset: 4px; border: 3px dashed var(--ochre); }
+.cell.hint:is(.pick, .hit)::before { top: calc(1.75rem + 4px); }
+.cell:focus-visible { box-shadow: var(--cell-shadow), 0 0 0 2px #fffefa; }
+aside {
+  flex: 0 0 27%;
+  width: auto;
+  gap: .45rem;
+}
+aside > ol {
+  position: relative;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 0;
+  padding: .22rem .18rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+aside > ol::before {
+  content: '';
+  position: absolute;
+  top: calc(.56rem + 1px);
+  left: 15%;
+  right: 19%;
+  border-top: 2px solid var(--rail);
+  pointer-events: none;
+}
+aside > ol > li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .12rem;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+aside > ol > li::before {
+  content: '';
+  width: .68rem;
+  height: .68rem;
+  border: 2px solid var(--rail);
+  border-radius: 50%;
+  background: var(--card);
+}
+aside > ol > li.on {
+  background: var(--tint);
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+aside > ol > li.on::before {
+  border-color: var(--deep);
+  background: var(--deep);
+  box-shadow: inset 0 0 0 2px var(--card);
+}
+.note {
+  padding: clamp(8px, .42rem, 16px);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.note b { margin-bottom: .2rem; }
+.note ul { padding-inline-start: 1rem; }
+.note li {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.28;
+}
+.note li + li { margin-top: .12rem; }
+@media (hover: hover) and (pointer: fine) {
+  header button:not(:disabled):hover, #acts button:not(:disabled):hover, #start:hover {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+  .cell:hover:not(.hint):not(:focus-visible) {
+    outline: 2px solid var(--main);
+    outline-offset: -4px;
+  }
+  .cell.cover:hover:not(:focus-visible) { outline-color: #cfdfd7; }
+}
+@media (min-width: 821px) {
+  body {
+    --fit: clamp(0px, calc(10vh - 3.4rem), .5rem);
+    --fit-gap: calc(4px + .55 * var(--fit));
+    --top: calc(4px + .45 * var(--fit));
+    height: 100vh;
+    height: 100dvh;
+    gap: var(--fit-gap);
+    padding-bottom: var(--top);
+  }
+  header, #msg, #acts { flex: none; }
+  header, #acts, .seg, .tools { gap: var(--fit-gap); }
+  header { padding-block: var(--top); }
+  header .seg button, header .tools button, #acts button { padding-block: min(.24rem, var(--fit)); }
+  #stage { gap: max(8px, var(--fit-gap)); }
+  #grid { gap: max(5px, var(--fit-gap)); padding: max(5px, .42 * var(--fit) + 4px); }
+  #msg {
+    min-height: clamp(44px, calc(1.65rem + 2px + 1.5 * var(--fit)), 2.45rem);
+    padding-block: min(.23rem, var(--fit));
+  }
+}
+@media (max-width: 820px) {
+  #acts .far { margin-left: 0; }
+  .steps { max-width: 34rem; }
+  aside { flex: none; width: 100%; }
+  .cell { padding-top: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 微調：選取狀態更醒目、留白 */
+.cell.pick{background:#ffe7ad;box-shadow:0 0 0 .25rem #a5691c}
+.cell.hint{outline-width:.28rem}
+.note{padding:.7rem .8rem}
+/* 五個難度：頂部橫幅縮小留白，維持一行 */
+header,header .seg,header .tools{gap:.3rem}
+header .seg button,header .tools button{padding-inline:.42rem}
+#prog i{width:.78rem;height:.78rem}
+</style>
+</head><body>
+<header><h1>房間記憶偵探</h1><div class="seg" id="lv" role="group" aria-label="難度"></div><div id="prog"></div>
+<div class="tools"><button id="how">玩法</button><button id="num">編號：開</button><button id="zo" aria-label="字體縮小">A－</button><button id="zi" aria-label="字體放大">A＋</button><button id="full">全螢幕</button></div></header>
+<main id="stage"></main>
+<div id="msg" aria-live="polite"></div>
+<div id="acts"></div>
+<section id="intro"><h2>房間記憶偵探</h2><p>記住櫃子上的東西，找出哪裡不一樣。</p><div class="steps"><div><span aria-hidden="true">👀</span>慢慢看：有什麼？在哪裡？</div><div><span aria-hidden="true">☕ ❔ 📕</span>蓋起來，一起回想</div><div><span aria-hidden="true">🔍</span>找出改變的位置</div></div><button id="start">開始</button></section>
+<script>
+const $=i=>document.getElementById(i);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let zoom=+store.get('cg-zoom')||1,nums=store.get('cg-nums')!=='0';
+function look(){document.documentElement.style.setProperty('--k',zoom);document.body.classList.toggle('nonum',!nums);$('num').textContent=nums?'編號：開':'編號：關';$('num').setAttribute('aria-pressed',nums);store.set('cg-zoom',zoom);store.set('cg-nums',nums?1:0)}
+$('zo').onclick=()=>{zoom=Math.max(.8,+(zoom-.1).toFixed(1));look()};
+$('zi').onclick=()=>{zoom=Math.min(1.5,+(zoom+.1).toFixed(1));look()};
+$('num').onclick=()=>{nums=!nums;look()};
+$('full').onclick=()=>{const no=()=>say('這裡無法切換全螢幕，請改按鍵盤 F11。');try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen();r&&r.catch(no)}}catch(e){no()}};
+let msg=['',''];
+function say(t,k){msg=[t,k||''];$('msg').textContent=t||prompt0();$('msg').className=t?k||'':''}
+function prog(label,done,total){$('prog').innerHTML=label+' '+Array.from({length:total},(_,i)=>'<i class="'+(i<done?'f':'')+'"></i>').join('')+' '+done+'／'+total}
+function levels(names,pick){$('lv').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.dataset.f='lv'+i;b.className=i===S.l?'on':'';b.setAttribute('aria-pressed',i===S.l);b.onclick=()=>{pick(i);say('');draw()};$('lv').append(b)})}
+function acts(list){$('acts').innerHTML='';for(const[t,fn,cls,off]of list){const b=document.createElement('button');b.textContent=t;b.dataset.f=t;b.className=cls||'';b.disabled=!!off;b.onclick=fn;$('acts').append(b)}}
+function draw(){const a=document.activeElement,f=a&&a.dataset?a.dataset.f:null;render();if(!msg[0])say('');$('intro').hidden=!!S.on;if(f){const n=document.querySelector('[data-f="'+CSS.escape(f)+'"]');n&&n.focus({preventScroll:true})}}
+$('start').onclick=()=>{S.on=true;draw()};
+$('how').onclick=()=>{S.on=false;draw();$('start').focus()};
+function boot(start){const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>S);const go=d=>{start(d||{});look();draw()};
+if(h&&h.ready)h.ready(go);else go(h&&h.data)}
+
+const ALL=[['☕','杯子'],['📕','書'],['⏰','鬧鐘'],['🔑','鑰匙'],['👓','眼鏡'],['☂️','雨傘'],['📱','手機'],['🍎','蘋果'],['🧢','帽子'],['👟','鞋子'],['🌷','花'],['🕯️','蠟燭'],['✂️','剪刀'],['🧸','玩偶'],['🎒','背包'],['📻','收音機'],['🍌','香蕉'],['✏️','鉛筆'],['🧴','乳液'],['🪥','牙刷'],['🥄','湯匙'],['🧦','襪子'],['🧤','手套'],['📷','相機'],['🔦','手電筒'],['🧹','掃把'],['🥕','紅蘿蔔'],['🍋','檸檬'],['🧣','圍巾'],['🪴','盆栽']];
+const LV=[{n:6,cols:3,ch:['gone']},{n:9,cols:3,ch:['gone','new']},{n:9,cols:3,ch:['gone','new','swap']},{n:12,cols:4,ch:['gone','new','swap']},{n:15,cols:5,ch:['gone','new','new','swap','swap']}];
+let S={l:0,a:[],b:[],diff:[],phase:'look',pick:[],found:[],hint:-1,ask:-1,on:false};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function make(l){const c=LV[l],m=mix(ALL.map((_,i)=>i)),a=m.slice(0,c.n),b=[...a],spare=m.slice(c.n),pos=mix([...Array(c.n).keys()]),diff=[];
+ for(const k of c.ch){if(k==='swap'){const x=pos.pop(),y=pos.pop();[b[x],b[y]]=[b[y],b[x]];diff.push({k,at:[x,y]})}else{const x=pos.pop();b[x]=k==='gone'?-1:spare.pop();diff.push({k,at:[x]})}}
+ S={l,a,b,diff,phase:'look',pick:[],found:[],hint:-1,ask:-1,on:S.on}}
+const name=i=>ALL[i][1],targets=()=>S.diff.flatMap(d=>d.at);
+function where(x){const c=LV[S.l].cols,rows=S.a.length/c;return(rows===2?['上排','下排']:['上排','中排','下排'])[Math.floor(x/c)]+'左邊數第 '+(x%c+1)+' 個'}
+const explain=()=>S.diff.map(d=>d.k==='swap'?'「'+name(S.a[d.at[0]])+'」和「'+name(S.a[d.at[1]])+'」交換位置':d.k==='gone'?'「'+name(S.a[d.at[0]])+'」不見了':'「'+name(S.a[d.at[0]])+'」換成「'+name(S.b[d.at[0]])+'」');
+function prompt0(){return{look:'慢慢看：有哪些東西？放在哪裡？',cover:'一起回想：剛剛看到哪些東西？',find:'有 '+targets().length+' 個位置不一樣，是哪幾個？',answer:'答案都在這裡。'}[S.phase]}
+function clear(p){S.phase=p;S.pick=[];S.found=[];S.hint=-1;S.ask=-1;say('')}
+function render(){const P=S.phase,T=targets(),c=LV[S.l].cols;
+ levels(['初級','中級','高級','挑戰','專家'],i=>{make(i)});
+ if(P==='find'||P==='answer')prog('找到',P==='answer'?T.length:S.found.length,T.length);else $('prog').innerHTML='';
+ $('stage').innerHTML='<div id="grid" style="--n:'+c+'"></div><aside><ol>'+[['look','觀察'],['cover','回想'],['find','找不同']].map(([k,t])=>'<li class="'+(k===P||(P==='answer'&&k==='find')?'on':'')+'">'+t+'</li>').join('')+'</ol><div class="note">'+(P==='answer'?'<b>改變的地方</b><ul>'+explain().map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<b>可以這樣說</b>上排、中排、下排<br>左邊、右邊<br>在○○的旁邊')+'</div></aside>';
+ (P==='look'||P==='cover'?S.a:S.b).forEach((it,x)=>{const d=document.createElement('button'),hid=P==='cover';d.dataset.f='c'+x;
+  d.className='cell'+(hid?S.ask===x?' ask':' cover':'')+(S.pick.includes(x)?' pick':'')+(S.found.includes(x)||(P==='answer'&&T.includes(x))?' hit':'')+(S.hint===x?' hint':'');
+  d.innerHTML='<span class="no">'+(x+1)+'</span>'+(hid?'<i>'+(S.ask===x?'？':'&nbsp;')+'</i><b>&nbsp;</b>':it<0?'<i>&nbsp;</i><b>（空的）</b>':'<i>'+ALL[it][0]+'</i><b>'+ALL[it][1]+'</b>');
+  if(hid)d.setAttribute('aria-label',(x+1)+' 號，蓋住了');
+  d.onclick=()=>{if(P==='cover'){S.ask=x;say(where(x)+'，放的是什麼？');draw()}if(P!=='find'||S.found.includes(x))return;S.pick=S.pick.includes(x)?S.pick.filter(v=>v!==x):[...S.pick,x];say('');draw()};$('grid').append(d)});
+ const A=[];
+ if(P==='look')A.push(['看好了，蓋起來',()=>{clear('cover');draw()},'go']);
+ if(P==='cover')A.push(['看改變後的櫃子',()=>{clear('find');draw()},'go'],['考考記憶',()=>{S.ask=Math.floor(Math.random()*S.a.length);say(where(S.ask)+'，放的是什麼？');draw()}],['公布這題答案',()=>say(where(S.ask)+'是「'+name(S.a[S.ask])+'」','ok'),'',S.ask<0]);
+ if(P==='find')A.push(['檢查',check,'go',!S.pick.length],['提示',()=>{S.hint=T.find(x=>!S.found.includes(x)&&!S.pick.includes(x))??-1;say(S.hint<0?'該點的位置都點到了，按「檢查」看看。':'提示：注意虛線框的位置。','think');draw()}],['顯示答案',()=>{S.phase='answer';S.pick=[];S.hint=-1;say('一起看看哪裡變了。','ok');draw()}]);
+ if(P!=='look')A.push(['再看原本的櫃子',()=>{clear('look');say('這是原本的櫃子。');draw()}]);
+ A.push(['重新開始',()=>{clear('look');draw()},'far'],['換一個櫃子',()=>{make(S.l);say('');draw()}]);acts(A)}
+function check(){const T=targets(),ok=S.pick.filter(x=>T.includes(x)),miss=S.pick.length-ok.length;S.found=[...S.found,...ok];S.pick=[];if(S.found.includes(S.hint))S.hint=-1;
+ if(S.found.length===T.length){S.phase='answer';S.hint=-1;say('全部找到了！大家是怎麼記住的？','ok')}
+ else if(ok.length)say('找到了！還有 '+(T.length-S.found.length)+' 個位置。'+(miss?'其他選的位置沒有變。':''),'ok');else say('這裡沒有變，再看看別的位置。','think');draw()}
+boot(d=>{if(d.a&&d.a.length)Object.assign(S,d);else make(0)});
+</script></body></html>

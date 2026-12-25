@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>認知遊戲｜旅人明信片</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#16202b;--card:#fff;--edge:#16202b;--sun:#ffc93c;--ok:#0f6b3a;--okbg:#dff5e4;--think:#8a4300;--thinkbg:#ffe7c2;--k:1}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:calc(clamp(14px,min(1.55vw,2.6vh),40px)*var(--k))}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;gap:.6rem;padding:.7rem max(1.2rem,16px) .8rem;background:var(--bg);color:#fff;font:1.1rem/1.4 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:700;min-height:44px;padding:.35rem 1rem;border:.13rem solid var(--edge);border-radius:.7rem;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:.25rem solid var(--sun);outline-offset:.15rem}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+header,#acts,.tools,.seg{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+h1{margin:0 .6rem 0 0;font-size:1.7rem;line-height:1.1}
+.seg button{background:transparent;color:#fff;border-color:#ffffff90}.seg .on{background:#fff;color:var(--ink);border-color:#fff}
+.tools{margin-left:auto}.tools button{background:var(--deep);color:#fff;border-color:#ffffff90;padding:.35rem .7rem}
+#stage{flex:1;display:flex;flex-direction:column}
+#msg{display:flex;align-items:center;gap:.7rem;min-height:3.1rem;padding:.4rem 1rem;border-radius:.7rem;background:var(--deep);font-size:1.35rem;font-weight:700;line-height:1.3}
+#msg::before{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:#ffffff30;content:"›"}
+#msg.ok{background:var(--okbg);color:var(--ok)}#msg.ok::before{content:"✓";background:var(--ok);color:#fff}
+#msg.think{background:var(--thinkbg);color:var(--think)}#msg.think::before{content:"？";background:var(--think);color:#fff}
+#acts button{font-size:1.2rem}#acts .go,#start{background:var(--sun);border-color:var(--sun);color:#16202b}
+#acts .far{margin-left:auto}
+#prog{display:flex;align-items:center;gap:.35rem;font-weight:700}#prog i{width:1.1rem;height:1.1rem;border:.16rem solid #fff;border-radius:50%}#prog i.f{background:var(--sun);border-color:var(--sun)}
+.no{position:absolute;top:-.1rem;left:-.1rem;min-width:2.1rem;height:2.1rem;padding:0 .3rem;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:.6rem 0 .6rem 0;font-size:1.25rem;font-weight:700;line-height:1}
+.nonum .no{display:none}
+#intro{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:1.3rem;padding:1.2rem max(1.2rem,16px)}
+#intro h2{margin:0;font-size:3rem;line-height:1.05;text-align:center}#intro p{margin:0;font-size:1.3rem;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%;max-width:60rem}
+.steps div{background:#fff;color:var(--ink);border-radius:1rem;padding:1rem;text-align:center;font-size:1.35rem;font-weight:700;line-height:1.35}
+.steps span{display:grid;place-items:center;height:6.5rem;margin-bottom:.8rem;border-radius:.7rem;background:var(--tint);font-size:3.4rem;line-height:1;white-space:nowrap}
+#start{font-size:1.7rem;padding:.6rem 3.5rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.steps div{display:flex;gap:1rem;align-items:center;text-align:left}.steps span{flex:none;width:7rem;height:4rem;margin:0;font-size:2rem}.tools{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root {
+  --bg: #f3f2ec;
+  --deep: #1d3a40;
+  --ink: #1d3a40;
+  --edge: #d8ddd7;
+  --card: #fffefa;
+  --tint: #e4eee9;
+  --main: #3f7a72;
+  --sun: #c18a3d;
+  --ok: #245943;
+  --okbg: #e3f1e9;
+  --think: #704216;
+  --thinkbg: #fbf1e2;
+  --gutter: max(.9rem, 16px);
+  --top: .45rem;
+  --radius: 14px;
+  --control-edge: #849894;
+  --ticket-gold: #99641f;
+  --ticket-selected: #f9edcf;
+  --board-gap: .25rem .55rem;
+}
+body {
+  min-height: 100dvh;
+  gap: .5rem;
+  padding: var(--top) var(--gutter) .55rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+header, #acts, .seg, .tools { gap: .5rem; }
+header {
+  margin: calc(-1 * var(--top)) calc(-1 * var(--gutter)) 0;
+  padding: .4rem var(--gutter);
+  background: var(--deep);
+  color: #fffefa;
+}
+h1 { margin: 0; color: var(--ink); }
+header h1 { color: #fffefa; }
+button {
+  min-height: 44px;
+  padding: .24rem .65rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  line-height: 1.2;
+}
+header button, #acts button { white-space: nowrap; }
+.seg button, .tools button {
+  padding: .24rem .62rem;
+  background: transparent;
+  color: #fffefa;
+  border-color: #a0b8b6;
+}
+.seg .on, .tools button[aria-pressed='true'] {
+  background: #fffefa;
+  color: var(--deep);
+  border-color: #fffefa;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#prog {
+  gap: .2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+header #prog { color: #fffefa; }
+#prog i {
+  flex: none;
+  width: .92rem;
+  height: .92rem;
+  border: 2px solid #d3e1dc;
+}
+#prog i.f {
+  background: var(--sun);
+  border-color: #f3cf93;
+  box-shadow: inset 0 0 0 2px var(--deep);
+}
+button:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fffefa;
+}
+header button:focus-visible {
+  outline-color: #fffefa;
+  box-shadow: 0 0 0 2px var(--deep);
+}
+.no {
+  top: -1px;
+  left: -1px;
+  min-width: 1.8rem;
+  height: 1.75rem;
+  background: var(--deep);
+  border-radius: 10px 0 9px 0;
+  color: #fffefa;
+  font-variant-numeric: tabular-nums;
+}
+#msg {
+  gap: .55rem;
+  min-height: 2.45rem;
+  padding: .23rem .6rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: #eef2ee;
+  color: var(--ink);
+  line-height: 1.2;
+}
+#msg::before {
+  width: 1.65rem;
+  height: 1.65rem;
+  background: #d9e7df;
+  color: var(--deep);
+}
+#msg.ok { border-color: #7ca992; }
+#msg.think { border: 1px dashed #a77237; }
+#msg.ok::before { background: var(--ok); color: #fff; }
+#msg.think::before { background: var(--think); color: #fff; }
+#acts .go, #start {
+  background: var(--main);
+  border-color: var(--main);
+  color: #fff;
+}
+button:disabled, #acts .go:disabled {
+  opacity: 1;
+  border: 1px dashed #71847e;
+  background: #e9ece7;
+  color: #475954;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#intro {
+  align-content: safe center;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+  background: var(--bg);
+  color: var(--ink);
+}
+#intro h2 { color: var(--ink); line-height: 1.1; }
+#intro p { color: #3e5756; }
+.steps { counter-reset: step; gap: .75rem; max-width: 55rem; }
+.steps div {
+  counter-increment: step;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: .5rem;
+  align-content: start;
+  padding: .7rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 2px 0 #dfe5dc;
+  text-align: center;
+}
+.steps div::before {
+  content: counter(step, decimal-leading-zero);
+  justify-self: start;
+  padding: .12rem .4rem;
+  border-radius: 7px 0 7px 0;
+  background: var(--deep);
+  color: #fffefa;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.steps span {
+  width: 100%;
+  height: auto;
+  min-height: 5.25rem;
+  margin: 0;
+  padding: .35rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--deep);
+  font-size: 3.4rem;
+  white-space: normal;
+}
+.steps div:nth-child(2) span { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+#start { padding: .45rem 3rem; }
+#stage {
+  flex: 1;
+  min-height: min-content;
+  gap: .4rem;
+}
+@media (max-width:820px){#acts .far{margin-left:0}.steps{max-width:34rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{flex-direction:row;gap:.8rem}
+.card{flex:1.5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr);gap:.6rem;padding:.7rem;border:1px solid var(--edge);border-radius:14px;background:#e9efe9}
+.clue{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.5rem .8rem;border:1px solid #9caea7;border-radius:12px;background:var(--card);line-height:1.3}
+.clue i{font-style:normal;font-size:2.6rem;line-height:1.1}.clue b{font-size:1.25rem;color:#475954}.clue span.x{font-size:1.65rem;text-wrap:balance}
+.clue.shut{background:#2f5a55;color:#fffefa;border-color:var(--deep);box-shadow:inset 0 0 0 4px #2f5a55,inset 0 0 0 5px #8fb0a9}.clue.shut b{color:#fffefa;font-size:1.65rem}.clue.shut em{font-style:normal;font-size:1.15rem}
+.side{flex:1;display:flex;flex-direction:column;gap:.5rem;padding:.7rem .8rem;border:1px solid var(--edge);border-radius:14px;background:var(--card)}
+.side h2{margin:0;font-size:1.6rem;line-height:1.25}.side p{margin:0;font-size:1.3rem;line-height:1.45}
+.opt{position:relative;flex:1;max-height:5.2rem;display:grid;place-items:center;padding:.3rem 2.4rem;font-size:1.75rem;border-radius:12px}
+.opt.ok{background:var(--okbg);border:3px solid var(--ok);color:var(--ok)}.opt.no2{background:var(--thinkbg);border:2px dashed #a5691c;color:var(--think)}
+.opt.ok::after,.opt.no2::after{position:absolute;right:.6rem;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;content:"✓";background:var(--ok);color:#fff}.opt.no2::after{content:"？";background:var(--think)}
+.tag{padding:.5rem .8rem;border-radius:12px;background:var(--okbg);border:2px solid var(--ok);color:var(--ok);font-size:1.6rem;font-weight:700;line-height:1.3}
+@media(max-width:820px){#stage{flex-direction:column}}
+</style></head><body>
+<header><h1>旅人明信片</h1><div class="seg" id="lv" role="group" aria-label="難度"></div><div id="prog"></div>
+<div class="tools"><button id="how">玩法</button><button id="num">編號：開</button><button id="zo" aria-label="字體縮小">A－</button><button id="zi" aria-label="字體放大">A＋</button><button id="full">全螢幕</button></div></header>
+<main id="stage"></main>
+<div id="msg" aria-live="polite"></div>
+<div id="acts"></div>
+<section id="intro"><h2>旅人明信片</h2><p>從線索猜猜看，旅人去了台灣的哪裡？</p><div class="steps"><div><span aria-hidden="true">🌅</span>先暖身：今天是哪一天？</div><div><span aria-hidden="true">💌</span>一條一條翻開線索</div><div><span aria-hidden="true">🗺️</span>猜地方，再聊一聊</div></div><button id="start">開始</button></section>
+<script>
+
+const $=i=>document.getElementById(i);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let zoom=+store.get('cg-zoom')||1,nums=store.get('cg-nums')!=='0';
+function look(){document.documentElement.style.setProperty('--k',zoom);document.body.classList.toggle('nonum',!nums);$('num').textContent=nums?'編號：開':'編號：關';$('num').setAttribute('aria-pressed',nums);store.set('cg-zoom',zoom);store.set('cg-nums',nums?1:0)}
+$('zo').onclick=()=>{zoom=Math.max(.8,+(zoom-.1).toFixed(1));look()};
+$('zi').onclick=()=>{zoom=Math.min(1.5,+(zoom+.1).toFixed(1));look()};
+$('num').onclick=()=>{nums=!nums;look()};
+$('full').onclick=()=>{const no=()=>say('這裡無法切換全螢幕，請改按鍵盤 F11。');try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen();r&&r.catch(no)}}catch(e){no()}};
+let msg=['',''];
+function say(t,k){msg=[t,k||''];$('msg').textContent=t||prompt0();$('msg').className=t?k||'':''}
+function prog(label,done,total){$('prog').innerHTML=label+' '+Array.from({length:total},(_,i)=>'<i class="'+(i<done?'f':'')+'"></i>').join('')+' '+done+'／'+total}
+function levels(names,pick){$('lv').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.dataset.f='lv'+i;b.className=i===S.l?'on':'';b.setAttribute('aria-pressed',i===S.l);b.onclick=()=>{pick(i);say('');draw()};$('lv').append(b)})}
+function acts(list){$('acts').innerHTML='';for(const[t,fn,cls,off]of list){const b=document.createElement('button');b.textContent=t;b.dataset.f=t;b.className=cls||'';b.disabled=!!off;b.onclick=fn;$('acts').append(b)}}
+function draw(){const a=document.activeElement,f=a&&a.dataset?a.dataset.f:null;render();if(!msg[0])say('');$('intro').hidden=!!S.on;if(f){const n=document.querySelector('[data-f="'+CSS.escape(f)+'"]');n&&n.focus({preventScroll:true})}}
+$('start').onclick=()=>{S.on=true;draw()};
+$('how').onclick=()=>{S.on=false;draw();$('start').focus()};
+function boot(start){const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>S);const go=d=>{start(d||{});look();draw()};
+if(h&&h.ready)h.ready(go);else go(h&&h.data)}
+
+const K=[['🌤️','天氣'],['🍽️','食物'],['🎉','活動'],['🚆','交通']];
+// p 地點、c 四條線索（天氣、食物、活動、交通）、o 其他選項、w 時間答案、wo 時間選項、note 補充
+const SE=['春天','夏天','秋天','冬天'];
+const L=[
+[{p:'台南',c:['太陽很大，走一下就流汗','早上喝牛肉湯，下午吃棺材板','參觀赤崁樓和安平古堡','搭高鐵到站，再轉火車進市區'],o:['花蓮','基隆'],note:'台南的古蹟和小吃都很有名。'},
+ {p:'日月潭',c:['清晨的湖面有一層薄霧','喝紅茶，還買了茶葉蛋','騎自行車，看湖邊的風景','從台中搭客運上山，再坐船遊湖'],o:['墾丁','淡水'],note:'日月潭在南投縣。'},
+ {p:'花蓮',c:['海風很大，天空很藍','吃了扁食，買麻糬當伴手禮','到七星潭看海、撿石頭看一看','火車一路沿著東部的海岸走'],o:['台中','嘉義'],note:'七星潭是海灣，不是湖。'}],
+[{p:'台東',c:['白天很熱，清晨比較涼快','在火車上吃池上便當','到鹿野高台看熱氣球升空','搭火車走南迴線，看到太平洋'],o:['苗栗','宜蘭','台南'],w:'夏天',wo:SE,note:'鹿野的熱氣球活動多半在暑假前後。'},
+ {p:'苗栗',c:['天氣暖和，偶爾下小雨','吃客家小炒，喝擂茶','山上的油桐花開了，像下雪一樣','到三義看舊山線的鐵道'],o:['台東','屏東','基隆'],w:'春天',wo:SE,note:'油桐花大約在四、五月開。'},
+ {p:'宜蘭',c:['東北季風來了，又濕又冷','吃三星蔥做的蔥油餅','在礁溪泡溫泉，全身都暖了','從台北搭客運，穿過雪山隧道'],o:['高雄','台中','台東'],w:'冬天',wo:SE,note:'礁溪的溫泉就在平地，走路就能到。'}],
+[{p:'美濃',c:['早晚有點涼，中午很舒服','吃了粄條，也喝了擂茶','田裡開滿花海，還看了做油紙傘','從高雄市區搭客運，往山邊走'],o:['北埔','三義','關西','旗津'],w:'冬天',wo:SE,note:'美濃的花海多半在冬天休耕時開放。'},
+ {p:'白河',c:['太陽一早就很大','喝蓮子湯，吃蓮藕料理','清晨看水田裡的蓮花打開','搭火車到新營，再轉客運'],o:['池上','官田','埔里','花壇'],w:'夏天',wo:SE,note:'白河在台南市，蓮花大約在夏天開。'},
+ {p:'阿里山',c:['清晨很冷，雲就在腳下','喝高山茶，吃山葵做的點心','天沒亮就去等日出，路邊櫻花開了','從嘉義坐小火車慢慢上山'],o:['陽明山','太平山','合歡山','溪頭'],w:'春天',wo:SE,note:'阿里山的櫻花大約在三、四月開。'}],
+[{p:'平溪',c:['晚上有點冷，要穿厚外套','吃了一碗熱騰騰的湯圓','把心願寫在紙上，看著它升上天空','坐小火車，鐵軌就從老街中間穿過'],o:['鹿港','美濃','淡水'],w:'大約 2 月',wo:['大約 2 月','大約 5 月','大約 8 月','大約 10 月'],note:'元宵節放天燈，國曆大約在二月到三月初。'},
+ {p:'鹿港',c:['天氣悶熱，午後下了一場雨','吃蚵仔煎，買了牛舌餅','看划龍舟，家家門口掛著艾草','到彰化火車站，再轉客運'],o:['平溪','礁溪','恆春'],w:'大約 6 月',wo:['大約 1 月','大約 3 月','大約 6 月','大約 11 月'],note:'端午節在農曆五月初五，國曆大約六月。'},
+ {p:'澎湖',c:['太陽很大，海水很藍','吃仙人掌冰，買黑糖糕','晚上在海邊看花火節','要坐飛機或搭船才能到'],o:['日月潭','九份','鹿港'],w:'大約 5 月',wo:['大約 1 月','大約 5 月','大約 10 月','大約 12 月'],note:'花火節多半從春末開始，每年日期不同。'}],
+[{p:'蘭嶼',c:['天氣轉暖，海面很平靜','吃了魚乾配芋頭','岸邊停著手工做的拼板舟，飛魚季開始了','從台東坐船，搖搖晃晃才到'],o:['綠島','小琉球','澎湖','馬祖'],w:'大約 4 月',wo:['大約 1 月','大約 4 月','大約 9 月','大約 12 月'],note:'飛魚季大約從春天到初夏，是達悟族的重要文化。'},
+ {p:'新埔',c:['風很大，天氣很乾爽','吃客家粄條，帶了一盒甜甜的伴手禮','三合院前曬滿一盤盤橘色的果子','火車到竹北，再轉車往山邊走'],o:['北埔','三義','公館','大溪'],w:'大約 10 月',wo:['大約 2 月','大約 5 月','大約 7 月','大約 10 月'],note:'新埔在新竹縣，秋天的風適合曬柿餅。'},
+ {p:'東港',c:['又濕又熱，衣服一下就濕了','吃生魚片，也吃了櫻花蝦炒飯','碼頭剛卸下一條比人還大的魚','從高雄搭車過來，港邊有船去小琉球'],o:['旗津','安平','南方澳','梧棲'],w:'大約 5 月',wo:['大約 1 月','大約 5 月','大約 9 月','大約 11 月'],note:'東港在屏東縣，黑鮪魚季大約在五、六月。'}]];
+let S={l:0,s:0,phase:'warm',w:[],open:[],show:true,place:false,when:false,bad:[],on:false};
+const cur=()=>L[S.l][S.s],need=()=>!!cur().w,fin=()=>S.place&&(S.when||!need());
+function sort(a,k){return[...a].map((x,i)=>[(i*7+k*3+x.length*5+x.charCodeAt(0))%11,x]).sort((p,q)=>p[0]-q[0]||(p[1]<q[1]?-1:1)).map(x=>x[1])}
+function fresh(l,s,phase){S={l,s,phase:phase||'card',w:S.w,open:[],show:l<3,place:false,when:false,bad:[],on:S.on}}
+function today(){const d=new Date(),m=d.getMonth();return[['🌅','今天是幾月幾日？',(m+1)+' 月 '+d.getDate()+' 日'],['📋','今天星期幾？','星期'+'日一二三四五六'[d.getDay()]],['🍃','現在是什麼季節？',SE[Math.floor(((m+10)%12)/3)]],['📍','我們現在在哪裡？','請大家一起說說看']]}
+function prompt0(){return S.phase==='warm'?'先暖身：大家一起說，再翻開來看。':fin()?'去過這裡嗎？想分享的人可以說說看，也可以跳過。':S.place?'再想想線索：大約是什麼時候去的？':S.open.length<1?'翻開第一條線索，請一位成員唸出來。':'這會是台灣的哪裡？說說看你的理由。'}
+const opts=()=>S.place?cur().wo:sort([cur().p,...cur().o],S.s+S.l);
+function flip(i){if(!S.open.includes(i))S.open.push(i);say('');draw()}
+function pick(o){const q=cur(),right=S.place?q.w:q.p;
+ if(o===right){S.bad=[];if(S.place)S.when=true;else S.place=true;if(fin())S.open=[0,1,2,3];say(fin()?'答對了！'+q.note:'答對了，是'+q.p+'！那大約是什麼時候？','ok')}
+ else{if(!S.bad.includes(o))S.bad.push(o);const k=S.place?(S.l>=2?2:0):[1,2,3,0].find(i=>S.open.includes(i))??0;if(!S.open.includes(k))S.open.push(k);say('再想想，看看「'+K[k][1]+'」這條線索。','think')}draw()}
+function render(){levels(['初級','中級','高級','挑戰','專家'],i=>fresh(i,0));const st=$('stage');
+ if(S.phase==='warm'){$('prog').innerHTML='';st.innerHTML='<div class="card"></div>';
+  today().forEach(([e,q,a],i)=>{const b=document.createElement('button'),o=S.w.includes(i);b.className='clue'+(o?'':' shut');b.dataset.f='w'+i;b.innerHTML='<span class="no">'+(i+1)+'</span>'+(o?'<i>'+e+'</i>':'')+'<b>'+q+'</b>'+(o?'<span class="x">'+a+'</span>':'<em>點一下翻開</em>');b.onclick=()=>{if(!o)S.w=[...S.w,i];say('');draw()};st.firstChild.append(b)});
+  acts([['開始看明信片',()=>{fresh(S.l,S.s);say('');draw()},'go'],['全部翻開',()=>{S.w=[0,1,2,3];say('');draw()},'',S.w.length>3]]);return}
+ const q=cur(),F=fin();prog('線索',S.open.length,4);
+ st.innerHTML='<div class="card"></div><div class="side"></div>';const[cd,sd]=st.children;
+ K.forEach(([e,n],i)=>{const b=document.createElement('button'),o=S.open.includes(i);b.className='clue'+(o?'':' shut');b.dataset.f='c'+i;b.innerHTML='<span class="no">'+(i+1)+'</span>'+(o?'<i>'+e+'</i>':'')+'<b>'+n+'</b>'+(o?'<span class="x">'+q.c[i]+'</span>':'<em>點一下翻開</em>');b.onclick=()=>o||flip(i);cd.append(b)});
+ sd.innerHTML=(S.place?'<div class="tag">✓ '+q.p+(S.when?'，'+q.w:'')+'</div>':'')+'<h2>'+(F?'聊一聊':S.place?'大約是什麼時候？':'這是台灣的哪裡？')+'</h2>'+(F?'<p>'+q.note+'</p><p>・去過這裡嗎？跟誰去？<br>・那裡最想吃什麼？<br>・想寄明信片給誰？<br>不想分享可以說「跳過」。</p>':S.show||S.place?'':'<p>先不看選項，大家討論：<br>・哪條線索最有用？<br>・你想到哪些地方？</p><p>需要時再按「打開選項」。</p>');
+ if(!F&&(S.show||S.place))opts().forEach((o,i)=>{const b=document.createElement('button');b.className='opt'+(S.bad.includes(o)?' no2':'');b.dataset.f='o'+i;b.innerHTML='<span class="no">'+(i+1)+'</span>'+o;b.onclick=()=>pick(o);sd.append(b)});
+ acts([S.open.length<4?['翻下一條線索',()=>flip([0,1,2,3].find(i=>!S.open.includes(i))),'go']:F?['換一張明信片',next,'go']:['線索都翻開了',()=>{},'',true],
+  ...(S.l>=3&&!S.show&&!S.place?[['打開選項',()=>{S.show=true;say('');draw()}]]:[]),['提示',hint,'',F],
+  ['顯示答案',()=>{S.place=S.when=true;S.open=[0,1,2,3];S.bad=[];say('答案是'+q.p+(q.w?'，'+q.w:'')+'。'+q.note,'ok');draw()},'',F],
+  ['今天暖身',()=>{S.phase='warm';say('');draw()},'far'],['重新開始',()=>{fresh(S.l,S.s);say('');draw()}],...(F?[]:[['換一張',next]])])}
+function next(){fresh(S.l,(S.s+1)%L[S.l].length);say('');draw()}
+function hint(){const q=cur();if(S.open.length<2&&!S.place){flip([1,2,3,0].find(i=>!S.open.includes(i)));say('提示：多看一條線索，想想哪裡有這些。','think');return}
+ if(!S.show&&!S.place){S.show=true;say('提示：從這幾個地方裡面選選看。','think');draw();return}
+ const right=S.place?q.w:q.p,x=opts().find(o=>o!==right&&!S.bad.includes(o));
+ if(x){S.bad.push(x);say('提示：不是「'+x+'」，再從其他的想想看。','think')}else say('提示：只剩一個沒有打「？」的選項了。','think');draw()}
+boot(d=>{if(d.phase&&L[d.l]&&L[d.l][d.s])Object.assign(S,d)});
+</script></body></html>

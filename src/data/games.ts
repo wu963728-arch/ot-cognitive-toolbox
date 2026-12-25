@@ -194,6 +194,15 @@ export const GAMES: Game[] = [
       { label: "V1", dir: "v1", note: "4–16 盞燈，三種異常、可同時 2 個，提示標示排、色弱友善形狀，可投影與匯出 CSV／JSON" },
     ],
   },
+  {
+    id: "ticket-inspector",
+    name: "車票查驗員",
+    emoji: "🎫",
+    domain: "reaction",
+    summary: "依查驗規則找出符合條件的車票，高階會中途更換規則，五級難度、不限時。",
+    skills: ["選擇性注意", "規則轉換", "工作記憶"],
+    versions: [{ label: "V1", dir: "v1" }],
+  },
 
   // ───────── 視知覺與視覺搜尋 ─────────
   {
@@ -386,6 +395,15 @@ export const GAMES: Game[] = [
       { label: "3.0 立體堆疊版", dir: "v3", note: "積木可上下堆疊並部分遮擋底層" },
     ],
   },
+  {
+    id: "room-detective",
+    name: "房間記憶偵探",
+    emoji: "🔍",
+    domain: "memory",
+    summary: "先觀察櫃子裡的物品，蓋起來回想，再找出不見、換掉或交換位置的東西，五級難度。",
+    skills: ["視覺記憶", "空間位置", "口語表達"],
+    versions: [{ label: "V1", dir: "v1" }],
+  },
 
   // ───────── 問題解決與規劃 ─────────
   {
@@ -463,6 +481,33 @@ export const GAMES: Game[] = [
       { label: "V1", dir: "v1", note: "分類→洗衣順序與步驟→收納三階段，五級難度（柔洗、不可烘乾、不可漂白、優先順序），規則卡與提示" },
     ],
   },
+  {
+    id: "day-planner",
+    name: "一日活動規劃師",
+    emoji: "🗓️",
+    domain: "planning",
+    summary: "依營業時間、先後順序與移動時間排出一天的行程，高階加入突發狀況，五級難度。",
+    skills: ["組織規劃", "時間安排", "彈性調整"],
+    versions: [{ label: "V1", dir: "v1" }],
+  },
+  {
+    id: "word-relay",
+    name: "詞語接力解謎",
+    emoji: "🧩",
+    domain: "planning",
+    summary: "把詞語卡分成四張一組的同類詞，高階會出現容易混淆的詞，五級難度、不限時。",
+    skills: ["語意分類", "語言理解", "彈性思考"],
+    versions: [{ label: "V1", dir: "v1" }],
+  },
+  {
+    id: "train-yard",
+    name: "調車場",
+    emoji: "🚃",
+    domain: "planning",
+    summary: "利用軌道暫放車廂，把列車排成指定的順序，五級難度，可復原與提示。",
+    skills: ["問題解決", "步驟規劃", "工作記憶"],
+    versions: [{ label: "V1", dir: "v1" }],
+  },
 
   // ───────── 數字與生活應用 ─────────
   {
@@ -533,6 +578,15 @@ export const GAMES: Game[] = [
       { label: "2.0（單檔版）", dir: "v2-single" },
     ],
     recommended: "v2",
+  },
+  {
+    id: "travel-postcard",
+    name: "旅人明信片",
+    emoji: "✉️",
+    domain: "numbers",
+    summary: "讀明信片上的線索，一起推論旅人所在的地點與時間，五級難度，適合團體討論。",
+    skills: ["定向感", "語言理解", "線索推理"],
+    versions: [{ label: "V1", dir: "v1" }],
   },
 ];
 
